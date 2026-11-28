@@ -18,7 +18,6 @@ import { installedAppVersion } from './appVersion';
 
 const TOKEN_KEY = 'kissa_account_token';
 const ACCOUNT_KEY = 'kissa_account';
-const CLAIMED_KEY = 'kissa_account_claimed';
 
 const JSON_TYPE = 'application/json; charset=utf-8';
 
@@ -327,12 +326,21 @@ export async function mySubmissions(apiBase?: string | null): Promise<AccountSub
   return res.submissions ?? [];
 }
 
-/** Attach submissions made before the account existed (or from another install). */
-export async function claimSubmissions(ids: string[], apiBase?: string | null): Promise<{ claimed: string[] }> {
-  if (ids.length === 0) return { claimed: [] };
+interface LocalHistoryEntry {
+  id: string;
+  type: 'idea' | 'story';
+  title: string;
+  creatorName: string;
+  submittedAt: string;
+  knownStatus: 'pending' | 'accepted' | 'rejected' | 'expired';
+}
+
+/** Attach known anonymous submissions and report device-local history separately. */
+export async function claimSubmissions(ids: string[], apiBase?: string | null, localHistory: LocalHistoryEntry[] = []): Promise<{ claimed: string[] }> {
+  if (ids.length === 0 && localHistory.length === 0) return { claimed: [] };
   return request<{ claimed: string[] }>(
     'me/claim',
-    { method: 'POST', body: JSON.stringify({ ids }) },
+    { method: 'POST', body: JSON.stringify({ ids, localHistory }) },
     { apiBase },
   );
 }
@@ -367,35 +375,35 @@ export async function fetchMinVersion(
   );
 }
 
-/* ---------------- one-time migration of pre-account history ---------------- */
+/* ---------------- migration of pre-account history ---------------- */
 
 /**
- * After the first successful signup, every submission id still stored on this
- * device is attached to the new account. Runs once; safe to repeat (the server
- * only ever claims anonymous ids).
+ * Reconcile at login/launch. The old device-wide one-shot marker could be set
+ * before local history existed or while another account was signed in. The
+ * server operations are idempotent, so retrying also covers offline failures.
+ * Rows downloaded from an account are not device-origin evidence and must not
+ * be uploaded to a different account on a shared phone.
  */
 export async function claimLocalHistory(apiBase?: string | null): Promise<void> {
-  if ((await kvGet(CLAIMED_KEY)) === '1') return;
   const raw = await kvGet('my_submissions_v1');
-  if (!raw) {
-    await kvSet(CLAIMED_KEY, '1');
-    return;
-  }
-  let ids: string[] = [];
+  if (!raw) return;
   try {
-    const list = JSON.parse(raw) as { id?: string }[];
-    ids = Array.isArray(list) ? list.map((x) => x.id).filter((x): x is string => !!x) : [];
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return;
+    const localHistory: LocalHistoryEntry[] = parsed.slice(0, 50)
+      .filter((x: any) => x && typeof x === 'object' && !x.fromAccount &&
+        typeof x.id === 'string' && /^(idea|story)_[a-z0-9_]{4,60}$/.test(x.id) &&
+        (x.type === 'idea' || x.type === 'story') && x.id.startsWith(`${x.type}_`) &&
+        typeof x.title === 'string' && x.title.trim().length > 0 && x.title.length <= 200 &&
+        typeof x.creatorName === 'string' && x.creatorName.trim().length > 0 && x.creatorName.length <= 60 &&
+        typeof x.submittedAt === 'string' && x.submittedAt.length <= 40 && Number.isFinite(Date.parse(x.submittedAt)) &&
+        ['pending', 'accepted', 'rejected', 'expired'].includes(x.knownStatus))
+      .map((x: any) => ({ id: x.id, type: x.type, title: x.title, creatorName: x.creatorName, submittedAt: x.submittedAt, knownStatus: x.knownStatus }));
+    if (localHistory.length) await claimSubmissions(localHistory.map((x) => x.id), apiBase, localHistory);
   } catch {
-    ids = [];
+    // Offline or malformed local history: leave the device data untouched and
+    // try again on the next login/launch. Do not block sign-in.
   }
-  if (ids.length > 0) {
-    try {
-      await claimSubmissions(ids, apiBase);
-    } catch {
-      return; // retry on the next launch
-    }
-  }
-  await kvSet(CLAIMED_KEY, '1');
 }
 
 /** Refresh just the unread badge (bell icon in the Home header). */

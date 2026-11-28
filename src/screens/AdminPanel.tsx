@@ -317,6 +317,8 @@ export function AdminPanel({ navigation }: Props) {
                 onPress={() => {
                   void (async () => {
                     const detail = await getAdminAccount(a.id, apiBase).catch(() => null);
+                    const verifiedIds = new Set(detail?.submissions.map((s) => s.id) ?? []);
+                    const localOnly = (detail?.localHistory ?? []).filter((s) => !verifiedIds.has(s.id));
                     Alert.alert(
                       `@${a.username}`,
                       detail
@@ -326,7 +328,12 @@ export function AdminPanel({ navigation }: Props) {
                               ? detail.submissions
                                   .map((x) => `• [${x.status}] ${x.title} (${x.type}, ${new Date(x.submittedAt).toLocaleDateString()})`)
                                   .join('\n')
-                              : 'Koi submission nahi.')
+                              : 'Koi verified submission nahi.') +
+                            (localOnly.length
+                              ? '\n\nPhone se mili history (unverified):\n' + localOnly
+                                  .map((x) => `• [${x.reportedStatus}] ${x.title} (${x.creatorName}, ${new Date(x.submittedAt).toLocaleDateString()})`)
+                                  .join('\n')
+                              : '')
                         : 'Detail load nahi hui.',
                     );
                   })();

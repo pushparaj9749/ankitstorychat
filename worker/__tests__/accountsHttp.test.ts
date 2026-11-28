@@ -161,6 +161,31 @@ describe('signup / login / me', () => {
 });
 
 describe('submissions belong to the account', () => {
+  test('local history is authenticated, idempotent, unverified and never notifies', async () => {
+    const u = await signupUser('arjun');
+    const v = await signupUser('meher');
+    const row = { id: 'idea_local123', type: 'idea', title: 'Purana idea', creatorName: 'Arjun', submittedAt: '2026-01-01T00:00:00.000Z', knownStatus: 'accepted' };
+    const body = { ids: [row.id], localHistory: [row, { ...row, id: 'idea_BAD' }] };
+    expect((await call('POST', '/api/me/claim', { body })).status).toBe(401);
+    for (let i = 0; i < 2; i++) {
+      const res = await call('POST', '/api/me/claim', { token: u.token, body });
+      expect(res.status).toBe(200);
+      expect(((await res.json()) as { localSynced: number }).localSynced).toBe(1);
+    }
+    expect(memD1.localSubmissionHistory.size).toBe(1);
+    expect(memD1.notifications.size).toBe(0);
+    expect(memD1.submissions.has(row.id)).toBe(false);
+    const detail = await call('GET', `/api/admin/accounts/${u.account.id}`, { token: 'test-admin' });
+    const payload = await detail.json() as { localHistory: { id: string; verified: boolean; reportedStatus: string }[] };
+    expect(payload.localHistory).toEqual([expect.objectContaining({ id: row.id, verified: false, reportedStatus: 'accepted' })]);
+    // The canonical row belongs to someone else: do not import it to u.
+    memD1.submissions.set('idea_other123', { id: 'idea_other123', account_id: v.account.id, type: 'idea', status: 'accepted', title: 'Other', genre: null, creator_name: 'Meher', payload: '{}', submitted_at: row.submittedAt, expires_at: row.submittedAt, decided_at: null, client: null });
+    const conflict = await call('POST', '/api/me/claim', { token: u.token, body: { ids: ['idea_other123'], localHistory: [{ ...row, id: 'idea_other123' }] } });
+    expect(((await conflict.json()) as { localSynced: number }).localSynced).toBe(0);
+    expect(memD1.localSubmissionHistory.size).toBe(1);
+    expect(memD1.submissions.get('idea_other123')!.account_id).toBe(v.account.id);
+  });
+
   test('claim + list + notification flow over HTTP', async () => {
     const u = await signupUser('arjun');
     memD1.submissions.set('idea_old0001', {

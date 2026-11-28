@@ -522,6 +522,7 @@ export async function deleteAccount(env: Env, accountId: string): Promise<void> 
   // the account, its sessions, notifications and recovery requests are removed.
   await db.prepare('DELETE FROM sessions WHERE account_id = ?').bind(accountId).run();
   await db.prepare('DELETE FROM notifications WHERE account_id = ?').bind(accountId).run();
+  await db.prepare('DELETE FROM local_submission_history WHERE account_id = ?').bind(accountId).run();
   await db.prepare('DELETE FROM accounts WHERE id = ?').bind(accountId).run();
 }
 
@@ -596,6 +597,40 @@ export async function claimSubmissions(
     claimed.push(id);
   }
   return { claimed, ignored };
+}
+
+/**
+ * An authenticated device can report its old on-device history. This is
+ * evidence, NOT a verified submission, decision or proof of ownership. Keep it
+ * in a separate table; never publish, change status, or notify on this path.
+ */
+export async function syncLocalSubmissionHistory(env: Env, accountId: string, input: unknown): Promise<number> {
+  if (!Array.isArray(input)) return 0;
+  const db = dbFor(env);
+  let synced = 0;
+  for (const raw of input.slice(0, 50)) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) continue;
+    const r = raw as Record<string, unknown>;
+    if (typeof r.id !== 'string' || !/^(idea|story)_[a-z0-9_]{4,60}$/.test(r.id)) continue;
+    if ((r.type !== 'idea' && r.type !== 'story') || !r.id.startsWith(`${r.type}_`)) continue;
+    if (typeof r.title !== 'string' || !r.title.trim() || r.title.length > 200) continue;
+    if (typeof r.creatorName !== 'string' || !r.creatorName.trim() || r.creatorName.length > 60) continue;
+    if (typeof r.submittedAt !== 'string' || r.submittedAt.length > 40 || !Number.isFinite(Date.parse(r.submittedAt))) continue;
+    if (typeof r.knownStatus !== 'string' || !['pending', 'accepted', 'rejected', 'expired'].includes(r.knownStatus)) continue;
+    // Never attach another account's server-known submission to this account.
+    const existing = await db.prepare('SELECT id, status, account_id FROM submissions WHERE id = ?')
+      .bind(r.id).first<{ id: string; status: string; account_id: string | null }>();
+    if (existing?.account_id && existing.account_id !== accountId) continue;
+    await db.prepare(
+      `INSERT INTO local_submission_history
+       (account_id, submission_id, type, title, creator_name, submitted_at, reported_status, synced_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT(account_id, submission_id) DO UPDATE SET
+         reported_status = excluded.reported_status, synced_at = excluded.synced_at`,
+    ).bind(accountId, r.id, r.type, r.title.trim(), r.creatorName.trim(), r.submittedAt, r.knownStatus, nowIso()).run();
+    synced++;
+  }
+  return synced;
 }
 
 export interface NotificationRow {

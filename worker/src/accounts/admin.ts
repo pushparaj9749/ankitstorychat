@@ -116,9 +116,23 @@ export async function getAdminAccount(env: Env, id: string): Promise<Response> {
       submitted_at: string;
       decided_at: string | null;
     }>();
+  // Device-reported history is separate from canonical submissions: neither
+  // ownership nor the locally displayed status is verified by this record.
+  const local = await db.prepare(
+    `SELECT submission_id, type, title, creator_name, submitted_at, reported_status, synced_at
+     FROM local_submission_history WHERE account_id = ? ORDER BY submitted_at DESC LIMIT 500`,
+  ).bind(id).all<{
+    submission_id: string; type: string; title: string; creator_name: string;
+    submitted_at: string; reported_status: string; synced_at: string;
+  }>();
   return noStore(
     json({
       ok: true,
+      localHistory: (local.results ?? []).map((r) => ({
+        id: r.submission_id, type: r.type, title: r.title, creatorName: r.creator_name,
+        submittedAt: r.submitted_at, reportedStatus: r.reported_status, syncedAt: r.synced_at,
+        verified: false,
+      })),
       account: {
         id: account.id,
         username: account.username,
