@@ -116,6 +116,16 @@ interface SubRow {
   decided_at: string | null;
   client: string | null;
 }
+interface LocalHistoryRow {
+  account_id: string;
+  submission_id: string;
+  type: string;
+  title: string;
+  creator_name: string;
+  submitted_at: string;
+  reported_status: string;
+  synced_at: string;
+}
 interface NotifRow {
   id: string;
   account_id: string;
@@ -149,6 +159,7 @@ export class MemD1 {
   accounts = new Map<string, AccountRow>();
   sessions = new Map<string, Session>();
   submissions = new Map<string, SubRow>();
+  localSubmissionHistory = new Map<string, LocalHistoryRow>();
   notifications = new Map<string, NotifRow>();
   recoveries = new Map<string, RecoveryRow>();
   config = new Map<string, string>([
@@ -164,6 +175,7 @@ export class MemD1 {
     this.accounts.clear();
     this.sessions.clear();
     this.submissions.clear();
+    this.localSubmissionHistory.clear();
     this.notifications.clear();
     this.recoveries.clear();
   }
@@ -386,6 +398,28 @@ export class MemD1 {
     if (sql.startsWith('SELECT COUNT(*) AS n FROM sessions WHERE account_id')) {
       const n = [...this.sessions.values()].filter((s) => s.account_id === String(p[0])).length;
       return { results: [{ n }] };
+    }
+    // ---- device-reported history (separate from verified submissions)
+    if (sql.startsWith('INSERT INTO local_submission_history')) {
+      const [account, id, type, title, creator, submitted, status, synced] = p.map(String);
+      const key = `${account}:${id}`;
+      const old = this.localSubmissionHistory.get(key);
+      if (old) {
+        old.reported_status = status;
+        old.synced_at = synced;
+      } else {
+        this.localSubmissionHistory.set(key, { account_id: account, submission_id: id, type, title, creator_name: creator, submitted_at: submitted, reported_status: status, synced_at: synced });
+      }
+      return { results: [] };
+    }
+    if (sql.startsWith('SELECT submission_id, type, title, creator_name, submitted_at, reported_status, synced_at FROM local_submission_history')) {
+      return { results: [...this.localSubmissionHistory.values()]
+        .filter((r) => r.account_id === String(p[0]))
+        .sort((a, b) => b.submitted_at.localeCompare(a.submitted_at)) as unknown as Row[] };
+    }
+    if (sql.startsWith('DELETE FROM local_submission_history WHERE account_id = ?')) {
+      for (const [key, row] of this.localSubmissionHistory) if (row.account_id === String(p[0])) this.localSubmissionHistory.delete(key);
+      return { results: [] };
     }
     // ---- submissions
     if (sql.startsWith('INSERT INTO submissions')) {

@@ -65,13 +65,10 @@ export function MySubmissions({ navigation }: Props) {
   const load = useCallback(async () => {
     const accountRows = await loadAccount();
     const raw = await kvGet(LOCAL_KEY);
-    if (!raw) {
-      setSubs([]);
-      return;
-    }
     let list: LocalSub[];
     try {
-      list = JSON.parse(raw) as LocalSub[];
+      const parsed: unknown = raw ? JSON.parse(raw) : [];
+      list = Array.isArray(parsed) ? parsed as LocalSub[] : [];
     } catch {
       list = [];
     }

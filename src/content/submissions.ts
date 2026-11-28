@@ -351,11 +351,24 @@ export async function listAdminAccounts(
   return request<{ accounts: AdminAccountRow[]; unclaimed: number }>('admin/accounts', {}, { apiBase, admin: true });
 }
 
+export interface AdminLocalHistory {
+  id: string;
+  type: 'idea' | 'story';
+  title: string;
+  creatorName: string;
+  submittedAt: string;
+  reportedStatus: string;
+  syncedAt: string;
+  verified: false;
+}
+
+type AdminAccountDetail = { account: Omit<AdminAccountRow, 'counts'>; submissions: AdminAccountSubmission[]; localHistory?: AdminLocalHistory[] };
+
 export async function getAdminAccount(
   id: string,
   apiBase?: string,
-): Promise<{ account: Omit<AdminAccountRow, 'counts'>; submissions: AdminAccountSubmission[] }> {
-  return request<{ account: Omit<AdminAccountRow, 'counts'>; submissions: AdminAccountSubmission[] }>(
+): Promise<AdminAccountDetail> {
+  return request<AdminAccountDetail>(
     `admin/accounts/${encodeURIComponent(id)}`,
     {},
     { apiBase, admin: true },

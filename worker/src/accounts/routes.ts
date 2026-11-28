@@ -11,6 +11,7 @@ import {
   checkDisplayName,
   checkUsername,
   claimSubmissions,
+  syncLocalSubmissionHistory,
   deleteAccount,
   fail,
   json,
@@ -172,10 +173,11 @@ export async function handleMySubmissions(request: Request, env: Env): Promise<R
 export async function handleClaim(request: Request, env: Env): Promise<Response> {
   const auth = await authenticate(env, request);
   if (!auth) return noStore(fail(401, 'unauthorized', 'Login required.'));
-  const b = await body(request, 16_000);
+  const b = await body(request, 128_000);
   if (!b) return noStore(fail(400, 'invalid_json', 'Request body must be valid JSON.'));
   const res = await claimSubmissions(env, auth.account.id, b.ids);
-  return noStore(json({ ok: true, ...res }));
+  const localSynced = await syncLocalSubmissionHistory(env, auth.account.id, b.localHistory);
+  return noStore(json({ ok: true, ...res, localSynced }));
 }
 
 export async function handleNotifications(request: Request, env: Env, url: URL): Promise<Response> {
