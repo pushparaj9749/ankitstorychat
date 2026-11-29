@@ -14,7 +14,8 @@
  *   ADMIN_TOKEN=... node scripts/admin-ideas.mjs --url https://staging.example
  *
  * This report is a point-in-time snapshot of pending items; it does not include
- * submissions that were already processed or expired.
+ * submissions that were already processed or expired. A fresh report is needed
+ * when checking for ideas received since the last scheduled run.
  * The token is read from the environment only. It is never written to disk and
  * never echoed in output.
  */
