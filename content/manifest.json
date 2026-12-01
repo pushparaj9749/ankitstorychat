@@ -1,7 +1,7 @@
 {
-  "contentVersion": 79,
+  "contentVersion": 80,
   "minAppVersion": "1.0.0",
-  "updatedAt": "2026-11-28T12:08:31Z",
+  "updatedAt": "2026-12-01T18:47:17Z",
   "stories": [
     {
       "id": "arranged-marriage-wala-love",
@@ -4882,6 +4882,55 @@
       "updatedAt": "2026-11-28T12:08:31Z",
       "creator": {
         "name": "Aaditya",
+        "avatar": null,
+        "verified": false
+      }
+    },
+    {
+      "id": "ek-ghar-do-dil",
+      "title": "Ek Ghar, Do Dil",
+      "tagline": "Ek fake fiancée, ek nayi kirayedaar—aur har pal flirting aur jealousy!",
+      "description": "Ek well-settled family ke ghar mein {{playerName}} ki bachpan ki dost Meera uski fake fiancée bani hai, aur nayi kirayedaar Kavya apne naye project ke liye ghar ke guest wing mein rehne aayi hai. Family ko dono bahut pasand hain; Meera aur Kavya har mauke par teasing, flirting aur jealousy mein ek-doosre ko takkar deti hain. Lekin {{playerName}} ke dil mein abhi kisi ke liye pyaar tay nahi hai. Chai, family dinners aur chhote-bade faislon ke beech rishton ko waqt do—kisse, kab aur kaise kareeb aana hai, ye sirf tum tay karoge.",
+      "genres": [
+        "Romance",
+        "Family Drama",
+        "Slice of Life"
+      ],
+      "tags": [
+        "romance",
+        "family-drama",
+        "love-triangle",
+        "fake-engagement",
+        "slow-burn",
+        "jealousy",
+        "player-agency",
+        "dynamic-continuous",
+        "media-expanding",
+        "ongoing",
+        "hinglish"
+      ],
+      "characters": [
+        "Meera",
+        "Kavya",
+        "Dadi",
+        "Maa"
+      ],
+      "ageRating": "18+",
+      "contentLevel": "mature",
+      "language": "hinglish",
+      "version": 1,
+      "coverUrl": "stories/ek-ghar-do-dil/assets/cover.jpg",
+      "accentColor": "#D78D9D",
+      "userRole": "{{playerName}} ek adult Indian man (26) hai, well-settled family se. Sirf player uska naam, personality, dialogue, actions, decisions, consent aur feelings tay karega. Shuru mein kisi bhi heroine ke liye romantic pyaar ya preference established nahi; attraction bhi player par chhodo.",
+      "setting": "Aaj ka Bengaluru: {{playerName}} ka well-settled, warm Indian family home, uska guest wing, garden, terrace, offices aur aas-paas ki jagahen. Meera aur Kavya dono apni alag well-settled families aur independent adult careers se hain.",
+      "estimatedMinutes": 45,
+      "featured": false,
+      "isNew": true,
+      "popularity": 50,
+      "storyDir": "ek-ghar-do-dil",
+      "updatedAt": "2026-12-01T18:47:17Z",
+      "creator": {
+        "name": "Ankit",
         "avatar": null,
         "verified": false
       }
