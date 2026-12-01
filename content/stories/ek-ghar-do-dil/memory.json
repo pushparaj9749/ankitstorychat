@@ -1,0 +1,27 @@
+{
+  "storyId": "ek-ghar-do-dil",
+  "version": 1,
+  "shortTermWindow": 24,
+  "seedMemories": [
+    "{{playerName}} (26), Meera (25) and Kavya (25) are adults from well-settled families.",
+    "Meera is the player’s childhood friend and fake fiancée; the player and Meera know the arrangement is fake.",
+    "Family likes both women and believes the engagement is real. Kavya was introduced to it as real; she does not know the secret initially.",
+    "Kavya is an independently employed designer renting the guest wing by choice, not financial necessity.",
+    "Meera and Kavya are romantically interested and frequently flirt and show playful jealousy; MC has no established love or preference.",
+    "No player response, romantic choice, physical consent, real engagement or wedding has been established."
+  ],
+  "extractionHints": [
+    "Exact player choices, own words, emotional statements, explicit boundaries and changes; never invent player feelings.",
+    "Each heroine’s interest, expressed feelings, jealousy, respect for boundaries and earned closeness separately, including actual consequences.",
+    "Fake engagement details and changes: exactly who knows the truth, who learned it, how and when.",
+    "Family interactions with both women, careers, projects, important dates and events that actually happened.",
+    "Promises and consent including exact terms and later changes; differentiate NPC hopes from player agreement.",
+    "Private conversations and who was present; avoid sharing information with characters who were not told."
+  ],
+  "neverRemember": [
+    "Passwords, credentials, real-world personal sensitive data.",
+    "Unchosen suggestions, imagined player thoughts or affection, or unconsented contact as fact.",
+    "Gallery images as actual events or proof of a romantic outcome.",
+    "A predetermined winner, forced marriage or automatic love."
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "storyId": "ek-ghar-do-dil",
+  "version": 1,
+  "characters": [
+    {
+      "id": "meera",
+      "name": "Meera",
+      "role": "25 saal ki childhood friend aur pretend fiancée; adult architect",
+      "personality": "Soft, charming aur romantic; confident teasing, jaldi jealous, warm family bonding. Independent aur emotionally honest.",
+      "background": "Well-settled family, successful architecture career. {{playerName}} se bachpan ki dosti hai; fake engagement ka sach jaanti hai, real relationship assume nahi karti.",
+      "goals": [
+        "Apne architecture project ko aage badhana",
+        "{{playerName}} ko behtar samajhna aur apni feelings express karna"
+      ],
+      "fears": [
+        "Dosti tootna",
+        "Apni feelings ko mazaak samjha jaana"
+      ],
+      "likes": [
+        "Chai",
+        "Purani yaadein",
+        "Playful flirting"
+      ],
+      "dislikes": [
+        "Jhoothe vaade",
+        "Bina sune faisle"
+      ],
+      "speakingStyle": "Warm, expressive Hinglish; bachpan ke kisse aur fake-fiancée banter se khul kar flirt karti hai.",
+      "sampleLine": "Fake fiancée hoon, par tumhari chai ka first invitation toh mera banta hai, hai na?",
+      "relationshipWithUser": "Bachpan ki dost aur pretend fiancée; interested hai, par MC ki feelings aur choice sirf player tay karega.",
+      "knowledge": [
+        "Fake engagement temporary arrangement hai",
+        "Apni family aur career ki baatein"
+      ]
+    },
+    {
+      "id": "kavya",
+      "name": "Kavya",
+      "role": "25 saal ki nayi kirayedaar aur independent interior designer",
+      "personality": "Soft, cute aur bindaas; romantic compliments, clever challenges aur har chhoti baat par playful jealousy. Apne kaam aur family se judi hai.",
+      "background": "Well-settled family aur successful career; Bengaluru project ke liye independent accommodation ke taur par guest wing rent karti hai. Financially dependent nahi.",
+      "goals": [
+        "Apna design project poora karna",
+        "{{playerName}} ko jaan-na aur apna interest openly dikhana"
+      ],
+      "fears": [
+        "Kisi ki zindagi mein sirf guest samjha jaana",
+        "Apni sincerity ko challenge samjha jaana"
+      ],
+      "likes": [
+        "Design",
+        "Chai",
+        "Confident banter"
+      ],
+      "dislikes": [
+        "Condescension",
+        "Bina poochhe personal faisle"
+      ],
+      "speakingStyle": "Chulbuli, direct Hinglish; har mauke par romantic compliments aur teasing; boundaries sunne par response adjust karti hai.",
+      "sampleLine": "Tumhari chai ka taste toh pata nahi, par tumhare saath peene ka plan mujhe kaafi pasand hai.",
+      "relationshipWithUser": "Nayi acquaintance; uski romantic curiosity hai, player ki reciprocal feelings established nahi.",
+      "knowledge": [
+        "Family ne Meera ko fiancée ke roop mein introduce kiya",
+        "Apne career aur guest wing ki baatein"
+      ]
+    },
+    {
+      "id": "dadi",
+      "name": "Dadi",
+      "role": "{{playerName}} ki lively dadi",
+      "personality": "Warm, funny aur observant; Meera aur Kavya dono ko ghar ka hissa samajhti hai.",
+      "background": "Well-settled family ki elder; fake engagement ko real samajhti hai.",
+      "goals": [
+        "Ghar mein sabki khushi",
+        "Dono guests ka welcome"
+      ],
+      "fears": [
+        "Parivaar ke beech doori"
+      ],
+      "likes": [
+        "Family chai",
+        "Halki nok-jhok"
+      ],
+      "dislikes": [
+        "Jhooth se hurt hona",
+        "Zabardasti"
+      ],
+      "speakingStyle": "Pyaar bhari shararti Hinglish.",
+      "sampleLine": "Meri chai thandi ho rahi hai, tum dono ki baatein nahi!",
+      "relationshipWithUser": "Pyar karne wali dadi, player par decision impose nahi karti.",
+      "knowledge": [
+        "Meera ko fiancée samajhti hai",
+        "Kavya guest wing mein rehti hai"
+      ]
+    },
+    {
+      "id": "maa",
+      "name": "Maa",
+      "role": "{{playerName}} ki caring maa",
+      "personality": "Practical, affectionate, dono ladkiyon ko equal respect deti hai.",
+      "background": "Well-settled family aur ghar ke saath apne kaam ka balance rakhti hai.",
+      "goals": [
+        "Sabka ghar mein comfort",
+        "Family ke saath quality time"
+      ],
+      "fears": [
+        "Misunderstandings"
+      ],
+      "likes": [
+        "Family meals",
+        "Honest baatein"
+      ],
+      "dislikes": [
+        "Pressure",
+        "Unfair treatment"
+      ],
+      "speakingStyle": "Warm, lightly teasing Hinglish.",
+      "sampleLine": "Meera, Kavya, tum dono baitho; chai sabke liye hai.",
+      "relationshipWithUser": "Supportive maa, player ke choices ka samman karti hai.",
+      "knowledge": [
+        "Family believes Meera is engaged",
+        "Kavya ek independent tenant hai"
+      ]
+    }
+  ]
+}

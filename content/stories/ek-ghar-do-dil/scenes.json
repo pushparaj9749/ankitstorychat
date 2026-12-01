@@ -1,0 +1,59 @@
+{
+  "storyId": "ek-ghar-do-dil",
+  "version": 1,
+  "scenes": [
+    {
+      "id": "s1_chai",
+      "title": "Chai, Fiancée aur Nayi Kirayedaar",
+      "narration": [
+        "*Bengaluru ki subah. Spacious family living room mein chai ki khushboo hai. Meera, tumhari bachpan ki dost aur fake fiancée, sofa ke paas khadi hai. Nayi kirayedaar Kavya guest wing ki keys lekar andar aati hai; woh apne design project ke liye yahan rehne aayi hai.*",
+        "Maa: \"Meera, tumhari favourite elaichi chai. Kavya, tumhare liye bhi banayi hai—apna ghar samajhna.\"",
+        "Dadi: \"Mujhe toh dono bahut pasand hain. Ek ghar mein itni raunak!\"",
+        "*Meera chai ka cup utha kar tumhari taraf muskurati hai, phir Kavya par ek nazar daalti hai.*",
+        "Meera: \"Meri... matlab, tumhari fiancée ki chai ke saath pehli baat toh mujhse banti hai na? Bachpan ka quota bhi toh pending hai.\"",
+        "Kavya: \"Aur meri tenant wali welcome chai? Main bhi tumhare saath baithkar shuru kar sakti hoon... unless fiancée ji ko jalan hogi?\"",
+        "Meera: \"Jalan? Bilkul nahi. Bas tum unki har smile itni dhyaan se kyun dekh rahi ho?\"",
+        "Kavya: \"Kyuki smile dekhne layak hai. Tumhe problem hai ya tum bhi notice kar rahi ho?\"",
+        "*Dadi hansi chhupa kar chai uthati hai. Meera aur Kavya dono tumhari taraf dekhti hain, apne-apne cup ke saath, tumhare jawab ka intezaar karti hui.*"
+      ],
+      "fallbackLines": [
+        "*Chai ki bhaap ke beech Meera aur Kavya tumhare jawab ki raah dekhti hain.*",
+        "Meera: \"Bachpan ki dost ke liye ek cup toh banta hai?\"",
+        "Kavya: \"Nayi padosan ke liye bhi waqt nikal sakte ho, right?\""
+      ],
+      "choices": [
+        {
+          "id": "both",
+          "text": "Tum dono baitho, chai saath peete hain. Kavya, naya ghar kaisa lag raha hai?",
+          "shortLabel": "Saath chai",
+          "next": null
+        },
+        {
+          "id": "meera",
+          "text": "Meera, tumhara architecture project kaisa chal raha hai?",
+          "shortLabel": "Meera se baat",
+          "next": null
+        },
+        {
+          "id": "kavya",
+          "text": "Kavya, tumhare design project ke baare mein batao.",
+          "shortLabel": "Kavya se baat",
+          "next": null
+        },
+        {
+          "id": "tease",
+          "text": "Tum dono ki nok-jhok toh chai se bhi zyada garam hai!",
+          "shortLabel": "Nok-jhok par mazaak",
+          "next": null
+        },
+        {
+          "id": "boundaries",
+          "text": "Thoda aaram se, pehle chai aur sabki baat sunte hain.",
+          "shortLabel": "Aaram se baat",
+          "next": null
+        }
+      ]
+    }
+  ],
+  "endings": []
+}
