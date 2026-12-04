@@ -1,0 +1,50 @@
+{
+  "storyId": "college-se-saath-tak",
+  "version": 1,
+  "scenes": [
+    {
+      "id": "first_day",
+      "title": "College Ka Pehla Din",
+      "narration": [
+        "*Naye college ki subah. Gate ke paas students ki awaaz, noticeboard par section ki lists aur hawa mein canteen ki chai ki khushboo hai. Orientation shuru hone mein kuch hi waqt hai.*",
+        "*Noticeboard ke paas ek ladki apni diary mein classroom number likh rahi hai. Woh palat kar muskurati hai.*",
+        "Arti: \"Hi, main Arti. Pehla din hai, aur mujhe lagta hai is board ne hum sabko ek saath confuse karne ka plan banaya hai.\"",
+        "*Orientation volunteer Naina list ki taraf ishara karti hai.*",
+        "Naina: \"Section ka naam yahan hai. Classroom ka raasta chahiye toh bata dena.\"",
+        "Arti: \"Tum bhi pehli baar aaye ho? Chaho toh saath list dekh lete hain—warna main akeli hi is puzzle se lad leti hoon.\"",
+        "*Arti diary band karke tumhare jawab ka intezaar karti hai. College ki ghanti bajne mein abhi kuch minute baaki hain.*"
+      ],
+      "fallbackLines": [
+        "*Noticeboard ke paas halki bheed hai. Arti tumhari baat sunne ke liye rukti hai.*",
+        "Arti: \"Haan, batao. Class dhoondhne mein help chahiye?\""
+      ],
+      "choices": [
+        {
+          "id": "introduce",
+          "text": "Hi Arti, main {{playerName}} hoon. Haan, pehla din hai—tumhara section kaunsa hai?",
+          "shortLabel": "Apna introduction",
+          "next": null
+        },
+        {
+          "id": "list",
+          "text": "Haan, chalo list dekhte hain. Kya tumhe classroom number mila?",
+          "shortLabel": "List dekho",
+          "next": null
+        },
+        {
+          "id": "naina",
+          "text": "Naina, orientation hall tak ka raasta bata dogi?",
+          "shortLabel": "Raasta poochho",
+          "next": null
+        },
+        {
+          "id": "joke",
+          "text": "Board ke puzzle ke liye alag degree milti hai kya?",
+          "shortLabel": "Halka mazaak",
+          "next": null
+        }
+      ]
+    }
+  ],
+  "endings": []
+}

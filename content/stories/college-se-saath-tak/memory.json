@@ -1,0 +1,24 @@
+{
+  "storyId": "college-se-saath-tak",
+  "version": 1,
+  "shortTermWindow": 24,
+  "seedMemories": [
+    "{{playerName}} is a 21-year-old adult player-controlled fresher on the first day of college.",
+    "Arti is a 21-year-old adult new classmate; no established romance or marriage.",
+    "Naina is an adult orientation volunteer.",
+    "The future is open: any relationship or marriage requires player choice and Arti’s consent.",
+    "Original story idea submitted by Sonu mentioned Prakash Sharma, his nickname Sonu, and Arti; never override the player-selected name."
+  ],
+  "extractionHints": [
+    "Player’s chosen words, actions, name, boundaries, feelings and academic choices; never infer romantic consent.",
+    "Arti’s expressed feelings, independent decisions and relationship development through actual events.",
+    "Academic progress, friendships, family events, promises, conversations, who knows what and any mutually agreed relationship changes.",
+    "If both adults choose a wedding, persist consent, shared decisions and subsequent married-life events rather than ending the story."
+  ],
+  "neverRemember": [
+    "Sensitive real-world personal information or credentials.",
+    "Unselected choices, imagined player feelings or physical consent as fact.",
+    "Images as proof of relationships or incidents.",
+    "An inevitable romance, wedding, graduation or fixed ending."
+  ]
+}

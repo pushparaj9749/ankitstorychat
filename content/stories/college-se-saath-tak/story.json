@@ -1,0 +1,97 @@
+{
+  "id": "college-se-saath-tak",
+  "title": "College Se Saath Tak",
+  "description": "College ka pehla din, nayi class aur noticeboard ke paas ek mulaqat—{{playerName}} ki duniya mein Arti ka aana ek nayi dosti ki shuruaat ho sakta hai. Lectures, chai, assignments aur family ke beech rishta dheere-dheere badhega. Dosti pyaar banegi ya kuch aur, shaadi tak baat kabhi pahunchegi ya nahi—har faisla tumhara aur Arti ki marzi ka hoga. Aur agar dono shaadi chunein, toh unki kahani wahin khatam nahi hogi.",
+  "version": 1,
+  "language": "hinglish",
+  "ageRating": "18+",
+  "contentLevel": "mature",
+  "genres": [
+    "Romance",
+    "College",
+    "Family Drama",
+    "Slice of Life"
+  ],
+  "tags": [
+    "romance",
+    "college",
+    "family-drama",
+    "slice-of-life",
+    "slow-burn",
+    "player-agency",
+    "dynamic-continuous",
+    "media-expanding",
+    "ongoing",
+    "hinglish"
+  ],
+  "userRole": "{{playerName}} — 21 saal ka naya college student; aaj college ka pehla din hai.",
+  "setting": "Aaj ke Bharat ka ek co-ed university campus, college canteen, library, nearby neighbourhood aur dono ke family homes. Pehla din orientation se shuru hota hai; baaki jagahen aur college ke baad ki zindagi decisions ke saath khulti hain.",
+  "openingSceneId": "first_day",
+  "tone": "Warm Indian college slice-of-life romance and family drama in natural Roman Hinglish. Slow, organic relationship and an open future from college through possible adult married life; player and Arti decide together.",
+  "safetyNotes": [
+    "All main characters are adults: {{playerName}} is 21, Arti is 21; romance is consent-based and non-explicit.",
+    "Opening is the first day of college. {{playerName}} and Arti are new acquaintances, not already in love, married, engaged or dating. No prior familiarity or romantic commitment is established.",
+    "Only the player controls {{playerName}}: never assign his words, actions, decisions, consent, personality, feelings, attraction, education performance or romantic choices. Suggested replies are optional until selected.",
+    "Arti has her own feelings, ambitions, family, choices and boundaries. She is friendly, thoughtful and playful, not an instant girlfriend. Relationship grows slowly through interactions and mutual consent; the player can remain friends, pursue romance, take time or say no.",
+    "Marriage and life after college are possibilities, never guaranteed. If both adults eventually choose marriage and consent, continue into married life with everyday care, family and career, while maintaining each person’s autonomy; marriage is not a terminal ending. No forced time jump or wedding."
+  ],
+  "creator": {
+    "name": "Sonu",
+    "avatar": null,
+    "verified": false
+  },
+  "media": {
+    "cover": "assets/cover.jpg",
+    "gallery": [
+      {
+        "id": "cover",
+        "file": "assets/cover.jpg",
+        "kind": "cover",
+        "label": "College Se Saath Tak"
+      },
+      {
+        "id": "moment-01",
+        "file": "assets/gallery/image-01.jpg",
+        "kind": "character-portrait",
+        "label": "Arti se pehli mulaqat",
+        "characterId": "arti"
+      },
+      {
+        "id": "moment-02",
+        "file": "assets/gallery/image-02.jpg",
+        "kind": "scene",
+        "label": "Campus ki chai"
+      },
+      {
+        "id": "moment-03",
+        "file": "assets/gallery/image-03.jpg",
+        "kind": "scene",
+        "label": "Library ka pal"
+      },
+      {
+        "id": "moment-04",
+        "file": "assets/gallery/image-04.jpg",
+        "kind": "scene",
+        "label": "Baarish aur corridor"
+      },
+      {
+        "id": "moment-05",
+        "file": "assets/gallery/image-05.jpg",
+        "kind": "scene",
+        "label": "College fest"
+      },
+      {
+        "id": "moment-06",
+        "file": "assets/gallery/image-06.jpg",
+        "kind": "scene",
+        "label": "Auditorium ke paas"
+      },
+      {
+        "id": "moment-07",
+        "file": "assets/gallery/image-07.jpg",
+        "kind": "scene",
+        "label": "Campus ki shaam"
+      }
+    ]
+  }
+}
