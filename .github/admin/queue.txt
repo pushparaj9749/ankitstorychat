@@ -21,3 +21,4 @@
 
 # Accepted idea_mx0bgc02_8ok0wv0e: HTTP 200; commented out to prevent repeat notifications.
 # Accepted test suggestion idea_mx4s0o2f_pw9x2knv: HTTP 200; no story requested; disabled to prevent repeats.
+accept idea_mx8hc39x_ouqdh2bu
