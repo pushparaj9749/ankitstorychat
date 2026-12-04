@@ -20,7 +20,7 @@
  * Ideas and full-story submissions are counted separately in this snapshot.
  * Pending payloads are temporary, so review any listed entries before expiry.
  * The report is read-only and does not accept or reject any submission.
- * Counts reflect pending items at the time the server responds.
+ * Counts reflect the pending items at the time the server responds.
  * The token is read from the environment only. It is never written to disk and
  * never echoed in output.
  */
