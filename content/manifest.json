@@ -1,7 +1,7 @@
 {
-  "contentVersion": 80,
+  "contentVersion": 81,
   "minAppVersion": "1.0.0",
-  "updatedAt": "2026-12-01T18:47:17Z",
+  "updatedAt": "2026-12-04T18:18:57Z",
   "stories": [
     {
       "id": "arranged-marriage-wala-love",
@@ -4931,6 +4931,53 @@
       "updatedAt": "2026-12-01T18:47:17Z",
       "creator": {
         "name": "Ankit",
+        "avatar": null,
+        "verified": false
+      }
+    },
+    {
+      "id": "college-se-saath-tak",
+      "title": "College Se Saath Tak",
+      "tagline": "Pehla din, ek nayi mulaqat aur aage ki kahani tumhare haath.",
+      "description": "College ka pehla din, nayi class aur noticeboard ke paas ek mulaqat—{{playerName}} ki duniya mein Arti ka aana ek nayi dosti ki shuruaat ho sakta hai. Lectures, chai, assignments aur family ke beech rishta dheere-dheere badhega. Dosti pyaar banegi ya kuch aur, shaadi tak baat kabhi pahunchegi ya nahi—har faisla tumhara aur Arti ki marzi ka hoga. Aur agar dono shaadi chunein, toh unki kahani wahin khatam nahi hogi.",
+      "genres": [
+        "Romance",
+        "College",
+        "Family Drama",
+        "Slice of Life"
+      ],
+      "tags": [
+        "romance",
+        "college",
+        "family-drama",
+        "slice-of-life",
+        "slow-burn",
+        "player-agency",
+        "dynamic-continuous",
+        "media-expanding",
+        "ongoing",
+        "hinglish"
+      ],
+      "characters": [
+        "Arti",
+        "Naina"
+      ],
+      "ageRating": "18+",
+      "contentLevel": "mature",
+      "language": "hinglish",
+      "version": 1,
+      "coverUrl": "stories/college-se-saath-tak/assets/cover.jpg",
+      "accentColor": "#D68C70",
+      "userRole": "{{playerName}} — 21 saal ka naya college student; aaj college ka pehla din hai.",
+      "setting": "Aaj ke Bharat ka ek co-ed university campus, college canteen, library, nearby neighbourhood aur dono ke family homes. Pehla din orientation se shuru hota hai; baaki jagahen aur college ke baad ki zindagi decisions ke saath khulti hain.",
+      "estimatedMinutes": 45,
+      "featured": false,
+      "isNew": true,
+      "popularity": 50,
+      "storyDir": "college-se-saath-tak",
+      "updatedAt": "2026-12-04T18:18:57Z",
+      "creator": {
+        "name": "Sonu",
         "avatar": null,
         "verified": false
       }
