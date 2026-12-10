@@ -20,7 +20,7 @@
  * Ideas and full-story submissions are counted separately in this snapshot.
  * Pending payloads are temporary, so review any listed entries before expiry.
  * The report is read-only and does not accept or reject any submission.
- * Counts reflect pending items at the time the server responds.
+ * Counts reflect the pending items at the time the server responds.
  * The token is read from the environment only. It is never written to disk and
  * never echoed in output.
  */
@@ -52,6 +52,17 @@ if (!res.ok) {
   if (res.status === 401) console.error('\nToken rejected — check it in Settings → Admin, or rotate it.');
   process.exit(1);
 }
+
+// One-off aggregate account count; never log individual account details.
+const accountsRes = await fetch(`${base}/api/admin/accounts`, {
+  headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' },
+});
+if (!accountsRes.ok) throw new Error(`Account count request failed: HTTP ${accountsRes.status}`);
+const accountData = await accountsRes.json();
+if (!Array.isArray(accountData.accounts)) throw new Error('Account list is missing');
+const rows = accountData.accounts;
+const probes = rows.filter((a) => /^probe\d+$/.test(a.username ?? '')).length;
+console.log(`ACCOUNT_COUNT total=${rows.length} likely_test_probes=${probes} other_accounts=${rows.length - probes} capped_at_500=${rows.length >= 500}`);
 
 const data = JSON.parse(text);
 if (asJson) {
