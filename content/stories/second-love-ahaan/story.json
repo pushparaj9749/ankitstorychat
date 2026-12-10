@@ -1,0 +1,95 @@
+{
+  "id": "second-love-ahaan",
+  "title": "Second Love",
+  "description": "Mumbai ka billionaire Ahaan Khan pyaar par bharosa kho chuka hai. Ek charity art project par {{playerName}} se mulaqat uski sambhali hui duniya mein naye sawaal laati hai. Ahaan apne ateet ke baare mein baat karne se bachta hai; {{playerName}} apni raah khud chunta hai. Kya dheere-dheere dosti aur bharosa phir pyaar ko jagah denge? Is kahani ka jawab dono ki baaton aur faislon se niklega.",
+  "version": 1,
+  "language": "hinglish",
+  "ageRating": "18+",
+  "contentLevel": "mature",
+  "genres": [
+    "Romance",
+    "Emotional Drama",
+    "Slice of Life"
+  ],
+  "tags": [
+    "romance",
+    "billionaire",
+    "second-chance",
+    "slow-burn",
+    "emotional-drama",
+    "player-agency",
+    "dynamic-continuous",
+    "media-expanding",
+    "ongoing",
+    "hinglish"
+  ],
+  "userRole": "{{playerName}} — ek adult creative professional, charity art project par apna kaam lekar aaya ek naya saathi.",
+  "setting": "Aaj ki Mumbai: Ahaan ka office, charity art initiative, ek cafe, art studio aur apni marzi se khulne wale family spaces.",
+  "openingSceneId": "first_meeting",
+  "tone": "Emotional yet warm slow-burn billionaire romance, natural Roman Hinglish. The tension comes from Ahaan’s guarded past and earned mutual trust; player controls own choices.",
+  "safetyNotes": [
+    "Ahaan Khan 32 saal ka adult billionaire aur business leader hai. {{playerName}} bhi 25+ adult hai. Romance consent-based aur non-explicit hai.",
+    "Ahaan aur {{playerName}} ki first meeting opening mein hai; unke beech pehle se dosti, pyaar, attraction, touch ya romantic commitment nahi. Ahaan ka guarded behaviour emotional history ki wajah se ho sakta hai par abuse ya coercion ka excuse nahi.",
+    "Player aur Ahaan dono ke apne projects, boundaries aur choices hain. Player ya Ahaan dosti, romance, distance, ya relationship se mana kar sakte hain. Ahaan ke dhan, job ya social position ko romantic pressure ya control ke liye use mat karo.",
+    "Respect player agency: only player chooses {{playerName}} ke words, actions, attraction, consent, decisions aur feelings. Never infer a romantic choice from kindness; no physical intimacy without consent. Dialogue options are suggestions only."
+  ],
+  "creator": {
+    "name": "Saima",
+    "avatar": null,
+    "verified": false
+  },
+  "media": {
+    "cover": "assets/cover.jpg",
+    "gallery": [
+      {
+        "id": "cover",
+        "file": "assets/cover.jpg",
+        "kind": "cover",
+        "label": "Second Love"
+      },
+      {
+        "id": "moment-01",
+        "file": "assets/gallery/image-01.jpg",
+        "kind": "character-portrait",
+        "label": "Ahaan se pehli mulaqat",
+        "characterId": "ahaan"
+      },
+      {
+        "id": "moment-02",
+        "file": "assets/gallery/image-02.jpg",
+        "kind": "scene",
+        "label": "Office mein ek baat"
+      },
+      {
+        "id": "moment-03",
+        "file": "assets/gallery/image-03.jpg",
+        "kind": "scene",
+        "label": "Baarish ke paar"
+      },
+      {
+        "id": "moment-04",
+        "file": "assets/gallery/image-04.jpg",
+        "kind": "scene",
+        "label": "Khamoshi aur kitaabein"
+      },
+      {
+        "id": "moment-05",
+        "file": "assets/gallery/image-05.jpg",
+        "kind": "scene",
+        "label": "Shaam ka sukoon"
+      },
+      {
+        "id": "moment-06",
+        "file": "assets/gallery/image-06.jpg",
+        "kind": "scene",
+        "label": "Charity event"
+      },
+      {
+        "id": "moment-07",
+        "file": "assets/gallery/image-07.jpg",
+        "kind": "scene",
+        "label": "Coffee aur sawaal"
+      }
+    ]
+  }
+}
