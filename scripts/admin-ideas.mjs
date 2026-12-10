@@ -53,17 +53,6 @@ if (!res.ok) {
   process.exit(1);
 }
 
-// One-off aggregate account count; never log individual account details.
-const accountsRes = await fetch(`${base}/api/admin/accounts`, {
-  headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' },
-});
-if (!accountsRes.ok) throw new Error(`Account count request failed: HTTP ${accountsRes.status}`);
-const accountData = await accountsRes.json();
-if (!Array.isArray(accountData.accounts)) throw new Error('Account list is missing');
-const rows = accountData.accounts;
-const probes = rows.filter((a) => /^probe\d+$/.test(a.username ?? '')).length;
-console.log(`ACCOUNT_COUNT total=${rows.length} likely_test_probes=${probes} other_accounts=${rows.length - probes} capped_at_500=${rows.length >= 500}`);
-
 const data = JSON.parse(text);
 if (asJson) {
   console.log(JSON.stringify(data, null, 2));
