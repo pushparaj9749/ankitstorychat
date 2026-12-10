@@ -1,0 +1,22 @@
+{
+  "storyId": "second-love-ahaan",
+  "version": 1,
+  "shortTermWindow": 24,
+  "seedMemories": [
+    "Ahaan Khan is a 32-year-old billionaire who has lost faith in love after a painful past relationship; the details are not established.",
+    "{{playerName}} is an adult creative professional meeting Ahaan for the first time at an independent charity art project.",
+    "No player feelings, promises, prior familiarity, romantic choice or consent are established.",
+    "Sana coordinates the project; Ahaan funds it but does not own the player’s decisions."
+  ],
+  "extractionHints": [
+    "Player-chosen name, identity, exact choices, boundaries and consent; do not infer player feelings.",
+    "Ahaan’s actual statements about his past, trust, boundaries, growth and who knows each fact.",
+    "Charity project decisions, collaboration, career events, relationship changes and honest promises.",
+    "Private conversations and exactly who was present; no automatic reveals."
+  ],
+  "neverRemember": [
+    "Credentials or sensitive real-world information.",
+    "Unchosen choices or guessed player thoughts and romantic consent.",
+    "A fixed future relationship, wedding, traumatic past detail or gallery image as fact."
+  ]
+}

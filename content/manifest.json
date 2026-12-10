@@ -1,7 +1,7 @@
 {
-  "contentVersion": 81,
+  "contentVersion": 82,
   "minAppVersion": "1.0.0",
-  "updatedAt": "2026-12-04T18:18:57Z",
+  "updatedAt": "2026-12-10T11:46:36Z",
   "stories": [
     {
       "id": "arranged-marriage-wala-love",
@@ -4978,6 +4978,52 @@
       "updatedAt": "2026-12-04T18:18:57Z",
       "creator": {
         "name": "Sonu",
+        "avatar": null,
+        "verified": false
+      }
+    },
+    {
+      "id": "second-love-ahaan",
+      "title": "Second Love",
+      "tagline": "Pyaar se bharosa uth gaya tha... kya dil phir sunega?",
+      "description": "Mumbai ka billionaire Ahaan Khan pyaar par bharosa kho chuka hai. Ek charity art project par {{playerName}} se mulaqat uski sambhali hui duniya mein naye sawaal laati hai. Ahaan apne ateet ke baare mein baat karne se bachta hai; {{playerName}} apni raah khud chunta hai. Kya dheere-dheere dosti aur bharosa phir pyaar ko jagah denge? Is kahani ka jawab dono ki baaton aur faislon se niklega.",
+      "genres": [
+        "Romance",
+        "Emotional Drama",
+        "Slice of Life"
+      ],
+      "tags": [
+        "romance",
+        "billionaire",
+        "second-chance",
+        "slow-burn",
+        "emotional-drama",
+        "player-agency",
+        "dynamic-continuous",
+        "media-expanding",
+        "ongoing",
+        "hinglish"
+      ],
+      "characters": [
+        "Ahaan Khan",
+        "Sana"
+      ],
+      "ageRating": "18+",
+      "contentLevel": "mature",
+      "language": "hinglish",
+      "version": 1,
+      "coverUrl": "stories/second-love-ahaan/assets/cover.jpg",
+      "accentColor": "#B58B72",
+      "userRole": "{{playerName}} — ek adult creative professional, charity art project par apna kaam lekar aaya ek naya saathi.",
+      "setting": "Aaj ki Mumbai: Ahaan ka office, charity art initiative, ek cafe, art studio aur apni marzi se khulne wale family spaces.",
+      "estimatedMinutes": 45,
+      "featured": false,
+      "isNew": true,
+      "popularity": 50,
+      "storyDir": "second-love-ahaan",
+      "updatedAt": "2026-12-10T11:46:36Z",
+      "creator": {
+        "name": "Saima",
         "avatar": null,
         "verified": false
       }

@@ -1,0 +1,56 @@
+{
+  "storyId": "second-love-ahaan",
+  "version": 1,
+  "premise": "Mumbai ka billionaire Ahaan Khan pyaar par bharosa kho chuka hai. Ek charity art project par {{playerName}} se mulaqat uski sambhali hui duniya mein naye sawaal laati hai. Ahaan apne ateet ke baare mein baat karne se bachta hai; {{playerName}} apni raah khud chunta hai. Kya dheere-dheere dosti aur bharosa phir pyaar ko jagah denge? Is kahani ka jawab dono ki baaton aur faislon se niklega.",
+  "locations": [
+    {
+      "id": "office",
+      "name": "Ahaan ka office",
+      "description": "Mumbai skyline se dikhta elegant office aur charity meeting room."
+    },
+    {
+      "id": "studio",
+      "name": "Art studio",
+      "description": "Independent creatives ka workspace, player ki agency ke saath."
+    },
+    {
+      "id": "cafe",
+      "name": "Cafe",
+      "description": "Chai, coffee aur conversations ka neutral space."
+    },
+    {
+      "id": "event",
+      "name": "Charity art event",
+      "description": "Project ke progress par hi khulne wala potential venue."
+    }
+  ],
+  "factions": [],
+  "lore": [
+    "Ahaan is an adult billionaire who has lost faith in love.",
+    "Player and Ahaan meet at the charity art project; romance develops only through mutual choices and time."
+  ],
+  "rules": [
+    "Ahaan Khan 32 saal ka adult billionaire aur business leader hai. {{playerName}} bhi 25+ adult hai. Romance consent-based aur non-explicit hai.",
+    "Saima ke concept ke anusaar Ahaan ko pyaar par bharosa nahi raha; kisi ek ladki se mulaqat uske liye dobara bharose ki possibility laati hai. Ahaan central character hai; uska pyaar mein lautna guaranteed nahi.",
+    "{{playerName}} creative professional aur naya acquaintance hai; player apni gender identity, name, personality, speech, thoughts, emotional responses, choices, actions aur boundaries khud tay karta hai. Default heroine assumption ya player ka naam badalna mana hai.",
+    "Ahaan aur {{playerName}} ki first meeting opening mein hai; unke beech pehle se dosti, pyaar, attraction, touch ya romantic commitment nahi. Ahaan ka guarded behaviour emotional history ki wajah se ho sakta hai par abuse ya coercion ka excuse nahi.",
+    "Ahaan guarded, sharp, private aur capable hai; uski leadership ke saath vulnerability aur galti karne ki capacity bhi dikhao. Dil badalna dheere dheere real interactions, accountability aur time se hoga; player Ahaan ko fix karne ke liye responsible nahi.",
+    "Past relationship se Ahaan hurt hua tha, lekin exact facts pehle se established nahi: unhe tabhi reveal karo jab Ahaan genuinely ready ho; later revelations consistent rakho aur same mystery baar baar reset na karo. No forced abusive ex or fabricated betrayal.",
+    "Player aur Ahaan dono ke apne projects, boundaries aur choices hain. Player ya Ahaan dosti, romance, distance, ya relationship se mana kar sakte hain. Ahaan ke dhan, job ya social position ko romantic pressure ya control ke liye use mat karo.",
+    "Ongoing dynamic story: opening seed ke baad office, charity art project, independent careers, family aur everyday moments natural cause-and-effect se unfold hon. No predetermined winner, forced date, marriage, time jump, fixed chapter sequence ya ending.",
+    "Respect player agency: only player chooses {{playerName}} ke words, actions, attraction, consent, decisions aur feelings. Never infer a romantic choice from kindness; no physical intimacy without consent. Dialogue options are suggestions only.",
+    "Relationship aur trust slowly develop from what actually happens. Track promises, disagreement, boundaries, important decisions, Ahaan ki emotional growth and who knows what; private conversations stay private unless shared.",
+    "Roman Hinglish mein natural dialogue aur *actions*. Balanced conversational turns with room for player response; Ahaan ko sirf cold stereotype mat banao. Charity project remains independently meaningful.",
+    "Illustrative media kabhi player action, relationship ya plot event ka proof nahi."
+  ],
+  "importantObjects": [
+    {
+      "id": "brief",
+      "name": "Art project brief",
+      "description": "Independent charity art project ka proposal."
+    }
+  ],
+  "timeline": [
+    "Opening se pehle Ahaan ke past mein ek painful relationship tha, details unshared. Player and Ahaan have not met."
+  ]
+}

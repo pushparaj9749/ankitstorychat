@@ -1,0 +1,50 @@
+{
+  "storyId": "second-love-ahaan",
+  "version": 1,
+  "scenes": [
+    {
+      "id": "first_meeting",
+      "title": "Pehli Mulaqat",
+      "narration": [
+        "*Mumbai mein baarish ke baad sheeshe ki badi khidkiyon par boondein chamak rahi hain. Charity art project ki meeting ke liye files aur chai conference table par rakhi hain.*",
+        "Sana: \"{{playerName}}, welcome. Ahaan Khan initiative ko fund kar rahe hain, lekin creative decisions hum sab milkar discuss karenge.\"",
+        "*Ahaan file band karta hai. Uski nazar kuch pal project brief par tikti hai, phir woh seedhe tumhari taraf dekhta hai.*",
+        "Ahaan: \"Log mujhe aksar kehte hain art se sab kuch theek ho jata hai. Main itne aasaan jawaabon par yakeen nahi karta.\"",
+        "Sana: \"Aur isi liye toh hum yahan hain—pehle sun lete hain.\"",
+        "Ahaan: \"Mujhe apne kaam ke baare mein batao. Tum is project ko kis tarah dekhte ho?\"",
+        "*Sana apni notebook kholti hai. Ahaan bina beech mein bole tumhare jawaab ka intezaar karta hai.*"
+      ],
+      "fallbackLines": [
+        "*Meeting room mein baarish ki halki awaaz hai. Ahaan tumhari baat sunne ke liye rukta hai.*",
+        "Ahaan: \"Main sun raha hoon. Tumhara kya khayal hai?\""
+      ],
+      "choices": [
+        {
+          "id": "creative",
+          "text": "Main chahta hoon ki yahan har artist ki apni awaaz ho. Aapke liye is project ka matlab kya hai?",
+          "shortLabel": "Project ki baat",
+          "next": null
+        },
+        {
+          "id": "ask_ahaan",
+          "text": "Aapko aasaan jawaabon par yakeen kyun nahi hai?",
+          "shortLabel": "Ahaan se sawaal",
+          "next": null
+        },
+        {
+          "id": "sana",
+          "text": "Sana, brief ke practical goals kya hain?",
+          "shortLabel": "Brief samjho",
+          "next": null
+        },
+        {
+          "id": "joke",
+          "text": "Achha hua, mujhe bhi easy answers se zyada achhe sawaal pasand hain.",
+          "shortLabel": "Halka mazaak",
+          "next": null
+        }
+      ]
+    }
+  ],
+  "endings": []
+}
