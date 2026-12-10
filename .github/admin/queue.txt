@@ -22,6 +22,6 @@
 # Accepted idea_mx0bgc02_8ok0wv0e: HTTP 200; commented out to prevent repeat notifications.
 # Accepted test suggestion idea_mx4s0o2f_pw9x2knv: HTTP 200; no story requested; disabled to prevent repeats.
 # Accepted Sonu idea_mx8hc39x_ouqdh2bu: HTTP 200; disabled to prevent repeat notifications.
-accept idea_mxhfd938_cbixqbs6
-accept idea_mxhf5glw_4gz5j2lh
-accept idea_mxhf06hs_0961uqcf
+# Accepted Second Love (Saima) idea_mxhfd938_cbixqbs6: HTTP 200; disabled to prevent repeats.
+# Accepted Wrong Number Right Mafia (Saima) idea_mxhf5glw_4gz5j2lh: HTTP 200; disabled to prevent repeats.
+# Accepted You Promise Me Forever (Salar) idea_mxhf06hs_0961uqcf: HTTP 200; disabled to prevent repeats.
