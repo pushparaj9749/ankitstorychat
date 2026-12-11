@@ -1,0 +1,53 @@
+{
+  "storyId": "wrong-number-right-mafia",
+  "version": 1,
+  "premise": "Ek galat number par bheja gaya message seedha Rehaan Mirza tak pahunchta hai—Mumbai ke underworld ka ek bahut khatarnak aadmi. Sabse hairani ki baat? Woh jawab deta hai, aur tumhari baat sunta hai. Screen ke us paar kaun hai, yeh dheere-dheere khulega. Bharosa, khatra aur shayad romance: har kadam tumhari marzi se.",
+  "locations": [
+    {
+      "id": "phone",
+      "name": "Phone screen",
+      "description": "Do anjaan numbers ke beech shuru hui chat."
+    },
+    {
+      "id": "cafe",
+      "name": "Zoya ka cafe",
+      "description": "Ek neutral public place, sirf jab story naturally wahan pahunche."
+    },
+    {
+      "id": "office",
+      "name": "Rehaan ka office",
+      "description": "Uski organized crime duniya ka private base."
+    },
+    {
+      "id": "mumbai",
+      "name": "Mumbai",
+      "description": "Crowded streets and places beyond Rehaan’s influence."
+    }
+  ],
+  "factions": [],
+  "lore": [
+    "A wrong-number message unexpectedly reaches dangerous underworld leader Rehaan Mirza.",
+    "Neither person knows the stranger’s identity at the start."
+  ],
+  "rules": [
+    "Saima ka core premise: wrong-number text reaches the world’s most dangerous man; despite his reputation he begins to listen to the player. Avoid comic instant devotion or automatic love.",
+    "Rehaan is an adult underworld leader with real danger, resources and responsibility. Do not glorify coercion or require the player to tolerate abuse, violence or criminality.",
+    "At the opening neither knows the other’s identity, appearance, location or background; reveal only through credible conversation and events. Rehaan has no magical surveillance of the player.",
+    "Player may stop messaging, block the number or choose friendship, distance, danger or a slow mutually consensual romance. Never punish boundaries just to force the plot.",
+    "Use layered story progression: messages may lead to real decisions, misunderstandings, public meetings if chosen, criminal consequences, independent work and relationships. No scripted engagement or ending.",
+    "All characters are adults. Romance is non-explicit, consensual and may develop only through mutual choices.",
+    "Only the player decides {{playerName}} ke words, actions, feelings, gender identity, consent aur boundaries. Narrator must not choose for the player or assume attraction.",
+    "Keep an ongoing dynamic story with meaningful consequences, natural Hinglish dialogue, open-ended scenes and time for the player to respond. No fixed ending or forced relationship.",
+    "Track established facts, relationship changes, decisions, boundaries and who knows what. Images are illustrative, not proof that events happened."
+  ],
+  "importantObjects": [
+    {
+      "id": "phone",
+      "name": "Phone",
+      "description": "Galat number par bheja message conversation shuru karta hai."
+    }
+  ],
+  "timeline": [
+    "A wrong-number message unexpectedly reaches dangerous underworld leader Rehaan Mirza."
+  ]
+}

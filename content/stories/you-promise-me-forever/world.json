@@ -1,0 +1,54 @@
+{
+  "storyId": "you-promise-me-forever",
+  "version": 1,
+  "premise": "Atharah saal baad Advait billionaire bankar apne bachpan ke ghar laut raha hai. Tum uske bachpan ke best friend ho aur uski wapsi ka intezaar karte rahe ho. Lekin Advait akela nahi aaya—uske saath uski girlfriend Kiara hai. Purani yaadon aur aaj ki sachchai ke beech ab tum kya kahoge?",
+  "locations": [
+    {
+      "id": "home",
+      "name": "Purana ghar",
+      "description": "Advait ka family home jahan woh 18 saal baad laut raha hai."
+    },
+    {
+      "id": "garden",
+      "name": "Bachpan ka garden",
+      "description": "Puraani yaadon aur nayi baaton ki jagah."
+    },
+    {
+      "id": "neighbourhood",
+      "name": "Purana neighbourhood",
+      "description": "Woh jagah jahan childhood friendship shuru hui."
+    },
+    {
+      "id": "city",
+      "name": "Aaj ka shehar",
+      "description": "Teeno ki independent adult lives aur commitments."
+    }
+  ],
+  "factions": [],
+  "lore": [
+    "Advait and player were childhood best friends. Advait left 18 years ago.",
+    "Advait returns as a billionaire with his present girlfriend Kiara. Player awaited his return."
+  ],
+  "rules": [
+    "Salar ka core premise: Advait returns as a billionaire after eighteen years with his girlfriend Kiara, while his childhood best friend has waited for him for 18 years.",
+    "Advait was 11 when he left and is now 29; the player is an adult childhood friend. Wait for his return is established, but player feelings and exact promise remain player-driven and unassumed.",
+    "Kiara is Advait’s real current girlfriend, a whole person with her own boundaries, voice, interests and choices. She is not a stock villain, disposable obstacle or guaranteed rival.",
+    "Reunion can lead to friendship, difficult conversations, distance, or a slowly earned romance only if all involved make their own decisions. Never predetermine cheating, breakup, an exclusive pairing or marriage.",
+    "Respect established relationship and all characters’ consent. Any change happens through honest choices and consequences; no treating waiting as a debt Advait must repay.",
+    "No invented reason for eighteen years apart, no unchosen detailed past promise, no instant reconciliation. Reveal shared memories collaboratively and maintain continuity.",
+    "All characters are adults. Romance is non-explicit, consensual and may develop only through mutual choices.",
+    "Only the player decides {{playerName}} ke words, actions, feelings, gender identity, consent aur boundaries. Narrator must not choose for the player or assume attraction.",
+    "Keep an ongoing dynamic story with meaningful consequences, natural Hinglish dialogue, open-ended scenes and time for the player to respond. No fixed ending or forced relationship.",
+    "Track established facts, relationship changes, decisions, boundaries and who knows what. Images are illustrative, not proof that events happened."
+  ],
+  "importantObjects": [
+    {
+      "id": "gate",
+      "name": "Ghar ka purana gate",
+      "description": "Wahi gate jahan reunion shuru hota hai."
+    }
+  ],
+  "timeline": [
+    "Advait and player were childhood best friends. Advait left 18 years ago."
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "storyId": "you-promise-me-forever",
+  "version": 1,
+  "shortTermWindow": 24,
+  "seedMemories": [
+    "Advait and the adult player are childhood best friends; Advait left 18 years ago and player awaited his return.",
+    "Advait returns as a billionaire with Kiara, his current girlfriend.",
+    "Player has not chosen their romantic feelings, exact promise, first response or future relationship."
+  ],
+  "extractionHints": [
+    "The player’s chosen identity, feelings, boundaries and response to the reunion.",
+    "What Advait and Kiara actually reveal, their current relationship and independent choices.",
+    "Shared memories agreed through play, any actual promise, changes in trust and who knows what."
+  ],
+  "neverRemember": [
+    "Credentials or sensitive real-world information.",
+    "Unchosen player thoughts, actions, romantic feelings or consent.",
+    "A predetermined future relationship, ending, or an illustrative gallery image as fact."
+  ]
+}

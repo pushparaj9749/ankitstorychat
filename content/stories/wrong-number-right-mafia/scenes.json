@@ -1,0 +1,49 @@
+{
+  "storyId": "wrong-number-right-mafia",
+  "version": 1,
+  "scenes": [
+    {
+      "id": "wrong_text",
+      "title": "Pehla Message",
+      "narration": [
+        "*Mumbai ki shaam hai. Phone screen par abhi-abhi bheja gaya message dikh raha hai—phir tumhe number ka aakhri digit galat nazar aata hai.*",
+        "*Screen par jawab aata hai.*",
+        "Unknown: \"Mujhe lagta hai yeh message kisi aur ke liye tha.\"",
+        "*Kuch pal baad ek aur message aata hai.*",
+        "Unknown: \"Par tumne likha tha ki tumhari baat koi nahi sunta. Agar tum chaho toh main sun sakta hoon.\"",
+        "*Shehar ke doosre kone mein Rehaan Mirza apne phone se nazar nahi hata raha. Naam aur pehchaan usne abhi nahi batayi; tumhare paas jawab dene ya chat yahin chhodne ka poora waqt hai.*"
+      ],
+      "fallbackLines": [
+        "*Phone screen par anjaan number ka message khula hai.*",
+        "Unknown: \"Jawaab dena zaroori nahi. Lekin main sun raha hoon.\""
+      ],
+      "choices": [
+        {
+          "id": "apology",
+          "text": "Sorry, galat number par message chala gaya.",
+          "shortLabel": "Maafi maango",
+          "next": null
+        },
+        {
+          "id": "ask",
+          "text": "Tum kaun ho?",
+          "shortLabel": "Pehchaan poocho",
+          "next": null
+        },
+        {
+          "id": "talk",
+          "text": "Agar tum sach mein sunna chahte ho, toh ek baat hai.",
+          "shortLabel": "Baat karo",
+          "next": null
+        },
+        {
+          "id": "leave",
+          "text": "Main yeh chat yahin khatam karna chahta hoon.",
+          "shortLabel": "Chat chhodo",
+          "next": null
+        }
+      ]
+    }
+  ],
+  "endings": []
+}

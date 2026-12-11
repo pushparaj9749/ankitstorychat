@@ -1,0 +1,50 @@
+{
+  "storyId": "you-promise-me-forever",
+  "version": 1,
+  "scenes": [
+    {
+      "id": "homecoming",
+      "title": "Atharah Saal Baad",
+      "narration": [
+        "*Purane ghar ka lohe ka gate khulta hai. Atharah saal ke intezaar ke baad Advait aaj laut raha hai—ab bachpan wala ladka nahi, ek successful billionaire.*",
+        "*Gaadi se Advait utarta hai. Kuch pal ke liye woh ghar ki dehleez aur phir tumhari taraf dekhta hai. Uske saath ek aur aurat hai.*",
+        "Advait: \"{{playerName}}... atharah saal. Mujhe samajh nahi aa raha pehle kya kahoon.\"",
+        "*Woh ek chhoti si saans leta hai aur apne saath khadi aurat ki taraf ishara karta hai.*",
+        "Advait: \"Yeh Kiara hai. Meri girlfriend.\"",
+        "Kiara: \"Hi, main Kiara. Tumse milkar achha laga.\"",
+        "*Purane gate ke paas kuch pal ki khamoshi hai. Advait aur Kiara tumhare jawaab ka intezaar karte hain.*"
+      ],
+      "fallbackLines": [
+        "*Purane ghar ke gate par Advait aur Kiara tumhare saamne khade hain.*",
+        "Advait: \"Main sun raha hoon, {{playerName}}. Tum jo kehna chaho keh sakte ho.\""
+      ],
+      "choices": [
+        {
+          "id": "greet",
+          "text": "Advait... itne saalon baad. Kaise ho?",
+          "shortLabel": "Advait se baat",
+          "next": null
+        },
+        {
+          "id": "kiara",
+          "text": "Hi Kiara, tumse milkar achha laga.",
+          "shortLabel": "Kiara se milo",
+          "next": null
+        },
+        {
+          "id": "honest",
+          "text": "Mujhe tumhari wapsi ka intezaar tha. Bahut kuch badal gaya hai.",
+          "shortLabel": "Sach bolo",
+          "next": null
+        },
+        {
+          "id": "space",
+          "text": "Mujhe thoda waqt chahiye.",
+          "shortLabel": "Waqt lo",
+          "next": null
+        }
+      ]
+    }
+  ],
+  "endings": []
+}
