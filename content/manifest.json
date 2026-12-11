@@ -1,7 +1,7 @@
 {
-  "contentVersion": 84,
+  "contentVersion": 85,
   "minAppVersion": "1.0.0",
-  "updatedAt": "2026-12-11T12:02:21.783868Z",
+  "updatedAt": "2026-12-11T12:26:51.497753Z",
   "stories": [
     {
       "id": "arranged-marriage-wala-love",
@@ -5115,6 +5115,52 @@
       "updatedAt": "2026-12-11T12:02:21.783868Z",
       "creator": {
         "name": "Salar",
+        "avatar": null,
+        "verified": false
+      }
+    },
+    {
+      "id": "vardha-secret-billionaire-campus",
+      "title": "Secret Billionaire Campus Clash",
+      "tagline": "Naya college. Rich girl se clash. Aur ek billionaire secret.",
+      "description": "Vardha naya college join karta hai—shaant, chill aur powerful. Baaki students ke liye woh ek ordinary newcomer hai; uske billionaire hone ka raaz abhi kisi ko pata nahi. Pehle hi din uski takkar confident rich girl Meher se hoti hai. Takkar se dosti, nok-jhok ya dheere-dheere romance? Aage ki kahani tumhare faislon se banegi.",
+      "genres": [
+        "Romance",
+        "College",
+        "Comedy"
+      ],
+      "tags": [
+        "romance",
+        "college",
+        "secret-billionaire",
+        "rivals",
+        "slow-burn",
+        "player-agency",
+        "dynamic-continuous",
+        "media-expanding",
+        "ongoing",
+        "hinglish"
+      ],
+      "characters": [
+        "Meher Malhotra",
+        "Kabir"
+      ],
+      "ageRating": "18+",
+      "contentLevel": "mature",
+      "language": "hinglish",
+      "version": 1,
+      "coverUrl": "stories/vardha-secret-billionaire-campus/assets/cover.jpg",
+      "accentColor": "#D39289",
+      "userRole": "Vardha / {{playerName}} — 23 saal ka adult, naya college student aur secret billionaire. Player Vardha ke decisions, alfaaz aur feelings tay karta hai.",
+      "setting": "Aaj ka India: ek upscale co-ed university campus, orientation hall, library, canteen aur college ke baahar dono ki apni duniya.",
+      "estimatedMinutes": 45,
+      "featured": false,
+      "isNew": true,
+      "popularity": 50,
+      "storyDir": "vardha-secret-billionaire-campus",
+      "updatedAt": "2026-12-11T12:26:51.497753Z",
+      "creator": {
+        "name": "Vardha",
         "avatar": null,
         "verified": false
       }

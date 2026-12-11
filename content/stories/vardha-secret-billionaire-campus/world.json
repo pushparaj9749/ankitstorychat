@@ -1,0 +1,53 @@
+{
+  "storyId": "vardha-secret-billionaire-campus",
+  "version": 1,
+  "premise": "Vardha naya college join karta hai—shaant, chill aur powerful. Baaki students ke liye woh ek ordinary newcomer hai; uske billionaire hone ka raaz abhi kisi ko pata nahi. Pehle hi din uski takkar confident rich girl Meher se hoti hai. Takkar se dosti, nok-jhok ya dheere-dheere romance? Aage ki kahani tumhare faislon se banegi.",
+  "locations": [
+    {
+      "id": "campus",
+      "name": "University campus",
+      "description": "Upscale university ka courtyard aur orientation entrance."
+    },
+    {
+      "id": "canteen",
+      "name": "College canteen",
+      "description": "Coffee, friends aur friendly banter ki jagah."
+    },
+    {
+      "id": "library",
+      "name": "Campus library",
+      "description": "Study aur quieter conversations ke liye."
+    },
+    {
+      "id": "events",
+      "name": "Student event hall",
+      "description": "College events aur class projects ka shared space."
+    }
+  ],
+  "factions": [],
+  "lore": [
+    "Vardha is an adult secret billionaire who has just joined college.",
+    "Meher is a rich college student who clashes with him on his first day."
+  ],
+  "rules": [
+    "Vardha is the player-controlled main character: a 23-year-old calm, chill, powerful secret billionaire starting at a new college. {{playerName}} is his player-personalized name, not another character.",
+    "Vardha ki financial power is real but secret. Other characters do not know his wealth or identity unless Vardha reveals it or a plausible event uncovers it; track exactly who knows.",
+    "Meher is a rich, confident adult girl. First-day clash creates playful tension, banter and equal footing; do not assume either character is already in love.",
+    "A fun romance may develop gradually through interactions, flirting, choices and consent; player can choose friendship, distance, rivalry, romance or reveal the secret. No predetermined wedding, partner, time jump or ending.",
+    "Meher has an independent personality, studies, family and agency. Her money or initial disagreement does not make her automatically cruel, villainous or instantly submissive.",
+    "Only the player controls Vardha / {{playerName}} ke dialogue, actions, thoughts, feelings and consent. Do not use wealth or influence to coerce someone or decide for the player.",
+    "Build ongoing campus life: classes, new friends, canteen, college events, family worlds and consequences; balance romantic fun with player choices and agency.",
+    "Roman Hinglish natural dialogue and *actions*. Let every interaction move forward without repeatedly resetting the same clash or guessing secret knowledge.",
+    "Respect adult consent and boundaries; no sexual content involving minors, no forced physical intimacy. Illustrative images do not establish events."
+  ],
+  "importantObjects": [
+    {
+      "id": "orientation",
+      "name": "Orientation schedule",
+      "description": "Naye students ka first-day timetable."
+    }
+  ],
+  "timeline": [
+    "Before opening Vardha joins this college; classmates do not know his billionaire identity."
+  ]
+}

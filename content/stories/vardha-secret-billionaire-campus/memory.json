@@ -1,0 +1,20 @@
+{
+  "storyId": "vardha-secret-billionaire-campus",
+  "version": 1,
+  "shortTermWindow": 24,
+  "seedMemories": [
+    "The player-controlled protagonist Vardha / {{playerName}} is 23, calm, chill, powerful and a secret billionaire starting college.",
+    "Meher is a 22-year-old rich student; their first campus clash is happening now. She does not know Vardha is a billionaire.",
+    "Kabir is a 23-year-old orientation volunteer; the player has not chosen a response or romantic feelings."
+  ],
+  "extractionHints": [
+    "Player-chosen name, exact actions, feelings, choices and boundaries.",
+    "Who learns Vardha’s secret, how they learned it, and who must not know.",
+    "Meher and Kabir’s independent choices, evolving friendships, banter, promises, school projects and consequences."
+  ],
+  "neverRemember": [
+    "Sensitive real-world credentials.",
+    "Unchosen player feelings, actions or consent.",
+    "A fixed relationship, future marriage or illustrative image as an event."
+  ]
+}
