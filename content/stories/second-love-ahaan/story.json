@@ -56,7 +56,7 @@
       },
       {
         "id": "heroine-01",
-        "file": "assets/gallery/heroine-01.jpg",
+        "file": "assets/gallery/image-08.jpg",
         "kind": "scene",
         "label": "Art studio"
       },
@@ -68,7 +68,7 @@
       },
       {
         "id": "heroine-02",
-        "file": "assets/gallery/heroine-02.jpg",
+        "file": "assets/gallery/image-09.jpg",
         "kind": "scene",
         "label": "Cafe mein chai"
       },
@@ -80,7 +80,7 @@
       },
       {
         "id": "heroine-03",
-        "file": "assets/gallery/heroine-03.jpg",
+        "file": "assets/gallery/image-10.jpg",
         "kind": "scene",
         "label": "Canvas ke paas"
       },
@@ -92,7 +92,7 @@
       },
       {
         "id": "heroine-04",
-        "file": "assets/gallery/heroine-04.jpg",
+        "file": "assets/gallery/image-11.jpg",
         "kind": "scene",
         "label": "Baarish ki shaam"
       },
@@ -104,7 +104,7 @@
       },
       {
         "id": "heroine-05",
-        "file": "assets/gallery/heroine-05.jpg",
+        "file": "assets/gallery/image-12.jpg",
         "kind": "scene",
         "label": "Kitaabon ke beech"
       },
@@ -116,7 +116,7 @@
       },
       {
         "id": "heroine-06",
-        "file": "assets/gallery/heroine-06.jpg",
+        "file": "assets/gallery/image-13.jpg",
         "kind": "scene",
         "label": "Art exhibition"
       },
@@ -128,13 +128,13 @@
       },
       {
         "id": "heroine-07",
-        "file": "assets/gallery/heroine-07.jpg",
+        "file": "assets/gallery/image-14.jpg",
         "kind": "scene",
         "label": "Terrace ki shaam"
       },
       {
         "id": "heroine-08",
-        "file": "assets/gallery/heroine-08.jpg",
+        "file": "assets/gallery/image-15.jpg",
         "kind": "scene",
         "label": "Creative workspace"
       }
