@@ -31,6 +31,7 @@ import { ArtBackdrop } from '../components/ArtBackdrop';
 import { GridCard } from '../components/StoryCard';
 import { NaturalImage } from '../components/NaturalImage';
 import { CreatorAvatar } from '../components/CreatorAvatar';
+import { CreatorProfileLink } from '../components/CreatorProfileLink';
 import { AgeBadge, GenreChip, SectionHeader } from '../components/bits';
 import { ErrorState, LoadingState, OfflineState } from '../components/states';
 import { getBundledCoverSource, getBundle, mediaApiUrl, coverApiUrl, effectiveContentApiBaseUrl, StoryContentError } from '../content/loader';
@@ -526,7 +527,7 @@ export function StoryDetail({ navigation, route }: Props) {
             </View>
           ) : null}
 
-          <CreatorBlock creator={bundle.creator} storyDir={bundle.meta.storyDir} />
+          <CreatorBlock creator={meta?.creator ?? bundle.creator} storyDir={bundle.meta.storyDir} navigation={navigation} />
           <SimilarStoriesBlock storyId={storyId} navigation={navigation} />
 
           <SectionHeader title="Share karo" />
@@ -698,7 +699,7 @@ function LightboxImage({ url, accent }: { url: string; accent: string }) {
   );
 }
 
-function CreatorBlock({ creator, storyDir }: { creator: StoryCreator; storyDir: string }) {
+function CreatorBlock({ creator, storyDir, navigation }: { creator: StoryCreator; storyDir: string; navigation: Props['navigation'] }) {
   const { theme, settings } = useApp();
   const apiBase = effectiveContentApiBaseUrl(settings?.contentApiBaseUrl);
   const display: StoryCreator = {
@@ -724,6 +725,7 @@ function CreatorBlock({ creator, storyDir }: { creator: StoryCreator; storyDir: 
           <Text style={[styles.creatorSub, { color: theme.textDim }]}>
             {display.name === KISSA_OWNER_CREATOR.name ? 'Kissa creator' : 'Community storyteller'}
           </Text>
+          <CreatorProfileLink creator={creator} onOpenStory={(id) => navigation.push('StoryDetail', { storyId: id })} />
         </View>
       </View>
     </>

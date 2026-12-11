@@ -38,6 +38,7 @@ import {
 } from './media';
 import type { ImageMime, MediaKind } from './media';
 import { dbFor } from './accounts/store';
+import { ensureCreatorProfile } from './creatorProfiles';
 
 export const SUBMISSION_TTL_SECONDS = 24 * 60 * 60; // 24h
 /** How long a rejection marker answers status checks. */
@@ -923,6 +924,7 @@ export async function mirrorSubmission(
         sub.client ?? null,
       )
       .run();
+    if (accountId) await ensureCreatorProfile(env, accountId);
   } catch {
     // D1 unavailable — never block the submission on the mirror.
   }
@@ -977,6 +979,9 @@ async function recordDecision(
       .bind(status, decidedAt, sub.id)
       .run();
     if (!accountId) return;
+    // Retry profile creation after a transient failure at submit time. Never let
+    // a profile failure suppress the existing acceptance/rejection notification.
+    try { await ensureCreatorProfile(env, accountId); } catch { /* next migration or submission can retry */ }
     const { notifySubmissionAccepted, notifySubmissionRejected } = await import('./accounts/service');
     if (status === 'accepted') {
       await notifySubmissionAccepted(env, { accountId, submissionId: sub.id, title: sub.title });
@@ -1227,10 +1232,10 @@ async function writeAcceptedIndex(kv: KVNamespace | undefined, ids: string[]): P
   await kv.put(KV.ACCEPTED_STORY_INDEX, JSON.stringify(ids));
 }
 
-export async function listAcceptedStories(env: Env): Promise<{ storyDir: string; manifestEntry: Record<string, unknown>; bundle: StorySubmissionPayload }[]> {
+export async function listAcceptedStories(env: Env): Promise<{ submissionId: string; storyDir: string; manifestEntry: Record<string, unknown>; bundle: StorySubmissionPayload }[]> {
   const kv = kvFor(env);
   const ids = await readAcceptedIndex(kv);
-  const out: { storyDir: string; manifestEntry: Record<string, unknown>; bundle: StorySubmissionPayload }[] = [];
+  const out: { submissionId: string; storyDir: string; manifestEntry: Record<string, unknown>; bundle: StorySubmissionPayload }[] = [];
   for (const id of ids) {
     const raw = await kv.get(accKey(id));
     if (!raw) continue;
@@ -1238,7 +1243,7 @@ export async function listAcceptedStories(env: Env): Promise<{ storyDir: string;
       const sub = JSON.parse(raw) as Submission;
       const check = prePublishChecks(sub);
       if (!check.ok) continue;
-      out.push({ storyDir: check.storyDir, manifestEntry: check.manifestEntry, bundle: check.bundle });
+      out.push({ submissionId: sub.id, storyDir: check.storyDir, manifestEntry: check.manifestEntry, bundle: check.bundle });
     } catch { /* skip corrupted entries */ }
   }
   return out;

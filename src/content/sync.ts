@@ -21,7 +21,7 @@ export interface CatalogSyncResult {
 function signature(m: ContentManifest): string {
   return (
     m.stories
-      .map((s) => `${s.id}@${s.version ?? 0}@${s.updatedAt ?? ''}`)
+      .map((s) => `${s.id}@${s.version ?? 0}@${s.updatedAt ?? ''}@${s.creator?.id ?? ''}`)
       .sort()
       .join('|') + `#${m.contentVersion}`
   );

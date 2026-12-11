@@ -159,6 +159,8 @@ export class MemD1 {
   accounts = new Map<string, AccountRow>();
   sessions = new Map<string, Session>();
   submissions = new Map<string, SubRow>();
+  creatorProfiles = new Map<string, { id: string; account_id: string; created_at: string }>();
+  creatorStorySources = new Map<string, string>();
   localSubmissionHistory = new Map<string, LocalHistoryRow>();
   notifications = new Map<string, NotifRow>();
   recoveries = new Map<string, RecoveryRow>();
@@ -175,6 +177,8 @@ export class MemD1 {
     this.accounts.clear();
     this.sessions.clear();
     this.submissions.clear();
+    this.creatorProfiles.clear();
+    this.creatorStorySources.clear();
     this.localSubmissionHistory.clear();
     this.notifications.clear();
     this.recoveries.clear();
@@ -324,6 +328,7 @@ export class MemD1 {
     if (sql.startsWith('DELETE FROM accounts WHERE id')) {
       const id = String(p[0]);
       this.accounts.delete(id);
+      this.creatorProfiles.delete(id);
       for (const [k, s] of [...this.sessions]) if (s.account_id === id) this.sessions.delete(k);
       for (const [k, n] of [...this.notifications]) if (n.account_id === id) this.notifications.delete(k);
       for (const s of this.submissions.values()) if (s.account_id === id) s.account_id = null;
@@ -421,6 +426,28 @@ export class MemD1 {
       for (const [key, row] of this.localSubmissionHistory) if (row.account_id === String(p[0])) this.localSubmissionHistory.delete(key);
       return { results: [] };
     }
+    // ---- creator profiles (public id is separate from the account id)
+    if (sql.startsWith('INSERT OR IGNORE INTO creator_profiles')) {
+      const [id, account, created] = p.map(String);
+      if (this.accounts.has(account) && !this.creatorProfiles.has(account)) {
+        this.creatorProfiles.set(account, { id, account_id: account, created_at: created });
+      }
+      return { results: [] };
+    }
+    if (sql.startsWith('SELECT submissions.id AS submission_id, creator_profiles.id AS creator_id')) {
+      const rows: Row[] = [];
+      for (const sub of this.submissions.values()) {
+        const account = sub.account_id && this.accounts.get(sub.account_id);
+        const profile = sub.account_id && this.creatorProfiles.get(sub.account_id);
+        if (sub.status === 'accepted' && account && account.status === 'active' && profile) {
+          rows.push({ submission_id: sub.id, creator_id: profile.id });
+        }
+      }
+      return { results: rows };
+    }
+    if (sql.startsWith('SELECT story_dir, submission_id FROM creator_story_sources')) {
+      return { results: [...this.creatorStorySources].map(([story_dir, submission_id]) => ({ story_dir, submission_id })) };
+    }
     // ---- submissions
     if (sql.startsWith('INSERT INTO submissions')) {
       const [id, account_id, type, status, title, genre, creator_name, payload, submitted_at, expires_at, client] = p;
@@ -444,6 +471,10 @@ export class MemD1 {
     if (sql.startsWith('SELECT * FROM submissions WHERE id')) {
       const s = this.submissions.get(String(p[0]));
       return { results: s ? [s as unknown as Row] : [] };
+    }
+    if (sql.startsWith('SELECT account_id FROM submissions WHERE id')) {
+      const s = this.submissions.get(String(p[0]));
+      return { results: s ? [{ account_id: s.account_id }] : [] };
     }
     if (sql.startsWith('UPDATE submissions SET status')) {
       // status, decided_at, id

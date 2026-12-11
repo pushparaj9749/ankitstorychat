@@ -25,3 +25,5 @@
 # Accepted Second Love (Saima) idea_mxhfd938_cbixqbs6: HTTP 200; disabled to prevent repeats.
 # Accepted Wrong Number Right Mafia (Saima) idea_mxhf5glw_4gz5j2lh: HTTP 200; disabled to prevent repeats.
 # Accepted You Promise Me Forever (Salar) idea_mxhf06hs_0961uqcf: HTTP 200; disabled to prevent repeats.
+
+# Accepted Vardha idea_mxiordte_r4vzb74c: HTTP 200; disabled to prevent repeat notifications.

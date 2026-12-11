@@ -34,6 +34,7 @@ import {
   type PublicAccount,
 } from './store';
 import type { Env } from '../submissions';
+import { ensureCreatorProfile } from '../creatorProfiles';
 
 /* ---------------- responses ---------------- */
 
@@ -595,6 +596,10 @@ export async function claimSubmissions(
     }
     await db.prepare('UPDATE submissions SET account_id = ? WHERE id = ? AND account_id IS NULL').bind(accountId, id).run();
     claimed.push(id);
+  }
+  if (claimed.length) {
+    // Claim history must remain usable even if profile provisioning is down.
+    try { await ensureCreatorProfile(env, accountId); } catch { /* retry on a later submission/deploy */ }
   }
   return { claimed, ignored };
 }

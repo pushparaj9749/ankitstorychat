@@ -30,6 +30,8 @@ export type StoryLanguage = 'hinglish' | 'english';
  *   untrusted user input without sanitisation.
  */
 export interface StoryCreator {
+  /** Server-issued public creator id, never an account id or a name-derived key. */
+  id?: string;
   name: string;
   avatar?: string | null;
   verified?: boolean;
