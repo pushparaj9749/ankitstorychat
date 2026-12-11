@@ -55,10 +55,22 @@
         "characterId": "ahaan"
       },
       {
+        "id": "heroine-01",
+        "file": "assets/gallery/heroine-01.jpg",
+        "kind": "scene",
+        "label": "Art studio"
+      },
+      {
         "id": "moment-02",
         "file": "assets/gallery/image-02.jpg",
         "kind": "scene",
         "label": "Office mein ek baat"
+      },
+      {
+        "id": "heroine-02",
+        "file": "assets/gallery/heroine-02.jpg",
+        "kind": "scene",
+        "label": "Cafe mein chai"
       },
       {
         "id": "moment-03",
@@ -67,10 +79,22 @@
         "label": "Baarish ke paar"
       },
       {
+        "id": "heroine-03",
+        "file": "assets/gallery/heroine-03.jpg",
+        "kind": "scene",
+        "label": "Canvas ke paas"
+      },
+      {
         "id": "moment-04",
         "file": "assets/gallery/image-04.jpg",
         "kind": "scene",
         "label": "Khamoshi aur kitaabein"
+      },
+      {
+        "id": "heroine-04",
+        "file": "assets/gallery/heroine-04.jpg",
+        "kind": "scene",
+        "label": "Baarish ki shaam"
       },
       {
         "id": "moment-05",
@@ -79,16 +103,40 @@
         "label": "Shaam ka sukoon"
       },
       {
+        "id": "heroine-05",
+        "file": "assets/gallery/heroine-05.jpg",
+        "kind": "scene",
+        "label": "Kitaabon ke beech"
+      },
+      {
         "id": "moment-06",
         "file": "assets/gallery/image-06.jpg",
         "kind": "scene",
         "label": "Charity event"
       },
       {
+        "id": "heroine-06",
+        "file": "assets/gallery/heroine-06.jpg",
+        "kind": "scene",
+        "label": "Art exhibition"
+      },
+      {
         "id": "moment-07",
         "file": "assets/gallery/image-07.jpg",
         "kind": "scene",
         "label": "Coffee aur sawaal"
+      },
+      {
+        "id": "heroine-07",
+        "file": "assets/gallery/heroine-07.jpg",
+        "kind": "scene",
+        "label": "Terrace ki shaam"
+      },
+      {
+        "id": "heroine-08",
+        "file": "assets/gallery/heroine-08.jpg",
+        "kind": "scene",
+        "label": "Creative workspace"
       }
     ]
   }

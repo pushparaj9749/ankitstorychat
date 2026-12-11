@@ -26,9 +26,11 @@ describe('Second Love', () => {
     expect(scenes.scenes[0].id).toBe(story.openingSceneId);
     expect(scenes.endings).toEqual([]);
   });
-  test('cover and seven unique gallery assets exist', () => {
-    expect(story.media.gallery).toHaveLength(8);
-    expect(new Set(story.media.gallery.map((g: { file: string }) => g.file)).size).toBe(8);
+  test('cover, original images and eight additional heroine images exist', () => {
+    expect(story.media.gallery).toHaveLength(16);
+    expect(new Set(story.media.gallery.map((g: { file: string }) => g.file)).size).toBe(16);
+    expect(story.media.gallery.filter((g: { id: string }) => g.id.startsWith('heroine-'))).toHaveLength(8);
+    expect(story.media.gallery.slice(0, 8).some((g: { id: string }) => g.id.startsWith('heroine-'))).toBe(true);
     for (const item of story.media.gallery) expect(fs.existsSync(path.join(dir, item.file))).toBe(true);
   });
 });
