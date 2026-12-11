@@ -1,0 +1,71 @@
+{
+  "id": "shadow-of-v",
+  "title": "Shadow of V",
+  "description": "St. Xavier’s ke campus mein Vardha ek scholarship student hai. Kisi ko nahi pata ki woh secret billionaire V hai. Audit file par Aarohi se pehli takkar hoti hai—aur campus ke raaz, bharosa aur unke beech ka rishta tumhare faislon se aage badhenge.",
+  "version": 1,
+  "language": "hinglish",
+  "ageRating": "18+",
+  "contentLevel": "mature",
+  "genres": [
+    "Romance",
+    "College",
+    "Thriller"
+  ],
+  "tags": [
+    "romance",
+    "college",
+    "secret-billionaire",
+    "slow-burn",
+    "player-agency",
+    "dynamic-continuous",
+    "media-expanding",
+    "ongoing",
+    "hinglish",
+    "mystery",
+    "rivals"
+  ],
+  "userRole": "Vardha / {{playerName}} — 23 saal ka adult scholarship student aur secret billionaire V; player uske decisions, actions, thoughts aur feelings control karta hai.",
+  "setting": "Aaj ka India: St. Xavier’s Institute of Management, hostel, library, campus corridors aur Aegis Global ki hidden duniya.",
+  "openingSceneId": "first_meeting",
+  "tone": "Romantic suspense, slow-burn banter and emotionally grounded Roman Hinglish.",
+  "safetyNotes": [
+    "All main characters are adults. Romance is consensual and non-explicit.",
+    "The player alone controls Vardha / {{playerName}}; images do not establish plot events.",
+    "Suspense and danger do not force outcomes or override consent."
+  ],
+  "creator": {
+    "name": "Vardha",
+    "avatar": null,
+    "verified": false
+  },
+  "media": {
+    "cover": "assets/cover.jpg",
+    "gallery": [
+      {
+        "id": "cover",
+        "file": "assets/cover.jpg",
+        "kind": "cover",
+        "label": "Shadow of V"
+      },
+      {
+        "id": "aarohi-01",
+        "file": "assets/gallery/image-01.jpg",
+        "kind": "character-portrait",
+        "label": "Aarohi at campus",
+        "characterId": "aarohi"
+      },
+      {
+        "id": "aarohi-02",
+        "file": "assets/gallery/image-02.jpg",
+        "kind": "scene",
+        "label": "Aarohi in the rain"
+      },
+      {
+        "id": "aarohi-03",
+        "file": "assets/gallery/image-03.jpg",
+        "kind": "scene",
+        "label": "Aarohi in the corridor"
+      }
+    ]
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "storyId": "shadow-of-v",
+  "version": 1,
+  "premise": "St. Xavier’s ke campus mein Vardha ek scholarship student hai. Kisi ko nahi pata ki woh secret billionaire V hai. Audit file par Aarohi se pehli takkar hoti hai—aur campus ke raaz, bharosa aur unke beech ka rishta tumhare faislon se aage badhenge.",
+  "locations": [
+    {
+      "id": "campus",
+      "name": "St. Xavier’s campus",
+      "description": "Upscale management institute ka rainy courtyard and auditorium."
+    },
+    {
+      "id": "library",
+      "name": "Old library",
+      "description": "Quiet campus library and basement."
+    },
+    {
+      "id": "hostel",
+      "name": "Hostel",
+      "description": "Scholarship students ke rooms and shared systems."
+    },
+    {
+      "id": "aegis",
+      "name": "Aegis Global",
+      "description": "Player’s confidential global business network."
+    }
+  ],
+  "factions": [],
+  "lore": [
+    "The player is secretly V, billionaire owner behind Aegis Global; his public cover is a scholarship student.",
+    "Aarohi is an independent student-council topper whose family knows a charity trustee.",
+    "A hidden syndicate and possible data leak are background possibilities, not events that already happened."
+  ],
+  "rules": [
+    "Vardha / {{playerName}} is the player-controlled adult protagonist. Only the player controls his speech, actions, thoughts, decisions and feelings.",
+    "V is the player’s secret billionaire identity; Aarohi and classmates do not know it unless revealed by the player or credible events. Track who knows what.",
+    "The player can choose whether to pursue his secret investigation, romance, friendship or another path. The syndicate, audit, data leak and protective stakes are setup, not mandatory future scenes.",
+    "Aarohi is independent and capable, not a prize. Her trust and romance develop naturally through interactions and mutual consent.",
+    "No forced kidnapping, revelation, conflict, rescue or ending; let the player shape events. Do not manufacture player feelings or actions.",
+    "Roman Hinglish dialogue; present characters act on their own goals and knowledge. All main characters are adults; no forced intimacy."
+  ],
+  "importantObjects": [
+    {
+      "id": "audit-file",
+      "name": "Student council audit file",
+      "description": "Aarohi ki confidential file, dropped at the opening."
+    }
+  ],
+  "timeline": [
+    "Vardha enters campus under his scholarship cover; the audit file falls before his first conversation with Aarohi."
+  ]
+}

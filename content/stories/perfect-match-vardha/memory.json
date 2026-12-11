@@ -1,0 +1,21 @@
+{
+  "storyId": "perfect-match-vardha",
+  "version": 1,
+  "shortTermWindow": 24,
+  "seedMemories": [
+    "The player is 23-year-old Vardha / {{playerName}}, a secret billionaire and scholarship student.",
+    "Aditya Karn is the player’s childhood friend, fellow inventor and confidant.",
+    "Ashi is a 22-year-old rich student; she does not know the billionaire secret. They are meeting in class.",
+    "Dadi raised the player at home; his father lives away and has not arrived at college."
+  ],
+  "extractionHints": [
+    "Player decisions, feelings, chosen relationships and boundaries.",
+    "Who knows the family wealth and how it is revealed.",
+    "Shared inventions, family developments, promises and Ashi’s evolving independent feelings."
+  ],
+  "neverRemember": [
+    "Real-world credentials.",
+    "Unchosen player actions, feelings or consent.",
+    "Illustrative images or possible future events as established facts."
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "storyId": "shadow-of-v",
+  "version": 1,
+  "scenes": [
+    {
+      "id": "first_meeting",
+      "title": "Barish aur Pehli Takkar",
+      "narration": [
+        "*Barish se bheege St. Xavier’s campus mein orientation ki bheed hai. Purane backpack aur scholarship student ki pehchaan ke peeche tumhara asli naam V chhupa hai.*",
+        "*Auditorium ke peeche ek file Aarohi ke haath se phisal kar tumhare pairon ke paas rukti hai. Woh jaldi se mudti hai, uski nazar pehle file par aur phir tum par tikti hai.*",
+        "Aarohi: \"Woh confidential hai. Tum dekh kya rahe ho?\"",
+        "*Woh apni baat par kaayam rehte hue file ki taraf haath badhati hai.*",
+        "Aarohi: \"Naye ho na? Scholarship student... ya kisi ke liye spy?\""
+      ],
+      "fallbackLines": [
+        "*Rainy corridor mein Aarohi apni file ki taraf haath badhaye khadi hai.*",
+        "Aarohi: \"Meri file hai. Tum kuch kehna chahte ho?\""
+      ],
+      "choices": [
+        {
+          "id": "calm",
+          "text": "Main sirf raaste se ja raha tha. Yeh lo tumhari file.",
+          "shortLabel": "Aaram se",
+          "next": null
+        },
+        {
+          "id": "tease",
+          "text": "Spy hota toh itni aasani se pakda nahi jaata.",
+          "shortLabel": "Tease karo",
+          "next": null
+        },
+        {
+          "id": "question",
+          "text": "File itni confidential hai toh sambhal kar rakho.",
+          "shortLabel": "Sawaal karo",
+          "next": null
+        },
+        {
+          "id": "introduce",
+          "text": "Main {{playerName}} hoon. Tum kaun ho?",
+          "shortLabel": "Introduce karo",
+          "next": null
+        }
+      ]
+    }
+  ],
+  "endings": []
+}

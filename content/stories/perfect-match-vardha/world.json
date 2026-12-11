@@ -1,0 +1,51 @@
+{
+  "storyId": "perfect-match-vardha",
+  "version": 1,
+  "premise": "Vardha aur uska bachpan ka dost Aditya scholarship par ek rich college mein pahunchte hain. Ashi aur uske doston se pehle din hi nok-jhok hoti hai. Vardha apni billionaire identity chhupaye rakhta hai—rishta aur sach ka safar tumhare faislon se banega.",
+  "locations": [
+    {
+      "id": "classroom",
+      "name": "College classroom",
+      "description": "First day introductions and projects."
+    },
+    {
+      "id": "canteen",
+      "name": "College canteen",
+      "description": "Student conversations over chai."
+    },
+    {
+      "id": "workshop",
+      "name": "Innovation lab",
+      "description": "A place to build and test inventions."
+    },
+    {
+      "id": "home",
+      "name": "Dadi ka ghar",
+      "description": "Vardha and his grandmother’s welcoming home."
+    }
+  ],
+  "factions": [],
+  "lore": [
+    "Vardha and Aditya are long-time friends, toppers and inventors attending on scholarships.",
+    "Vardha is secretly from a billionaire family; classmates think he is middle class.",
+    "Dadi and Aditya know his family background. His father has lived away; any reunion must happen in play."
+  ],
+  "rules": [
+    "Vardha / {{playerName}} is the player-controlled 23-year-old lead; only the player controls his words, actions, thoughts, feelings and choices.",
+    "Ashi and classmates do not know the billionaire secret until credible disclosure; Aditya and Dadi already know and guard it. Track knowledge by character.",
+    "Ashi is independent, with her own ambitions and boundaries; her feelings are not predetermined. Let tension, friendship or romance evolve consensually.",
+    "Aditya is a loyal childhood friend and inventor with a life of his own; do not turn him into an automatic rival.",
+    "The father’s return, public revelation and CEO offer are possible future developments, not automatic events or a fixed plot. The player can accept or refuse any offer.",
+    "No scripted humiliation, forced romance, time skip or ending. Family and campus life continue naturally. All characters are adults."
+  ],
+  "importantObjects": [
+    {
+      "id": "notebook",
+      "name": "Invention notebook",
+      "description": "Vardha aur Aditya ke shared invention ideas."
+    }
+  ],
+  "timeline": [
+    "Vardha and Aditya join a rich college on scholarships after years of shared study and invention."
+  ]
+}

@@ -1,7 +1,7 @@
 {
-  "contentVersion": 85,
+  "contentVersion": 86,
   "minAppVersion": "1.0.0",
-  "updatedAt": "2026-12-11T12:26:51.497753Z",
+  "updatedAt": "2026-12-11T17:35:11.172430+00:00",
   "stories": [
     {
       "id": "arranged-marriage-wala-love",
@@ -5159,6 +5159,102 @@
       "popularity": 50,
       "storyDir": "vardha-secret-billionaire-campus",
       "updatedAt": "2026-12-11T12:26:51.497753Z",
+      "creator": {
+        "name": "Vardha",
+        "avatar": null,
+        "verified": false
+      }
+    },
+    {
+      "id": "shadow-of-v",
+      "title": "Shadow of V",
+      "tagline": "Ek chhupa billionaire. Ek fearless ladki. Aur ek khatarnak raaz.",
+      "description": "St. Xavier’s ke campus mein Vardha ek scholarship student hai. Kisi ko nahi pata ki woh secret billionaire V hai. Audit file par Aarohi se pehli takkar hoti hai—aur campus ke raaz, bharosa aur unke beech ka rishta tumhare faislon se aage badhenge.",
+      "genres": [
+        "Romance",
+        "College",
+        "Thriller"
+      ],
+      "tags": [
+        "romance",
+        "college",
+        "secret-billionaire",
+        "slow-burn",
+        "player-agency",
+        "dynamic-continuous",
+        "media-expanding",
+        "ongoing",
+        "hinglish",
+        "mystery",
+        "rivals"
+      ],
+      "characters": [
+        "Aarohi",
+        "Mr. Sethi"
+      ],
+      "ageRating": "18+",
+      "contentLevel": "mature",
+      "language": "hinglish",
+      "version": 1,
+      "coverUrl": "stories/shadow-of-v/assets/cover.jpg",
+      "accentColor": "#446A7D",
+      "userRole": "Vardha / {{playerName}} — 23 saal ka adult scholarship student aur secret billionaire V; player uske decisions, actions, thoughts aur feelings control karta hai.",
+      "setting": "Aaj ka India: St. Xavier’s Institute of Management, hostel, library, campus corridors aur Aegis Global ki hidden duniya.",
+      "estimatedMinutes": 45,
+      "featured": false,
+      "isNew": true,
+      "popularity": 50,
+      "storyDir": "shadow-of-v",
+      "updatedAt": "2026-12-11T17:35:11.167959+00:00",
+      "creator": {
+        "name": "Vardha",
+        "avatar": null,
+        "verified": false
+      }
+    },
+    {
+      "id": "perfect-match-vardha",
+      "title": "Perfect Match",
+      "tagline": "Scholarship ki pehchaan. Rich girl ki takkar. Billionaire ka raaz.",
+      "description": "Vardha aur uska bachpan ka dost Aditya scholarship par ek rich college mein pahunchte hain. Ashi aur uske doston se pehle din hi nok-jhok hoti hai. Vardha apni billionaire identity chhupaye rakhta hai—rishta aur sach ka safar tumhare faislon se banega.",
+      "genres": [
+        "Romance",
+        "College",
+        "Family Drama"
+      ],
+      "tags": [
+        "romance",
+        "college",
+        "secret-billionaire",
+        "slow-burn",
+        "player-agency",
+        "dynamic-continuous",
+        "media-expanding",
+        "ongoing",
+        "hinglish",
+        "friendship",
+        "family"
+      ],
+      "characters": [
+        "Ashi",
+        "Aditya Karn",
+        "Dadi",
+        "Vardha ke Papa"
+      ],
+      "ageRating": "18+",
+      "contentLevel": "mature",
+      "language": "hinglish",
+      "version": 1,
+      "coverUrl": "stories/perfect-match-vardha/assets/cover.jpg",
+      "accentColor": "#D58C9B",
+      "userRole": "Vardha / {{playerName}} — 23 saal ka adult topper, inventor aur secret billionaire. Player uski baatein, actions, feelings aur faisle tay karta hai.",
+      "setting": "Aaj ka India: ek affluent university, classroom, canteen, Vardha aur dadi ka ghar aur unki family business duniya.",
+      "estimatedMinutes": 45,
+      "featured": false,
+      "isNew": true,
+      "popularity": 50,
+      "storyDir": "perfect-match-vardha",
+      "updatedAt": "2026-12-11T17:35:11.170277+00:00",
       "creator": {
         "name": "Vardha",
         "avatar": null,

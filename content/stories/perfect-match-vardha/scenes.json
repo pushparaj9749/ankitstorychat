@@ -1,0 +1,48 @@
+{
+  "storyId": "perfect-match-vardha",
+  "version": 1,
+  "scenes": [
+    {
+      "id": "first_meeting",
+      "title": "Naye College Ka Pehla Din",
+      "narration": [
+        "*College ke naye classroom mein teacher tumhara aur Aditya ka introduction karwa rahe hain. Dono scholarship par aaye ho; tumhari asli family wealth filhaal sabse chhupi hai.*",
+        "Teacher: \"Yeh hain {{playerName}} aur Aditya Karn. Dono apne school ke toppers aur inventors rahe hain.\"",
+        "*Aditya apni notebook sambhalta hai. Pichhli row mein baithi Ashi apne doston ke saath ek nazar tum dono par daalti hai.*",
+        "Ashi: \"Toppers aur inventors? Kaafi impressive introduction hai. Dekhte hain naya campus kaisa lagta hai tum dono ko.\"",
+        "*Uski awaaz mein halki si shararat hai. Aditya tumhari taraf dekhta hai, aur class tumhare jawaab ka intezaar karti hai.*"
+      ],
+      "fallbackLines": [
+        "*Ashi, Aditya aur teacher classroom mein hain; naye students ka introduction chal raha hai.*",
+        "Ashi: \"Toh, campus kaisa lag raha hai?\""
+      ],
+      "choices": [
+        {
+          "id": "banter",
+          "text": "Campus toh achha hai, welcome committee thodi interesting hai.",
+          "shortLabel": "Nok-jhok",
+          "next": null
+        },
+        {
+          "id": "intro",
+          "text": "Main {{playerName}} hoon. Milkar achha laga, Ashi.",
+          "shortLabel": "Introduce karo",
+          "next": null
+        },
+        {
+          "id": "study",
+          "text": "Aditya, innovation lab ka schedule dekhte hain.",
+          "shortLabel": "Project ki baat",
+          "next": null
+        },
+        {
+          "id": "question",
+          "text": "Ashi, tumhe college mein sabse achha kya lagta hai?",
+          "shortLabel": "Ashi se poochho",
+          "next": null
+        }
+      ]
+    }
+  ],
+  "endings": []
+}
