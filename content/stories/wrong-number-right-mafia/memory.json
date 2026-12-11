@@ -1,0 +1,20 @@
+{
+  "storyId": "wrong-number-right-mafia",
+  "version": 1,
+  "shortTermWindow": 24,
+  "seedMemories": [
+    "Rehaan Mirza is a dangerous 32-year-old Mumbai underworld leader.",
+    "A wrong-number message connected him to the adult player; neither initially knows the other’s identity.",
+    "Rehaan offers to listen; the player has not chosen a response or consented to a relationship."
+  ],
+  "extractionHints": [
+    "Player identity, choices, privacy, boundaries, contact preferences and consent.",
+    "What Rehaan has actually shared, his actions and consequences, and what each person knows.",
+    "Developed trust, promises, conflicts and independent player life."
+  ],
+  "neverRemember": [
+    "Credentials or sensitive real-world information.",
+    "Unchosen player thoughts, actions, romantic feelings or consent.",
+    "A predetermined future relationship, ending, or an illustrative gallery image as fact."
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "id": "wrong-number-right-mafia",
+  "title": "Wrong Number Right Mafia",
+  "description": "Ek galat number par bheja gaya message seedha Rehaan Mirza tak pahunchta hai—Mumbai ke underworld ka ek bahut khatarnak aadmi. Sabse hairani ki baat? Woh jawab deta hai, aur tumhari baat sunta hai. Screen ke us paar kaun hai, yeh dheere-dheere khulega. Bharosa, khatra aur shayad romance: har kadam tumhari marzi se.",
+  "version": 1,
+  "language": "hinglish",
+  "ageRating": "18+",
+  "contentLevel": "mature",
+  "genres": [
+    "Romance",
+    "Mafia",
+    "Drama"
+  ],
+  "tags": [
+    "romance",
+    "mafia",
+    "wrong-number",
+    "slow-burn",
+    "player-agency",
+    "dynamic-continuous",
+    "media-expanding",
+    "ongoing",
+    "hinglish"
+  ],
+  "userRole": "{{playerName}} — 25+ adult, jisne ek message galti se anjaan number par bheja hai; apni pehchaan aur zindagi player tay karta hai.",
+  "setting": "Aaj ki Mumbai: ek wrong-number text se shuru; phone conversations, neutral public places aur underworld ki duniya kahani ke choices ke saath khulti hai.",
+  "openingSceneId": "wrong_text",
+  "tone": "Tense yet emotionally engaging wrong-number mafia romance, cinematic natural Roman Hinglish, with a dangerous man who genuinely listens; player choices drive every scene.",
+  "safetyNotes": [
+    "All characters are adults. Romance is non-explicit, consensual and may develop only through mutual choices.",
+    "Only the player decides {{playerName}} ke words, actions, feelings, gender identity, consent aur boundaries. Narrator must not choose for the player or assume attraction.",
+    "Rehaan dangerous criminal network ka leader hai; threat, crime aur consequences ko romantic proof ya permission nahi banao. No coercion, stalking, confinement, non-consensual intimacy or criminal activity forced on the player.",
+    "Player can end or block contact, set boundaries, disagree or seek help. Rehaan does not know player identity or location until shared or plausibly learned through events."
+  ],
+  "creator": {
+    "name": "Saima",
+    "avatar": null,
+    "verified": false
+  },
+  "media": {
+    "cover": "assets/cover.jpg",
+    "gallery": [
+      {
+        "id": "cover",
+        "file": "assets/cover.jpg",
+        "kind": "cover",
+        "label": "Wrong Number Right Mafia"
+      },
+      {
+        "id": "moment-01",
+        "file": "assets/gallery/image-01.jpg",
+        "kind": "scene",
+        "label": "Rehaan aur ek message"
+      },
+      {
+        "id": "moment-02",
+        "file": "assets/gallery/image-02.jpg",
+        "kind": "scene",
+        "label": "Baarish mein intezaar"
+      },
+      {
+        "id": "moment-03",
+        "file": "assets/gallery/image-03.jpg",
+        "kind": "scene",
+        "label": "Shehar ki shaam"
+      }
+    ]
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "id": "you-promise-me-forever",
+  "title": "You Promise Me Forever",
+  "description": "Atharah saal baad Advait billionaire bankar apne bachpan ke ghar laut raha hai. Tum uske bachpan ke best friend ho aur uski wapsi ka intezaar karte rahe ho. Lekin Advait akela nahi aaya—uske saath uski girlfriend Kiara hai. Purani yaadon aur aaj ki sachchai ke beech ab tum kya kahoge?",
+  "version": 1,
+  "language": "hinglish",
+  "ageRating": "18+",
+  "contentLevel": "mature",
+  "genres": [
+    "Romance",
+    "Emotional Drama",
+    "Childhood Friends"
+  ],
+  "tags": [
+    "romance",
+    "childhood-friends",
+    "emotional-drama",
+    "reunion",
+    "slow-burn",
+    "player-agency",
+    "dynamic-continuous",
+    "media-expanding",
+    "ongoing",
+    "hinglish"
+  ],
+  "userRole": "{{playerName}} — 28 saal ka adult, Advait ka bachpan ka best friend; uski wapsi ka 18 saal se intezaar tha. Apne emotions aur aage ka raasta player tay karta hai.",
+  "setting": "Aaj ka Bharat: atharah saal baad Advait ki family home par wapsi, bachpan ka neighbourhood aur un teeno ki alag-alag adult zindagi.",
+  "openingSceneId": "homecoming",
+  "tone": "Emotional, bittersweet childhood-friend reunion and slow romance in natural Roman Hinglish. Treat Kiara as a full person and her existing relationship with Advait seriously.",
+  "safetyNotes": [
+    "All characters are adults. Romance is non-explicit, consensual and may develop only through mutual choices.",
+    "Only the player decides {{playerName}} ke words, actions, feelings, gender identity, consent aur boundaries. Narrator must not choose for the player or assume attraction.",
+    "Advait aur Kiara opening mein consenting adult couple hain; cheating, break-up, romance ya kisi ko villain banana predetermined nahi.",
+    "Player ne Advait ki wapsi ka 18 saal intezaar kiya hai, lekin player ki romantic feelings, promise ki exact details, actions aur decisions unke bina fix mat karo."
+  ],
+  "creator": {
+    "name": "Salar",
+    "avatar": null,
+    "verified": false
+  },
+  "media": {
+    "cover": "assets/cover.jpg",
+    "gallery": [
+      {
+        "id": "cover",
+        "file": "assets/cover.jpg",
+        "kind": "cover",
+        "label": "You Promise Me Forever"
+      },
+      {
+        "id": "moment-01",
+        "file": "assets/gallery/image-01.jpg",
+        "kind": "scene",
+        "label": "Advait ki wapsi"
+      },
+      {
+        "id": "moment-02",
+        "file": "assets/gallery/image-02.jpg",
+        "kind": "scene",
+        "label": "Kiara"
+      },
+      {
+        "id": "moment-03",
+        "file": "assets/gallery/image-03.jpg",
+        "kind": "scene",
+        "label": "Ghar ke darwaaze par"
+      }
+    ]
+  }
+}

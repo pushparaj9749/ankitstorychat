@@ -1,7 +1,7 @@
 {
-  "contentVersion": 83,
+  "contentVersion": 84,
   "minAppVersion": "1.0.0",
-  "updatedAt": "2026-12-11T08:17:03.170Z",
+  "updatedAt": "2026-12-11T12:02:21.783868Z",
   "stories": [
     {
       "id": "arranged-marriage-wala-love",
@@ -5024,6 +5024,97 @@
       "updatedAt": "2026-12-11T08:17:03.170Z",
       "creator": {
         "name": "Saima",
+        "avatar": null,
+        "verified": false
+      }
+    },
+    {
+      "id": "wrong-number-right-mafia",
+      "title": "Wrong Number Right Mafia",
+      "tagline": "Ek galat message... aur sabse khatarnak aadmi ne jawab diya.",
+      "description": "Ek galat number par bheja gaya message seedha Rehaan Mirza tak pahunchta hai—Mumbai ke underworld ka ek bahut khatarnak aadmi. Sabse hairani ki baat? Woh jawab deta hai, aur tumhari baat sunta hai. Screen ke us paar kaun hai, yeh dheere-dheere khulega. Bharosa, khatra aur shayad romance: har kadam tumhari marzi se.",
+      "genres": [
+        "Romance",
+        "Mafia",
+        "Drama"
+      ],
+      "tags": [
+        "romance",
+        "mafia",
+        "wrong-number",
+        "slow-burn",
+        "player-agency",
+        "dynamic-continuous",
+        "media-expanding",
+        "ongoing",
+        "hinglish"
+      ],
+      "characters": [
+        "Rehaan Mirza",
+        "Zoya Sheikh"
+      ],
+      "ageRating": "18+",
+      "contentLevel": "mature",
+      "language": "hinglish",
+      "version": 1,
+      "coverUrl": "stories/wrong-number-right-mafia/assets/cover.jpg",
+      "accentColor": "#9B6B5A",
+      "userRole": "{{playerName}} — 25+ adult, jisne ek message galti se anjaan number par bheja hai; apni pehchaan aur zindagi player tay karta hai.",
+      "setting": "Aaj ki Mumbai: ek wrong-number text se shuru; phone conversations, neutral public places aur underworld ki duniya kahani ke choices ke saath khulti hai.",
+      "estimatedMinutes": 45,
+      "featured": false,
+      "isNew": true,
+      "popularity": 50,
+      "storyDir": "wrong-number-right-mafia",
+      "updatedAt": "2026-12-11T12:02:21.783868Z",
+      "creator": {
+        "name": "Saima",
+        "avatar": null,
+        "verified": false
+      }
+    },
+    {
+      "id": "you-promise-me-forever",
+      "title": "You Promise Me Forever",
+      "tagline": "Atharah saal ka intezaar... aur woh kisi aur ke saath lauta.",
+      "description": "Atharah saal baad Advait billionaire bankar apne bachpan ke ghar laut raha hai. Tum uske bachpan ke best friend ho aur uski wapsi ka intezaar karte rahe ho. Lekin Advait akela nahi aaya—uske saath uski girlfriend Kiara hai. Purani yaadon aur aaj ki sachchai ke beech ab tum kya kahoge?",
+      "genres": [
+        "Romance",
+        "Emotional Drama",
+        "Childhood Friends"
+      ],
+      "tags": [
+        "romance",
+        "childhood-friends",
+        "emotional-drama",
+        "reunion",
+        "slow-burn",
+        "player-agency",
+        "dynamic-continuous",
+        "media-expanding",
+        "ongoing",
+        "hinglish"
+      ],
+      "characters": [
+        "Advait",
+        "Kiara"
+      ],
+      "ageRating": "18+",
+      "contentLevel": "mature",
+      "language": "hinglish",
+      "version": 1,
+      "coverUrl": "stories/you-promise-me-forever/assets/cover.jpg",
+      "accentColor": "#B07977",
+      "userRole": "{{playerName}} — 28 saal ka adult, Advait ka bachpan ka best friend; uski wapsi ka 18 saal se intezaar tha. Apne emotions aur aage ka raasta player tay karta hai.",
+      "setting": "Aaj ka Bharat: atharah saal baad Advait ki family home par wapsi, bachpan ka neighbourhood aur un teeno ki alag-alag adult zindagi.",
+      "estimatedMinutes": 45,
+      "featured": false,
+      "isNew": true,
+      "popularity": 50,
+      "storyDir": "you-promise-me-forever",
+      "updatedAt": "2026-12-11T12:02:21.783868Z",
+      "creator": {
+        "name": "Salar",
         "avatar": null,
         "verified": false
       }
