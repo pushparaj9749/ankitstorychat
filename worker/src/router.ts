@@ -71,6 +71,7 @@ import {
   uploadMedia,
 } from './submissions';
 import { MEDIA_ID_RE } from './media';
+import { addCreatorId, creatorLinks, CREATOR_ID_RE } from './creatorProfiles';
 import {
   handleCheckUsername,
   handleClaim,
@@ -246,6 +247,7 @@ const SUBMISSION_ID_RE = /^(idea|story)_[a-z0-9_]+$/;
 export type ApiRoute =
   | { kind: 'health' }
   | { kind: 'manifest' }
+  | { kind: 'creator-profile'; id: string }
   | { kind: 'story-package'; storyDir: string }
   | { kind: 'story-file'; storyDir: string; file: string }
   | { kind: 'cover'; name: string }
@@ -316,6 +318,8 @@ export function parseApiRoute(pathname: string): ApiRoute {
 
   if (first === 'health' && !second && segments.length === 2) return { kind: 'health' };
   if (first === 'manifest' && !second && segments.length === 2) return { kind: 'manifest' };
+  if (first === 'creators' && segments.length === 3 && CREATOR_ID_RE.test(second ?? ''))
+    return { kind: 'creator-profile', id: second };
   if (first === 'stats' && !second && segments.length === 2) return { kind: 'stats' };
   if (first === 'stats' && second === 'hit' && segments.length === 3) return { kind: 'stats-hit' };
 
@@ -501,6 +505,20 @@ export async function getContentIndex(env: Env): Promise<ContentIndex> {
   cachedIndex = { storyDirs, contentVersion, bundledStories, communityVersion: now };
   cachedIndexAt = now;
   return cachedIndex;
+}
+
+/** Build public story entries without ever exposing private submission ids. */
+async function publicStoryEntries(env: Env, requireIdentity = false): Promise<{ index: ContentIndex; stories: Record<string, unknown>[] }> {
+  const index = await getContentIndex(env);
+  const accepted = await listAcceptedStories(env);
+  let links: Awaited<ReturnType<typeof creatorLinks>> | null = null;
+  try { links = await creatorLinks(env); } catch (error) { if (requireIdentity) throw error; }
+  const stories: Record<string, unknown>[] = index.bundledStories.map((s) =>
+    addCreatorId(s, s.storyDir ? links?.byStory.get(s.storyDir) : undefined));
+  for (const item of accepted) {
+    stories.push(addCreatorId(item.manifestEntry, links?.bySubmission.get(item.submissionId)));
+  }
+  return { index, stories };
 }
 
 /** Test-only helper: drop in-memory index so community/KV state is re-read. */
@@ -951,11 +969,9 @@ async function handleApi(request: Request, env: Env, url: URL): Promise<Response
       );
     }
     case 'manifest': {
-      // Merge bundled manifest + accepted community stories from KV.
-      const index = await getContentIndex(env);
-      const accepted = await listAcceptedStories(env);
-      const stories = [...index.bundledStories];
-      for (const a of accepted) stories.push(a.manifestEntry);
+      // Add creator ids only when an accepted submission is securely linked.
+      // A D1 outage must not make the story catalog unavailable.
+      const { index, stories } = await publicStoryEntries(env);
       const body = {
         contentVersion: index.contentVersion,
         minAppVersion: '1.0.0',
@@ -966,16 +982,44 @@ async function handleApi(request: Request, env: Env, url: URL): Promise<Response
       // Short TTL so newly accepted stories propagate quickly.
       return withCors(json(body, 200, { 'Cache-Control': 'public, max-age=15, s-maxage=30', 'X-Content-Type-Options': 'nosniff' }), cors);
     }
+    case 'creator-profile': {
+      try {
+        const { stories } = await publicStoryEntries(env, true);
+        const authored = stories.filter((story) => {
+          const creator = story.creator as { id?: unknown } | undefined;
+          return creator?.id === route.id;
+        });
+        if (!authored.length) return withCors(errorJson(404, 'not_found'), cors);
+        const creator = authored[0].creator as Record<string, unknown>;
+        return withCors(json({ creator, stories: authored }, 200, {
+          'Cache-Control': 'public, max-age=15, s-maxage=30',
+          'X-Content-Type-Options': 'nosniff',
+        }), cors);
+      } catch {
+        return withCors(errorJson(503, 'creator_profiles_unavailable', 'Creator profiles are temporarily unavailable.', { 'Cache-Control': 'no-store' }), cors);
+      }
+    }
     case 'story-package': {
       const index = await getContentIndex(env);
       if (!index.storyDirs.has(route.storyDir)) return withCors(errorJson(404, 'not_found'), cors);
+      const { stories } = await publicStoryEntries(env);
+      const entry = stories.find((s) => s.storyDir === route.storyDir);
+      const creatorId = (entry?.creator as { id?: string } | undefined)?.id;
       if (route.storyDir.startsWith('community/')) {
         const pkg = await getAcceptedStoryPackage(env, route.storyDir);
         if (!pkg) return withCors(errorJson(404, 'not_found'), cors);
-        return withCors(json(pkg, 200, { 'Cache-Control': CACHE_STORY, 'X-Content-Type-Options': 'nosniff' }), cors);
+        if (creatorId) {
+          if (pkg.meta && typeof pkg.meta === 'object') pkg.meta = addCreatorId(pkg.meta as Record<string, unknown>, creatorId);
+          if (pkg.story && typeof pkg.story === 'object') pkg.story = addCreatorId(pkg.story as Record<string, unknown>, creatorId);
+          if (pkg.creator && typeof pkg.creator === 'object') pkg.creator = { ...pkg.creator, id: creatorId };
+        }
+        return withCors(json(pkg, 200, { 'Cache-Control': 'public, max-age=15, s-maxage=30', 'X-Content-Type-Options': 'nosniff' }), cors);
       }
       const r = await serveStoryPackage(env, route.storyDir, {}, wantsFullGallery(url));
-      return withCors(r, cors);
+      if (!creatorId || !r.ok) return withCors(r, cors);
+      const pkg = await r.json() as Record<string, unknown>;
+      if (pkg.story && typeof pkg.story === 'object') pkg.story = addCreatorId(pkg.story as Record<string, unknown>, creatorId);
+      return withCors(json(pkg, 200, { 'Cache-Control': 'public, max-age=15, s-maxage=30', 'X-Content-Type-Options': 'nosniff' }), cors);
     }
     case 'story-file': {
       const index = await getContentIndex(env);
@@ -1015,7 +1059,17 @@ async function handleApi(request: Request, env: Env, url: URL): Promise<Response
       }
       const key = `content/stories/${route.storyDir}/${route.file}`;
       if (route.file === 'story.json') {
-        return withCors(await serveStoryJson(env, key, method, wantsFullGallery(url)), cors);
+        const response = await serveStoryJson(env, key, method, wantsFullGallery(url));
+        if (method === 'HEAD' || !response.ok) return withCors(response, cors);
+        const { stories } = await publicStoryEntries(env);
+        const entry = stories.find((s) => s.storyDir === route.storyDir);
+        const creatorId = (entry?.creator as { id?: string } | undefined)?.id;
+        if (!creatorId) return withCors(response, cors);
+        const story = await response.json() as Record<string, unknown>;
+        return withCors(json(addCreatorId(story, creatorId), 200, {
+          'Cache-Control': 'public, max-age=15, s-maxage=30',
+          'X-Content-Type-Options': 'nosniff',
+        }), cors);
       }
       const cache = route.file.startsWith('assets/') ? CACHE_COVER : CACHE_STORY;
       const r = await serveAsset(env, key, guessContentType(route.file), cache, {}, method);

@@ -180,6 +180,7 @@ export function resolveCreator(meta: StoryMeta, story?: Partial<StoryFile>): Sto
   const fromStory = story?.creator;
   const picked: StoryCreator = fromMeta ?? fromStory ?? KISSA_OWNER_CREATOR;
   return {
+    ...(typeof picked.id === 'string' && /^creator_[0-9a-f]{32}$/.test(picked.id) ? { id: picked.id } : {}),
     name: (picked.name && picked.name.trim()) || KISSA_OWNER_CREATOR.name,
     avatar: picked.avatar ?? null,
     verified: picked.verified === true,

@@ -50,6 +50,13 @@ describe('syncCatalog', () => {
     await expect(syncCatalog('https://x/api', '18+')).resolves.toEqual({ changed: true, freshCount: 1 });
   });
 
+  it('refreshes a changed creator identity without a new-story notification', async () => {
+    const before = manifest(52, [story('a')]);
+    const after = manifest(52, [{ ...story('a'), creator: { id: 'creator_0123456789abcdef0123456789abcdef', name: 'A' } }]);
+    Object.assign(mockState, { before, after, remote: after });
+    await expect(syncCatalog('https://x/api', '18+')).resolves.toEqual({ changed: true, freshCount: 0 });
+  });
+
   it('does not count stories hidden for the age group', async () => {
     const old = manifest(51, [story('a', 1, '12-17')]);
     const next = manifest(52, [story('a', 1, '12-17'), story('adult-only', 1, '18+')]);

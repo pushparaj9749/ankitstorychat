@@ -133,13 +133,20 @@ export async function verify(base, transport = fetch, entry = entriesFor()[0], n
   const remote = await (await get('manifest', 'application/json')).json();
   assert.equal(remote.contentVersion, manifest.contentVersion, 'manifest version not propagated');
   assert.equal(remote.minAppVersion, manifest.minAppVersion);
-  assert.deepEqual(remote.stories.find((story) => story.id === entry.id), entry, 'remote listing differs');
+  const remoteEntry = remote.stories.find((story) => story.id === entry.id);
+  const creatorId = remoteEntry?.creator?.id;
+  if (creatorId !== undefined) assert.match(creatorId, /^creator_[0-9a-f]{32}$/, 'invalid public creator id');
+  const withCreatorId = (value) => creatorId && value?.creator
+    ? { ...value, creator: { ...value.creator, id: creatorId } }
+    : value;
+  assert.deepEqual(remoteEntry, withCreatorId(entry), 'remote listing differs');
   // v2.12: `?gallery=full` = what the app asks for (without it old apps get the first 8 images).
   const pkg = await (await get(`stories/${entry.storyDir}?gallery=full`, 'application/json')).json();
   for (const file of files) {
-    assert.deepEqual(pkg[file], expected[file], `package ${file} differs`);
+    const expectedFile = file === 'story' ? withCreatorId(expected[file]) : expected[file];
+    assert.deepEqual(pkg[file], expectedFile, `package ${file} differs`);
     const body = await (await get(`stories/${entry.storyDir}/${file}.json${file === 'story' ? '?gallery=full' : ''}`, 'application/json')).json();
-    assert.deepEqual(body, expected[file], `${file}.json differs`);
+    assert.deepEqual(body, expectedFile, `${file}.json differs`);
   }
   const hashes = [];
   for (const { file, localBytes, dimensions } of assets) {
