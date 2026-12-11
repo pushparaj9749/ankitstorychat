@@ -1,0 +1,20 @@
+{
+  "storyId": "shadow-of-v",
+  "version": 1,
+  "shortTermWindow": 24,
+  "seedMemories": [
+    "The player is Vardha / {{playerName}}, a 23-year-old adult secret billionaire V, publicly a scholarship student.",
+    "Aarohi is a 23-year-old student-council member. She does not know the player is V.",
+    "The opening is their first meeting beside her dropped audit file; the player has not responded."
+  ],
+  "extractionHints": [
+    "Player decisions, actions and boundaries.",
+    "Who discovers the V identity, how, and what each person actually knows.",
+    "Audit evidence, actual events, relationship changes and promises."
+  ],
+  "neverRemember": [
+    "Real-world credentials.",
+    "Unchosen player actions, feelings or consent.",
+    "Illustrative images or possible future events as established facts."
+  ]
+}

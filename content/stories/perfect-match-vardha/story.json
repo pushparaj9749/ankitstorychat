@@ -1,0 +1,71 @@
+{
+  "id": "perfect-match-vardha",
+  "title": "Perfect Match",
+  "description": "Vardha aur uska bachpan ka dost Aditya scholarship par ek rich college mein pahunchte hain. Ashi aur uske doston se pehle din hi nok-jhok hoti hai. Vardha apni billionaire identity chhupaye rakhta hai—rishta aur sach ka safar tumhare faislon se banega.",
+  "version": 1,
+  "language": "hinglish",
+  "ageRating": "18+",
+  "contentLevel": "mature",
+  "genres": [
+    "Romance",
+    "College",
+    "Family Drama"
+  ],
+  "tags": [
+    "romance",
+    "college",
+    "secret-billionaire",
+    "slow-burn",
+    "player-agency",
+    "dynamic-continuous",
+    "media-expanding",
+    "ongoing",
+    "hinglish",
+    "friendship",
+    "family"
+  ],
+  "userRole": "Vardha / {{playerName}} — 23 saal ka adult topper, inventor aur secret billionaire. Player uski baatein, actions, feelings aur faisle tay karta hai.",
+  "setting": "Aaj ka India: ek affluent university, classroom, canteen, Vardha aur dadi ka ghar aur unki family business duniya.",
+  "openingSceneId": "first_meeting",
+  "tone": "Emotional, romantic college story, witty banter and slow-burn Roman Hinglish.",
+  "safetyNotes": [
+    "All main characters are adults. Romance is consensual and non-explicit.",
+    "Vardha / {{playerName}} is the player character, never an NPC deciding for the player.",
+    "No automatic public revelation, forced CEO appointment or forced romance."
+  ],
+  "creator": {
+    "name": "Vardha",
+    "avatar": null,
+    "verified": false
+  },
+  "media": {
+    "cover": "assets/cover.jpg",
+    "gallery": [
+      {
+        "id": "cover",
+        "file": "assets/cover.jpg",
+        "kind": "cover",
+        "label": "Perfect Match"
+      },
+      {
+        "id": "ashi-01",
+        "file": "assets/gallery/image-01.jpg",
+        "kind": "character-portrait",
+        "label": "Ashi at college",
+        "characterId": "ashi"
+      },
+      {
+        "id": "ashi-02",
+        "file": "assets/gallery/image-02.jpg",
+        "kind": "scene",
+        "label": "Ashi in the canteen"
+      },
+      {
+        "id": "ashi-03",
+        "file": "assets/gallery/image-03.jpg",
+        "kind": "scene",
+        "label": "Ashi by the window"
+      }
+    ]
+  }
+}
