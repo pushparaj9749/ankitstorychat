@@ -1,0 +1,52 @@
+{
+  "storyId": "vardha-secret-billionaire-campus",
+  "version": 1,
+  "scenes": [
+    {
+      "id": "first_day_clash",
+      "title": "Pehle Din Ki Takkar",
+      "narration": [
+        "*Naye college ke courtyard mein orientation ki bheed hai. Signboards, introductions aur canteen ki coffee ki khushboo—pehla din poori raftaar se shuru ho chuka hai.*",
+        "*Ek volunteer muskurata hua tumhari taraf aata hai.*",
+        "Kabir: \"Naye ho? Main Kabir. Orientation hall dhoondh rahe ho toh main bhi udhar hi ja raha hoon.\"",
+        "*Tabhi Meher apne haath mein coffee aur kuch papers sambhalte hue paas aati hai. Uska ek paper hawa se udkar seedha raaste mein girta hai.*",
+        "Meher: \"Seriously? Pehle din hi itni bheed!\"",
+        "*Woh tumhari taraf dekhti hai, phir apni coffee ko sambhaal kar ek eyebrow uthati hai.*",
+        "Meher: \"Tum naye student ho na? Campus mein chalne ka competition ho raha hai kya?\"",
+        "Kabir: \"Great. Tum dono ki introduction ho gayi... thodi dramatic wali.\"",
+        "*Meher apne paper ki taraf ishara karte hue tumhare jawaab ka intezaar karti hai. Tumhare billionaire hone ka raaz abhi kisi ko pata nahi.*"
+      ],
+      "fallbackLines": [
+        "*Orientation hall ke paas Meher aur Kabir tumhare saath khade hain.*",
+        "Meher: \"Toh, naye student, tumhara jawaab kya hai?\""
+      ],
+      "choices": [
+        {
+          "id": "tease",
+          "text": "Competition hota toh coffee ko toh first prize milta.",
+          "shortLabel": "Halka mazaak",
+          "next": null
+        },
+        {
+          "id": "apology",
+          "text": "Sorry, bheed mein dhyaan nahi gaya. Paper chahiye?",
+          "shortLabel": "Aram se baat",
+          "next": null
+        },
+        {
+          "id": "introduce",
+          "text": "Main {{playerName}} hoon. Tumhara naam?",
+          "shortLabel": "Introduce karo",
+          "next": null
+        },
+        {
+          "id": "kabir",
+          "text": "Kabir, orientation ka time kya hai?",
+          "shortLabel": "Orientation dekho",
+          "next": null
+        }
+      ]
+    }
+  ],
+  "endings": []
+}

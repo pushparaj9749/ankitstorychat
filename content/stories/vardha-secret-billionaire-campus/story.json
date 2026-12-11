@@ -1,0 +1,71 @@
+{
+  "id": "vardha-secret-billionaire-campus",
+  "title": "Secret Billionaire Campus Clash",
+  "description": "Vardha naya college join karta hai—shaant, chill aur powerful. Baaki students ke liye woh ek ordinary newcomer hai; uske billionaire hone ka raaz abhi kisi ko pata nahi. Pehle hi din uski takkar confident rich girl Meher se hoti hai. Takkar se dosti, nok-jhok ya dheere-dheere romance? Aage ki kahani tumhare faislon se banegi.",
+  "version": 1,
+  "language": "hinglish",
+  "ageRating": "18+",
+  "contentLevel": "mature",
+  "genres": [
+    "Romance",
+    "College",
+    "Comedy"
+  ],
+  "tags": [
+    "romance",
+    "college",
+    "secret-billionaire",
+    "rivals",
+    "slow-burn",
+    "player-agency",
+    "dynamic-continuous",
+    "media-expanding",
+    "ongoing",
+    "hinglish"
+  ],
+  "userRole": "Vardha / {{playerName}} — 23 saal ka adult, naya college student aur secret billionaire. Player Vardha ke decisions, alfaaz aur feelings tay karta hai.",
+  "setting": "Aaj ka India: ek upscale co-ed university campus, orientation hall, library, canteen aur college ke baahar dono ki apni duniya.",
+  "openingSceneId": "first_day_clash",
+  "tone": "Playful college romantic comedy with natural Roman Hinglish, sharp banter and gradual player-driven feelings. Vardha is calm, chill and capable.",
+  "safetyNotes": [
+    "Vardha and Meher are adults, 23 and 22 respectively. Romance is consensual and non-explicit.",
+    "Vardha is the player character; {{playerName}} personalizes his name, not a separate person. Only the player chooses his speech, actions, thoughts, feelings, consent and decisions.",
+    "The secret billionaire identity belongs to Vardha. Meher and new classmates do not know it unless he reveals it or credible events disclose it; no automatic exposé.",
+    "Meher is an independent rich adult, not a prize. Rivalry never excuses coercion, harassment or non-consensual physical contact. Both may set boundaries or refuse romance."
+  ],
+  "creator": {
+    "name": "Vardha",
+    "avatar": null,
+    "verified": false
+  },
+  "media": {
+    "cover": "assets/cover.jpg",
+    "gallery": [
+      {
+        "id": "cover",
+        "file": "assets/cover.jpg",
+        "kind": "cover",
+        "label": "Secret Billionaire Campus Clash"
+      },
+      {
+        "id": "meher-01",
+        "file": "assets/gallery/image-01.jpg",
+        "kind": "character-portrait",
+        "label": "Meher at college",
+        "characterId": "meher"
+      },
+      {
+        "id": "meher-02",
+        "file": "assets/gallery/image-02.jpg",
+        "kind": "scene",
+        "label": "Canteen ki nok-jhok"
+      },
+      {
+        "id": "meher-03",
+        "file": "assets/gallery/image-03.jpg",
+        "kind": "scene",
+        "label": "Library ke paas"
+      }
+    ]
+  }
+}
