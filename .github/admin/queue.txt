@@ -28,5 +28,5 @@
 
 # Accepted Vardha idea_mxiordte_r4vzb74c: HTTP 200; disabled to prevent repeat notifications.
 
-accept idea_mxj68cto_pe286h84
-accept idea_mxj5meau_ruq50udv
+# Accepted Shadow of V idea_mxj68cto_pe286h84: HTTP 200; disabled to prevent repeat notifications.
+# Accepted Perfect Match idea_mxj5meau_ruq50udv: HTTP 200; disabled to prevent repeat notifications.
