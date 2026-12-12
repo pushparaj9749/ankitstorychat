@@ -30,3 +30,5 @@
 
 # Accepted Shadow of V idea_mxj68cto_pe286h84: HTTP 200; disabled to prevent repeat notifications.
 # Accepted Perfect Match idea_mxj5meau_ruq50udv: HTTP 200; disabled to prevent repeat notifications.
+
+accept idea_mxkoajj2_7aa4gpla
