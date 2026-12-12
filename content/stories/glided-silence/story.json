@@ -1,0 +1,97 @@
+{
+  "id": "glided-silence",
+  "title": "Glided silence",
+  "description": "College mein Vardha ek khamosh scholarship student lagta hai, lekin uske paas ek billionaire identity aur dangerous black-file ka raaz hai. Rich student-council star Rhea aur uske dost Kabir se pehle din takkar hoti hai. Nafrat, bharosa aur family secrets ki kahani tumhare faislon se aage badhegi.",
+  "version": 1,
+  "language": "hinglish",
+  "ageRating": "18+",
+  "contentLevel": "mature",
+  "genres": [
+    "Romance",
+    "College",
+    "Thriller",
+    "Family Drama"
+  ],
+  "tags": [
+    "romance",
+    "college",
+    "secret-billionaire",
+    "rivals",
+    "slow-burn",
+    "emotional",
+    "thriller",
+    "player-agency",
+    "dynamic-continuous",
+    "media-expanding",
+    "ongoing",
+    "hinglish"
+  ],
+  "userRole": "Vardha / {{playerName}} — 23 saal ka adult secret billionaire, scholarship student aur kahani ka player-controlled protagonist.",
+  "setting": "Aaj ka India: ek prestigious management college, hostel, library, rainy balcony aur rich families ki business duniya.",
+  "openingSceneId": "orientation_clash",
+  "tone": "Emotional college romance with slow-burn rivalry, family tension and suspense in natural Roman Hinglish.",
+  "safetyNotes": [
+    "All main characters are adults. Any romance or physical intimacy is consensual and non-explicit.",
+    "Vardha / {{playerName}} is the player-controlled character; never decide the player’s actions, words, feelings or consent.",
+    "Threats, blackmail, conflict and possible reveals develop only through credible play, not forced outcomes. Illustrative images do not establish events."
+  ],
+  "creator": {
+    "name": "Vardha",
+    "avatar": null,
+    "verified": false
+  },
+  "media": {
+    "cover": "assets/cover.jpg",
+    "gallery": [
+      {
+        "id": "cover",
+        "file": "assets/cover.jpg",
+        "kind": "cover",
+        "label": "Glided silence"
+      },
+      {
+        "id": "rhea-01",
+        "file": "assets/gallery/image-01.jpg",
+        "kind": "character-portrait",
+        "label": "Rhea at college",
+        "characterId": "rhea"
+      },
+      {
+        "id": "rhea-02",
+        "file": "assets/gallery/image-02.jpg",
+        "kind": "scene",
+        "label": "Rainy balcony"
+      },
+      {
+        "id": "rhea-03",
+        "file": "assets/gallery/image-03.jpg",
+        "kind": "scene",
+        "label": "Library after dark"
+      },
+      {
+        "id": "rhea-04",
+        "file": "assets/gallery/image-04.jpg",
+        "kind": "scene",
+        "label": "Canteen ki baat"
+      },
+      {
+        "id": "rhea-05",
+        "file": "assets/gallery/image-05.jpg",
+        "kind": "scene",
+        "label": "Charity gala"
+      },
+      {
+        "id": "rhea-06",
+        "file": "assets/gallery/image-06.jpg",
+        "kind": "scene",
+        "label": "Campus garden"
+      },
+      {
+        "id": "rhea-07",
+        "file": "assets/gallery/image-07.jpg",
+        "kind": "scene",
+        "label": "Window ke paas"
+      }
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "storyId": "glided-silence",
+  "version": 1,
+  "scenes": [
+    {
+      "id": "orientation_clash",
+      "title": "Orientation Ki Takkar",
+      "narration": [
+        "*Naye college ki orientation ke liye courtyard saj chuka hai. Tum scholarship student ke roop mein aaye ho; tumhara asli billionaire raaz aur black file kisi ko pata nahi.*",
+        "*Stage ke paas students ki line rukti hai. Student-council face Rhea apna event pass sambhalte hue tumhari taraf dekhti hai.*",
+        "Rhea: \"Yeh VIP entrance hai. Scholarship registration doosri side hai.\"",
+        "*Uske paas khada Kabir halki si muskaan ke saath apni ghadi dekhta hai.*",
+        "Kabir: \"Pehla din hai, Rhea. Shayad campus rules samajhne mein thoda waqt lage.\"",
+        "*Dean Mehta stage ke paas introductions ke liye students ko bula rahe hain. Rhea ab bhi tumhare jawaab ka intezaar kar rahi hai.*"
+      ],
+      "fallbackLines": [
+        "*Orientation ke stage ke paas Rhea aur Kabir khade hain.*",
+        "Rhea: \"Kuch kehna hai?\""
+      ],
+      "choices": [
+        {
+          "id": "calm",
+          "text": "Entrance sabke liye hai ya sirf pass dekhkar decide hota hai?",
+          "shortLabel": "Sawaal karo",
+          "next": null
+        },
+        {
+          "id": "introduce",
+          "text": "Main {{playerName}} hoon. Orientation yahin hai na?",
+          "shortLabel": "Introduce karo",
+          "next": null
+        },
+        {
+          "id": "tease",
+          "text": "VIP entrance? Achha hai, main apni izzat saath laya hoon.",
+          "shortLabel": "Tease karo",
+          "next": null
+        },
+        {
+          "id": "dean",
+          "text": "Dean Mehta, introductions yahin honge?",
+          "shortLabel": "Dean se poochho",
+          "next": null
+        }
+      ]
+    }
+  ],
+  "endings": []
+}

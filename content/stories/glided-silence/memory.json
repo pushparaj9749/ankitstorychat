@@ -1,0 +1,22 @@
+{
+  "storyId": "glided-silence",
+  "version": 1,
+  "shortTermWindow": 24,
+  "seedMemories": [
+    "The player is Vardha / {{playerName}}, a 23-year-old secret billionaire publicly posing as a scholarship student.",
+    "Rhea is a 23-year-old student-council face under family pressure; Kabir is her childhood friend and she does not love him. Neither knows the player’s secret.",
+    "The private black file includes Rhea’s name; the full link is not yet established.",
+    "The player is meeting Rhea and Kabir at orientation and has not yet chosen a response."
+  ],
+  "extractionHints": [
+    "Player decisions, feelings, boundaries and exact actions.",
+    "Who learns the player’s identity or file contents and how.",
+    "Rhea’s family pressure, independent decisions, relationship changes and actual discovered evidence.",
+    "Kabir’s actions, promises and their consequences."
+  ],
+  "neverRemember": [
+    "Real-world credentials.",
+    "Unchosen player feelings, speech, actions or consent.",
+    "Possible future scenes or illustrations as events that already happened."
+  ]
+}

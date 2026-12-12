@@ -1,7 +1,7 @@
 {
-  "contentVersion": 86,
+  "contentVersion": 87,
   "minAppVersion": "1.0.0",
-  "updatedAt": "2026-12-11T17:35:11.172430+00:00",
+  "updatedAt": "2026-12-12T22:37:32.760794+00:00",
   "stories": [
     {
       "id": "arranged-marriage-wala-love",
@@ -5255,6 +5255,56 @@
       "popularity": 50,
       "storyDir": "perfect-match-vardha",
       "updatedAt": "2026-12-11T17:35:11.170277+00:00",
+      "creator": {
+        "name": "Vardha",
+        "avatar": null,
+        "verified": false
+      }
+    },
+    {
+      "id": "glided-silence",
+      "title": "Glided silence",
+      "tagline": "Khamosh billionaire. Rich girl ki nafrat. Black file ka raaz.",
+      "description": "College mein Vardha ek khamosh scholarship student lagta hai, lekin uske paas ek billionaire identity aur dangerous black-file ka raaz hai. Rich student-council star Rhea aur uske dost Kabir se pehle din takkar hoti hai. Nafrat, bharosa aur family secrets ki kahani tumhare faislon se aage badhegi.",
+      "genres": [
+        "Romance",
+        "College",
+        "Thriller",
+        "Family Drama"
+      ],
+      "tags": [
+        "romance",
+        "college",
+        "secret-billionaire",
+        "rivals",
+        "slow-burn",
+        "emotional",
+        "thriller",
+        "player-agency",
+        "dynamic-continuous",
+        "media-expanding",
+        "ongoing",
+        "hinglish"
+      ],
+      "characters": [
+        "Rhea",
+        "Kabir",
+        "Dean Mehta"
+      ],
+      "ageRating": "18+",
+      "contentLevel": "mature",
+      "language": "hinglish",
+      "version": 1,
+      "coverUrl": "stories/glided-silence/assets/cover.jpg",
+      "accentColor": "#9F6179",
+      "userRole": "Vardha / {{playerName}} — 23 saal ka adult secret billionaire, scholarship student aur kahani ka player-controlled protagonist.",
+      "setting": "Aaj ka India: ek prestigious management college, hostel, library, rainy balcony aur rich families ki business duniya.",
+      "estimatedMinutes": 45,
+      "featured": false,
+      "isNew": true,
+      "popularity": 50,
+      "storyDir": "glided-silence",
+      "updatedAt": "2026-12-12T22:37:32.760794+00:00",
       "creator": {
         "name": "Vardha",
         "avatar": null,
