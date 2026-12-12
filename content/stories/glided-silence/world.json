@@ -1,0 +1,61 @@
+{
+  "storyId": "glided-silence",
+  "version": 1,
+  "premise": "College mein Vardha ek khamosh scholarship student lagta hai, lekin uske paas ek billionaire identity aur dangerous black-file ka raaz hai. Rich student-council star Rhea aur uske dost Kabir se pehle din takkar hoti hai. Nafrat, bharosa aur family secrets ki kahani tumhare faislon se aage badhegi.",
+  "locations": [
+    {
+      "id": "campus",
+      "name": "University campus",
+      "description": "Prestigious college courtyard and orientation stage."
+    },
+    {
+      "id": "library",
+      "name": "College library",
+      "description": "A quiet place for study and late-night conversations."
+    },
+    {
+      "id": "balcony",
+      "name": "Rainy balcony",
+      "description": "Covered balcony overlooking the campus."
+    },
+    {
+      "id": "flat",
+      "name": "Vardha ka flat",
+      "description": "The player’s quiet private home, family photo and encrypted drive."
+    },
+    {
+      "id": "gala",
+      "name": "Charity event hall",
+      "description": "A venue for family and campus events."
+    }
+  ],
+  "factions": [],
+  "lore": [
+    "The player is secretly a billionaire living under the cover of an ordinary scholarship student. A past family betrayal and ongoing investigation explain the low profile.",
+    "The black file contains sensitive information and Rhea’s name. Its full meaning is not yet established; clues develop through play.",
+    "Rhea faces family and business pressure; Kabir is a rich childhood friend whose feelings are not reciprocated."
+  ],
+  "rules": [
+    "Vardha / {{playerName}} is the player-controlled 23-year-old protagonist. Only the player controls his dialogue, actions, thoughts, feelings, boundaries and consent.",
+    "The player is secretly wealthy. Rhea, Kabir and classmates do not know the billionaire identity or private file unless the player reveals it or credible events uncover it. Track exactly who knows what.",
+    "Rhea is independent, not a prize. She does not have romantic feelings for Kabir; her interactions with the player may evolve into rivalry, friendship or consensual romance depending on choices.",
+    "Family pressure, the encrypted file, a possible trust scandal and betrayal create background stakes, not a fixed script. No automatic investigation outcome, humiliation, public reveal, rescue, breakup or ending.",
+    "Kabir can be competitive and irritating, but never force a villainous act or possessive physical contact. Characters choose their own actions within their knowledge and boundaries.",
+    "Let the player influence pace and decisions. Build grounded campus and family scenes with distinctive voices and natural Roman Hinglish. All main characters are adults."
+  ],
+  "importantObjects": [
+    {
+      "id": "black-file",
+      "name": "Encrypted black file",
+      "description": "Player’s confidential investigation file with Rhea’s name."
+    },
+    {
+      "id": "family-photo",
+      "name": "Family photograph",
+      "description": "A private reminder of the player’s family past."
+    }
+  ],
+  "timeline": [
+    "Before orientation Vardha chooses a low-profile scholarship cover and carries a private family betrayal; Rhea and Kabir have not met him."
+  ]
+}
