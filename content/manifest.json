@@ -1,7 +1,7 @@
 {
-  "contentVersion": 87,
+  "contentVersion": 88,
   "minAppVersion": "1.0.0",
-  "updatedAt": "2026-12-12T22:37:32.760794+00:00",
+  "updatedAt": "2026-12-12T22:41:28.931497+00:00",
   "stories": [
     {
       "id": "arranged-marriage-wala-love",
@@ -5294,7 +5294,7 @@
       "ageRating": "18+",
       "contentLevel": "mature",
       "language": "hinglish",
-      "version": 1,
+      "version": 2,
       "coverUrl": "stories/glided-silence/assets/cover.jpg",
       "accentColor": "#9F6179",
       "userRole": "Vardha / {{playerName}} — 23 saal ka adult secret billionaire, scholarship student aur kahani ka player-controlled protagonist.",
@@ -5304,7 +5304,7 @@
       "isNew": true,
       "popularity": 50,
       "storyDir": "glided-silence",
-      "updatedAt": "2026-12-12T22:37:32.760794+00:00",
+      "updatedAt": "2026-12-12T22:41:28.931497+00:00",
       "creator": {
         "name": "Vardha",
         "avatar": null,
