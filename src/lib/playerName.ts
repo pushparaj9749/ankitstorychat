@@ -128,7 +128,9 @@ export function readerRoleText(userRole: string): string {
   const text = (userRole ?? '').replace(/\s+/g, ' ').trim();
   if (!text) return '';
   // "…man aged 18–19, controlled exclusively by the player." → "…man aged 18–19."
-  const cleaned = text.replace(/,?\s*controlled (?:exclusively |only )?by the player\b/gi, '');
+  const cleaned = text
+    .replace(/,?\s*controlled (?:exclusively |only )?by the player\b/gi, '')
+    .replace(/\bplayer[- ]controlled\s*/gi, '');
   // Split into sentences (keep "18–19", "Dr.", "No. 9" intact: split only on ". " + capital/{{ ).
   const sentences = cleaned.split(/(?<=[.!?])\s+(?=[A-Z{"'(])/);
   const kept = sentences.filter((s, i) => i === 0 ? true : !ROLE_INSTRUCTION.test(s));

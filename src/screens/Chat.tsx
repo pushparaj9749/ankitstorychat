@@ -408,10 +408,9 @@ export function Chat({ navigation, route }: Props) {
     const transcript = [...ctx.messages, { role: 'user' as const, content: request.prompt }];
 
     // ---- STORY REPLY + check before the reader sees it -------------------
-    // v2.10.3 scene-presence guard: a cast member who is not in the scene,
-    // was not called by the reader and has not been part of the recent
-    // conversation must not barge in. "Naya mod" may bring someone in on
-    // purpose, and "Choices" is not story text — both skip the check.
+    // Check for unexplained speakers while allowing a clearly narrated arrival.
+    // "Naya mod" may bring someone in deliberately and "Choices" is not story
+    // text, so both skip this check.
     const presentNames = (wsForPrompt?.presentCharacters ?? []).map(
       (id) => b.characters.characters.find((c) => c.id === id)?.name ?? wsForPrompt?.characterStates?.[id]?.name ?? id,
     );

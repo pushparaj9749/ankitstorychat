@@ -187,7 +187,7 @@ export function clampStoryTimePatch(
 export function timeLawFor(t: Pick<StoryTime, 'timeOfDay' | 'clockTime'> | null | undefined): string {
   const now = timeLabel(t);
   return `TIME LAW (never break it):
-- ${now ? `It is ${now} in the story right now.` : 'Keep the time of day the story has established.'} Story time moves only as fast as the conversation: one exchange is a few minutes, a long talk is maybe an hour.
+- ${now ? `It is ${now} in the story right now.` : 'Keep the time of day the story has established.'} Let time pass naturally with the activities in the scene; do not rush through important conversations or intimate moments.
 - Night stays night. Never jump to morning, sunrise, the next day or "hours later" (no "subah ho gayi", "agli subah", "suraj nikla", "good morning", alarms) — not after a long talk, a kiss or a romantic moment.
 - Time skips ONLY when the reader himself chooses it (he sleeps, says "subah milte hain", asks to skip) or an INTERNAL ACTION INSTRUCTION below asks for one.`;
 }

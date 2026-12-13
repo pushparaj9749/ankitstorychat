@@ -25,6 +25,7 @@ import {
   buildSystemPrompt,
   buildPrivateNotes,
   checkAssistantReply,
+  parseAssistantResponse,
   EMOTIONAL_LOGIC_LAW,
   findUninvitedSpeakers,
   LOGIC_CHECK,
@@ -85,7 +86,7 @@ describe('replies no longer have to end on a hook', () => {
   test('the hook requirement is gone', () => {
     expect(p).not.toMatch(/ending with a hook/i);
     expect(p).not.toMatch(/end with an organic opening/i);
-    expect(p).toMatch(/A question, hook, cliffhanger, twist or new event is NOT required/);
+    expect(p).toMatch(/Do not force a hook, twist or interruption in every reply/);
   });
 });
 
@@ -104,10 +105,10 @@ describe('the three laws are in every story prompt, before the logic check', () 
     expect(SCENE_PRESENCE_LAW).toMatch(/Talking ABOUT someone does not bring them in/);
     expect(SCENE_PRESENCE_LAW).toMatch(/Private and romantic moments stay private/);
     expect(PROMISE_LAW).toMatch(/KNOWS it/);
-    expect(PROMISE_LAW).toMatch(/never breaks the same promise again/);
+    expect(PROMISE_LAW).toMatch(/consequences persist/);
     expect(EMOTIONAL_LOGIC_LAW).toMatch(/main ja raha hoon/);
-    expect(EMOTIONAL_LOGIC_LAW).toMatch(/No cold ultimatums/);
-    expect(EMOTIONAL_LOGIC_LAW).toMatch(/Never invent conflict/);
+    expect(EMOTIONAL_LOGIC_LAW).toMatch(/jealousy, disagreement or hurt arise naturally/);
+    expect(EMOTIONAL_LOGIC_LAW).toMatch(/Avoid repetitive baseless drama/);
   });
   test('the logic check points at the laws', () => {
     expect(LOGIC_CHECK).toMatch(/SCENE PRESENCE LAW/);
@@ -192,6 +193,21 @@ describe('reply guard: nobody barges in', () => {
     expect(findUninvitedSpeakers({ ...base, text: 'Gappu: "Aa gaya bhai!"', speaker: null, readerText: 'Gappu ko phone karo, bulao!' })).toEqual([]);
     expect(findUninvitedSpeakers({ ...base, text: 'Gappu: "Haan bhai."', speaker: null, recentSpeakers: ['Gappu Nishad'] })).toEqual([]);
   });
+  test('a clearly narrated arrival before dialogue is allowed and becomes present', () => {
+    const raw = '*Ajay darwaze se andar aa gaya.*\nAjay: "Riya, tumse baat karni thi."';
+    expect(findUninvitedSpeakers({ ...base, text: raw, speaker: null })).toEqual([]);
+    const parsed = parseAssistantResponse(raw);
+    expect(checkAssistantReply(parsed, { castNames, readerName: 'Ankit', presence: base }).reasons).not.toContain('uninvited:Ajay Chaturvedi');
+    expect(inferPresence(cast, ['riya'], raw)).toEqual(['riya', 'ajay']);
+  });
+  test('a mention, imagined arrival, or arrival after speech does not establish presence', () => {
+    for (const text of [
+      '*Riya sochti hai ki Ajay shayad aa gaya.*\nAjay: "Suno."',
+      '*Ajay andar nahi aaya.*\nAjay: "Suno."',
+      'Riya: "Ajay andar aa gaya?"\nAjay: "Suno."',
+      'Ajay: "Suno."\n*Ajay andar aa gaya.*',
+    ]) expect(findUninvitedSpeakers({ ...base, text, speaker: null })).toEqual(['Ajay Chaturvedi']);
+  });
   test('unknown roster → no check', () => {
     expect(findUninvitedSpeakers({ ...base, presentNames: [], text: 'Ajay: "Hey"', speaker: null })).toEqual([]);
   });
@@ -201,8 +217,8 @@ describe('reply guard: nobody barges in', () => {
     expect(check.needsRewrite).toBe(true);
     expect(check.reasons).toContain('uninvited:Ajay Chaturvedi');
     const nudge = rewriteInstructionFor(check.reasons);
-    expect(nudge).toMatch(/Ajay Chaturvedi must not appear, speak, call, message or interrupt/);
-    expect(nudge).toMatch(/Do not replace them with another interruption/);
+    expect(nudge).toMatch(/Ajay Chaturvedi speak without showing how they entered/);
+    expect(nudge).toMatch(/plausible arrival before they speak/);
     expect(nudge).not.toContain(REWRITE_INSTRUCTION);
   });
   test('without the presence option nothing changes for old callers', () => {

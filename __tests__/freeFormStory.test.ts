@@ -48,6 +48,16 @@ test('narrator prompt carries the free-story law and no scene list / directions 
   }
 });
 
+test('the narrator can take initiative without taking control of the reader', () => {
+  const p = prompt(40);
+  expect(p).toMatch(/characters pursue their own goals, initiate conversations/);
+  expect(p).toMatch(/let a character initiate a fitting development/);
+  expect(p).toMatch(/NEVER decide the reader's actions/);
+  expect(p).toMatch(/do not override safety or a specific boundary/);
+  expect(p).not.toMatch(/roughly 40-90 words only, max 2 short paragraphs/);
+  expect(p).not.toMatch(/No surprise arrivals, calls, messages/);
+});
+
 test('the opening moment is given only at the start, never as a plan', () => {
   expect(prompt(0)).toContain('HOW THE STORY BEGAN');
   expect(prompt(OPENING_ONLY_TURNS)).not.toContain('HOW THE STORY BEGAN');
@@ -74,6 +84,8 @@ test('reader role text never shows narrator rules (all shipped stories)', () => 
   }
   expect(readerRoleText('{{playerName}} — an adult Indian man aged 18–19, controlled exclusively by the player. The player supplies his display name at runtime; never assign him another name.'))
     .toBe('{{playerName}} — an adult Indian man aged 18–19.');
+  expect(readerRoleText('Vardha — secret billionaire aur kahani ka player-controlled protagonist.'))
+    .toBe('Vardha — secret billionaire aur kahani ka protagonist.');
 });
 
 test('Chat never jumps to an authored scene, ends a story or shows a scene title', () => {
