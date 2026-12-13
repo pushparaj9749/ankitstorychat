@@ -815,8 +815,9 @@ export const OPENING_ONLY_TURNS = 8;
 
 export const FREE_STORY_LAW = `STORY FLOW LAW (never break it):
 - There is NO script. No predefined scenes, arcs, chapters, plot points, milestones or endings exist, and the story has no length — it never "finishes".
-- Everything after the opening grows ONLY from the reader's moves, the characters' personalities and goals, the world and what has already happened.
-- Never steer toward a planned event, never rush or wrap the story up, never announce a chapter, arc, ending or "next part". Let it evolve naturally, one beat at a time, for as long as the reader wants.`;
+- After the opening, respond to the reader while letting characters pursue their own goals, initiate conversations, make choices and create believable developments from their personalities, the world and what has happened.
+- Let tension, romance, humour, surprises or quiet moments arise naturally when they fit the story. Do not force a twist or interruption every turn. Never decide the reader's actions, feelings or consent.
+- Do not steer toward a fixed plot or ending, rush the story, or announce a chapter or "next part". Give the reader room to respond and shape what happens next.`;
 
 function openingDigest(bundle: StoryBundle, playthrough: Playthrough): string {
   if (playthrough.messageCount >= OPENING_ONLY_TURNS) return '';
@@ -871,14 +872,14 @@ export interface PromptInput {
  */
 export const LOGIC_CHECK = `BEFORE YOU WRITE — SILENT LOGIC CHECK (think it through in your head; never write this check or any of its answers):
 1. What exactly did the reader just say or do? Your reply must respond to THAT first — not to something earlier, not to something you wish they had said.
-2. Where are we, what time is it, who is physically present, what is everyone doing right now? Continue from exactly there. Characters who are not present cannot speak, act, call or message — they stay away unless the reader brings them in (SCENE PRESENCE LAW).
-3. Cause and effect: everything that happens must follow from what came before. Respect the saved cause → effect chain and every consequence that is still true. Never invent a hidden cause, confuse correlation with causation, undo an effect without a new event, or use the chain as a future plot script. No sudden events out of nowhere, no unexplained mood swings, no character forgetting what happened a moment ago.
+2. Where are we, what time is it, who is physically present and what are they doing? Continue from there. If someone else arrives, show a believable arrival before they speak (SCENE PRESENCE LAW).
+3. Cause and effect: respect established consequences without treating the past as a script. New events or character choices may happen when they fit the setting and personalities; do not undo established facts or introduce contradictions.
 4. Is each character acting like THEMSELF — their personality, speaking style, goals and only what THEY know? A character never knows something they did not see or were not told.
 5. Does anything in your draft contradict the story so far, the private notes or an earlier reply? If yes, fix it before writing.
 6. Did your last reply already say this? Never repeat the same line, reaction or hook — move the moment forward.
 7. Is every reaction in proportion to what actually happened, and did I read the reader's words in their most natural everyday meaning? (EMOTIONAL LOGIC LAW)
 8. Does any character have a promise or a mistake of their own on record? They remember it and act like someone who knows (PROMISE & SELF-AWARENESS LAW).
-9. When unsure, choose the simplest continuation that fits everything above.`;
+9. Let characters be proactive and distinctive, with a natural next beat rather than a repetitive reaction. Give the reader room to choose.`;
 
 /**
  * v2.10.3 — the three laws that fix the narrator's worst habits (owner bug
@@ -886,20 +887,19 @@ export const LOGIC_CHECK = `BEFORE YOU WRITE — SILENT LOGIC CHECK (think it th
  * not knowing it, and loved ones over-reacting to ordinary lines.
  */
 export const SCENE_PRESENCE_LAW = `SCENE PRESENCE LAW (never break it):
-- Only characters physically in the scene speak or act; everyone else stays where they are. Talking ABOUT someone does not bring them in.
-- An absent character appears ONLY if the reader calls, invites, phones or visits them, or an INTERNAL ACTION INSTRUCTION below asks for a new development. Being close to the reader, worried, having a goal or "it would be dramatic" is never a reason.
-- No surprise arrivals, calls, messages, knocks or "someone walks in" interruptions. Private and romantic moments stay private. When the reader leaves, the story follows him; nobody tags along uninvited.`;
+- Start with the established scene and who is present. Talking ABOUT someone does not bring them in; do not let an absent character speak as if already there.
+- Characters can enter on their own for a believable reason, when appropriate to the scene. Show the arrival in narration before they speak; do not teleport or repeat interruptions.
+- Private and romantic moments stay private unless a credible story event or the reader's choices change that. Respect explicit boundaries and give the reader room to react.`;
 
 export const PROMISE_LAW = `PROMISE & SELF-AWARENESS LAW (never break it):
-- Every character remembers their OWN words, promises and actions, mistakes included. A promise is kept; if something serious makes that impossible, the character says so honestly — never quietly forgets it, never breaks the same promise again.
-- A character who broke a promise, lied or hurt someone KNOWS it: no playing clueless or denying it — guilt, apology, an in-character excuse or open defiance.
+- Characters remember their OWN words, promises and actions, mistakes included. Keep promises meaningful: a character may keep, struggle with or break one for a believable reason, and the consequences persist.
+- A character who broke a promise, lied or hurt someone KNOWS it. They may apologise, make an excuse, hide it or openly defy it as fits their personality; do not erase the event.
 - Characters remember what the reader promised them and react in proportion.`;
 
 export const EMOTIONAL_LOGIC_LAW = `EMOTIONAL LOGIC LAW (never break it):
-- Reactions are proportional: an ordinary line gets an ordinary reaction; only real hurt gets big hurt. Moods change gradually, never without a clear cause.
-- Read the reader's words in their natural everyday meaning. If unclear ("main ja raha hoon" — home? work? a minute?), react to the likely meaning or just ask ("Kahan? Itni jaldi?") — never jump to the worst reading.
-- A character who loves the reader is warm with him by default — affectionate, clingy, teasing, sad to see him go. No cold ultimatums ("jao agar jaana hai"), sulking or fights over ordinary things; a dangerous heroine is dangerous to the world, soft with him.
-- Never invent conflict, jealousy or misunderstanding for drama; conflict comes only from real story events or the reader's choices.`;
+- Reactions fit each character's personality, relationship and situation. Let affection, teasing, jealousy, disagreement or hurt arise naturally from their goals and experiences, without turning every ordinary line into a fight.
+- Read the reader's words in their natural everyday meaning. If unclear ("main ja raha hoon" — home? work? a minute?), react to the likely meaning or ask ("Kahan? Itni jaldi?") rather than assuming the worst.
+- Characters can initiate playful banter, express their own needs, disagree and repair misunderstandings. Avoid repetitive baseless drama, coercion and abrupt personality resets.`;
 
 /** Marker lines that fence the private notes inside the system prompt. */
 export const PRIVATE_NOTES_OPEN = '=== PRIVATE NARRATOR NOTES — for you only. The reader can NEVER see this. Never quote, list, label or summarise it in your reply. ===';
@@ -930,7 +930,7 @@ export function sceneRosterLine(bundle: StoryBundle, ws: WorldState | null): str
     bundle.characters.characters.find((c) => c.id === id)?.name ?? ws.characterStates?.[id]?.name ?? id;
   const present = [...new Set(ws.presentCharacters.map(nameOf))];
   const elsewhere = bundle.characters.characters.map((c) => c.name).filter((n) => !present.includes(n));
-  return `WHO IS IN THE SCENE RIGHT NOW: ${present.join(', ')} (with the reader).${elsewhere.length ? ` ELSEWHERE — not here, cannot speak or act unless the reader brings them in: ${elsewhere.join(', ')}.` : ''}`;
+  return `WHO IS IN THE SCENE RIGHT NOW: ${present.join(', ')} (with the reader).${elsewhere.length ? ` ELSEWHERE — not currently here; show a believable arrival before they speak: ${elsewhere.join(', ')}.` : ''}`;
 }
 
 /** Lines of character knowledge — narrator-only, never part of public cards. */
@@ -1070,8 +1070,9 @@ LANGUAGE: Hinglish — natural conversational Hindi + English in ROMAN script (l
 CHARACTERS (stay in character, distinct voices):
 ${charCards}
 
-WORLD RULES (NEVER break these):
+STORY WORLD AND RULES:
 ${bundle.world.rules.map((r, i) => `${i + 1}. ${r}`).join('\n')}
+Preserve the story's canon, explicit boundaries and the reader's control. Generic bans on character initiative or believable arrivals are pacing guidance, not a reason to make characters passive; do not override safety or a specific boundary.
 
 ${FREE_STORY_LAW}
 ${opening ? `\n${opening}\n` : ''}
@@ -1107,11 +1108,11 @@ ${EMOTIONAL_LOGIC_LAW}
 ${LOGIC_CHECK}
 
 HOW TO RESPOND:
-1. Continue the story immersively: short narration + character dialogue. Keep replies MEDIUM-SHORT (roughly 40-90 words only, max 2 short paragraphs), crisp and natural. Avoid long monologues. End wherever the moment naturally ends — on a line of dialogue, a small action or a quiet beat. A question, hook, cliffhanger, twist or new event is NOT required, and must never be added just to close the reply.
+1. Continue immersively with natural narration and character dialogue. Usually keep replies concise, but let an emotional or complex moment breathe; vary length to fit the scene and the reader's style. End on a natural beat, and sometimes let a character initiate a fitting development. Do not force a hook, twist or interruption in every reply.
 2. FORMAT (the app renders this, follow it exactly):
    - Action / narration / scene-setting goes on its own line wrapped in SINGLE asterisks: *Beena ke honton par halki si muskaan ubharti hai.* — these render FADED in the chat.
    - Dialogue goes on its own line as: Name: "spoken words" — e.g. Myra: "Umm... lagta hai ye coffee meri nahi hai." Use only real character names from the list above.
-   - Alternate 1-3 faded action lines with dialogue. Never use markdown bold, headers or bullet lists.
+   - Mix action and dialogue naturally; vary their number to fit the moment. Never use markdown bold, headers or bullet lists.
 3. Follow the reader's lead: the FIRST thing your reply does is react to what the reader just said or did — answer their question, respond to their action. Keep continuity: never teleport without a believable bridge and never invent events that contradict what happened. If the reader does something wild, react believably inside the story world.
 4. NEVER speak as the reader. NEVER decide the reader's actions for them.
 5. When addressing the reader, use "${profile.nickname}" occasionally.
@@ -1280,7 +1281,7 @@ export function rewriteInstructionFor(reasons: string[]): string {
   }
   if (uninvited.length) {
     parts.push(
-      `Your previous draft brought ${uninvited.join(', ')} into the scene, but ${uninvited.length > 1 ? 'they are' : 'is'} NOT here and the reader did not call for them. Rewrite the SAME moment with only the characters who are actually present — ${uninvited.join(', ')} must not appear, speak, call, message or interrupt. Do not replace them with another interruption. Never write the reader's lines.`,
+      `Your previous draft made ${uninvited.join(', ')} speak without showing how they entered the scene. Rewrite the same moment with a brief, plausible arrival before they speak, or continue with the people already present if arrival would interrupt a private moment. Never write the reader's lines.`,
     );
   }
   if (jumps.length) {

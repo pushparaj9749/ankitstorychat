@@ -2,12 +2,9 @@
  * v2.10.3 — scene presence: who is actually in the scene.
  *
  * Owner bug report: characters close to the reader kept barging into scenes.
- * Two causes are fixed with these helpers:
- *  - the reply guard (engine.checkAssistantReply) flags cast members who
- *    speak although they are not in the scene and nobody called them;
- *  - the memory write pipeline no longer marks a character "present" just
- *    because their NAME was mentioned (only speaking, arriving or being
- *    named by the record-keeper does).
+ * The reply guard catches characters speaking without an established presence
+ * or a visible arrival, while allowing a natural, narrated entrance. The memory
+ * pipeline does not mark a character present just because their name is mentioned.
  */
 import { norm } from './utils';
 
@@ -54,9 +51,30 @@ export interface PresenceCheckInput {
 }
 
 /**
- * Cast members who speak in this reply although they are not in the scene,
- * were not named by the reader and have not been part of the recent
- * conversation — i.e. they barged in. Empty when the roster is unknown.
+ * A named, affirmative arrival in narration before the speaker's first line
+ * establishes how they joined the scene. Mentions in dialogue, hypothetical
+ * arrivals and arrivals after the dialogue do not establish presence.
+ */
+function hasNarratedArrivalBeforeSpeech(text: string, speaker: string | null, name: string): boolean {
+  const arrival = /\b(aaya|aayi|aaye|aa gaya|aa gayi|aa gaye|aa pahuncha|aa pahunchi|pahuncha|pahunchi|andar aa gaya|andar aa gayi|walks? in|walked in|enters?|entered|arrives?|arrived|shows? up|showed up)\b/i;
+  const uncertain = /\b(nahi|nahin|nhi|not|never|didn['’]t|doesn['’]t|agar|shayad|maybe|if|would|kal|tomorrow|yaad|remember|flashback)\b/i;
+  let arrived = false;
+  for (const raw of (text ?? '').split('\n')) {
+    const line = raw.trim();
+    if (!line) continue;
+    if (/^\*[^*]+\*$/.test(line)) {
+      if (mentions(line, name) && arrival.test(line) && !uncertain.test(line)) arrived = true;
+      continue;
+    }
+    const match = line.match(DIALOGUE_SPEAKER_RE);
+    if ((match && mentions(match[1], name)) || (!match && speaker && mentions(speaker, name))) return arrived;
+  }
+  return false;
+}
+
+/**
+ * Flag a character who speaks without being present, called, recently
+ * present, or visibly brought into this scene before their dialogue.
  */
 export function findUninvitedSpeakers(input: PresenceCheckInput): string[] {
   if (!input.presentNames.length) return [];
@@ -71,6 +89,7 @@ export function findUninvitedSpeakers(input: PresenceCheckInput): string[] {
     if (present.has(k) || presentFirst.has(f)) return false;
     if (recent.has(k) || recentFirst.has(f)) return false;
     if (reader.includes(` ${k} `) || (f.length >= 3 && reader.includes(` ${f} `))) return false;
+    if (hasNarratedArrivalBeforeSpeech(input.text, input.speaker, name)) return false;
     return true;
   });
 }
