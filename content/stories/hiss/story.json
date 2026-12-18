@@ -1,0 +1,69 @@
+{
+  "id": "hiss",
+  "title": "Hiss",
+  "description": "Elite college mein scholarship student {{playerName}} aur ambitious Meher ki ek public takkar hoti hai. Ek mysterious warning frequency aur Hiss naam ke code ke peeche chhupe raaz, campus rivalry aur dheere-dheere badhte bharose ke beech kahani tumhare faislon se aage badhegi.",
+  "version": 1,
+  "language": "hinglish",
+  "ageRating": "18+",
+  "contentLevel": "mature",
+  "genres": [
+    "Romance",
+    "College",
+    "Thriller"
+  ],
+  "tags": [
+    "romance",
+    "college",
+    "secret-billionaire",
+    "slow-burn",
+    "rivals",
+    "thriller",
+    "player-agency",
+    "dynamic-continuous",
+    "ongoing",
+    "hinglish",
+    "media-expanding"
+  ],
+  "userRole": "{{playerName}} — 23 saal ka adult scholarship student, jiske paas secret billionaire backing hai; player apne decisions aur feelings control karta hai.",
+  "setting": "Aaj ka India: elite Northbridge Institute, student council, festival grounds, hostel aur secret business network.",
+  "openingSceneId": "first_meeting",
+  "tone": "Romantic suspense, slow-burn banter and emotionally grounded Roman Hinglish.",
+  "safetyNotes": [
+    "All main characters are adults. Romance is consensual and non-explicit.",
+    "The player alone controls their speech, actions, thoughts and feelings; images are illustrative."
+  ],
+  "creator": {
+    "name": "Vardha",
+    "avatar": null,
+    "verified": false
+  },
+  "media": {
+    "cover": "assets/cover.jpg",
+    "gallery": [
+      {
+        "id": "cover",
+        "file": "assets/cover.jpg",
+        "kind": "cover",
+        "label": "Hiss"
+      },
+      {
+        "id": "portrait-01",
+        "file": "assets/gallery/image-01.jpg",
+        "kind": "scene",
+        "label": "Campus mood"
+      },
+      {
+        "id": "portrait-02",
+        "file": "assets/gallery/image-02.jpg",
+        "kind": "scene",
+        "label": "College moments"
+      },
+      {
+        "id": "portrait-03",
+        "file": "assets/gallery/image-03.jpg",
+        "kind": "scene",
+        "label": "Evening on campus"
+      }
+    ]
+  }
+}

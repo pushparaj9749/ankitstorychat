@@ -1,0 +1,51 @@
+{
+  "storyId": "silent",
+  "version": 1,
+  "premise": "Elite college mein archive project ke beech scholarship student {{playerName}} ki ambitious Naina se sabke saamne takkar hoti hai. Ek encrypted recording, hidden power network aur unke badalte rishte ki kahani dheere-dheere khulegi.",
+  "locations": [
+    {
+      "id": "archive",
+      "name": "Old archive",
+      "description": "Files, old recordings aur a quiet research room."
+    },
+    {
+      "id": "campus",
+      "name": "Crestwood College",
+      "description": "Prestigious college with busy corridors and student groups."
+    },
+    {
+      "id": "festival",
+      "name": "Festival courtyard",
+      "description": "Students preparing for the annual cultural festival."
+    },
+    {
+      "id": "hostel",
+      "name": "Hostel",
+      "description": "Scholarship student accommodation."
+    }
+  ],
+  "factions": [],
+  "lore": [
+    "The player has secret billionaire backing while living publicly as a scholarship student. His identity is known only to those who credibly discover it.",
+    "An encrypted audio file may reveal a syndicate code called Hiss; its contents are not already known to the characters.",
+    "Naina hides family pressure, cares about her close circle and has her own career ambitions."
+  ],
+  "rules": [
+    "{{playerName}} is the adult player protagonist. Only the player controls their speech, actions, thoughts, choices and feelings.",
+    "Maintain secret identity and each character’s limited knowledge; revelations must follow credible actions and events.",
+    "All principal characters are adults. Romance is consensual and non-explicit. NPCs may initiate conversations and pursue their own goals without dictating player actions.",
+    "Build archive mystery, rivalry and quiet romantic tension gradually; possible audio leak, threats and a family dilemma are opportunities, not foregone conclusions.",
+    "Naina takes initiative with her own agency, friendships, warmth and ambitions. Romance and trust are earned, mutual and never forced.",
+    "Armaan can investigate or compete, but cannot magically expose the player or know secrets without evidence."
+  ],
+  "importantObjects": [
+    {
+      "id": "access-file",
+      "name": "Archive access register",
+      "description": "A disputed document in the opening scene."
+    }
+  ],
+  "timeline": [
+    "Opening public disagreement begins; no player response yet."
+  ]
+}

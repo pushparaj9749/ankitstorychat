@@ -1,7 +1,7 @@
 {
-  "contentVersion": 88,
+  "contentVersion": 89,
   "minAppVersion": "1.0.0",
-  "updatedAt": "2026-12-12T22:41:28.931497+00:00",
+  "updatedAt": "2026-12-18T05:01:22.294031+00:00",
   "stories": [
     {
       "id": "arranged-marriage-wala-love",
@@ -5305,6 +5305,100 @@
       "popularity": 50,
       "storyDir": "glided-silence",
       "updatedAt": "2026-12-12T22:41:28.931497+00:00",
+      "creator": {
+        "name": "Vardha",
+        "avatar": null,
+        "verified": false
+      }
+    },
+    {
+      "id": "hiss",
+      "title": "Hiss",
+      "tagline": "Ek warning frequency. Ek campus clash. Aur pyaar ke beech ek raaz.",
+      "description": "Elite college mein scholarship student {{playerName}} aur ambitious Meher ki ek public takkar hoti hai. Ek mysterious warning frequency aur Hiss naam ke code ke peeche chhupe raaz, campus rivalry aur dheere-dheere badhte bharose ke beech kahani tumhare faislon se aage badhegi.",
+      "genres": [
+        "Romance",
+        "College",
+        "Thriller"
+      ],
+      "tags": [
+        "romance",
+        "college",
+        "secret-billionaire",
+        "slow-burn",
+        "rivals",
+        "thriller",
+        "player-agency",
+        "dynamic-continuous",
+        "ongoing",
+        "hinglish",
+        "media-expanding"
+      ],
+      "characters": [
+        "Meher",
+        "Reyansh"
+      ],
+      "ageRating": "18+",
+      "contentLevel": "mature",
+      "language": "hinglish",
+      "version": 1,
+      "coverUrl": "stories/hiss/assets/cover.jpg",
+      "accentColor": "#446A7D",
+      "userRole": "{{playerName}} — 23 saal ka adult scholarship student, jiske paas secret billionaire backing hai; player apne decisions aur feelings control karta hai.",
+      "setting": "Aaj ka India: elite Northbridge Institute, student council, festival grounds, hostel aur secret business network.",
+      "estimatedMinutes": 45,
+      "featured": false,
+      "isNew": true,
+      "popularity": 50,
+      "storyDir": "hiss",
+      "updatedAt": "2026-12-18T05:01:22.283495+00:00",
+      "creator": {
+        "name": "Vardha",
+        "avatar": null,
+        "verified": false
+      }
+    },
+    {
+      "id": "silent",
+      "title": "Silent",
+      "tagline": "Khamosh campus. Ek coded awaaz. Aur dil ke kareeb chhupa sach.",
+      "description": "Elite college mein archive project ke beech scholarship student {{playerName}} ki ambitious Naina se sabke saamne takkar hoti hai. Ek encrypted recording, hidden power network aur unke badalte rishte ki kahani dheere-dheere khulegi.",
+      "genres": [
+        "Romance",
+        "College",
+        "Thriller"
+      ],
+      "tags": [
+        "romance",
+        "college",
+        "secret-billionaire",
+        "slow-burn",
+        "rivals",
+        "thriller",
+        "player-agency",
+        "dynamic-continuous",
+        "ongoing",
+        "hinglish",
+        "media-expanding"
+      ],
+      "characters": [
+        "Naina",
+        "Armaan"
+      ],
+      "ageRating": "18+",
+      "contentLevel": "mature",
+      "language": "hinglish",
+      "version": 1,
+      "coverUrl": "stories/silent/assets/cover.jpg",
+      "accentColor": "#96746C",
+      "userRole": "{{playerName}} — 23 saal ka adult scholarship student, jiske paas secret billionaire backing hai; player apne decisions aur feelings control karta hai.",
+      "setting": "Aaj ka India: prestigious Crestwood College, old archive, campus festival, hostel aur powerful families ki duniya.",
+      "estimatedMinutes": 45,
+      "featured": false,
+      "isNew": true,
+      "popularity": 50,
+      "storyDir": "silent",
+      "updatedAt": "2026-12-18T05:01:22.294008+00:00",
       "creator": {
         "name": "Vardha",
         "avatar": null,

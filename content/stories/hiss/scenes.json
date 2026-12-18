@@ -1,0 +1,47 @@
+{
+  "storyId": "hiss",
+  "version": 1,
+  "scenes": [
+    {
+      "id": "first_meeting",
+      "title": "Pehli Takkar",
+      "narration": [
+        "*Northbridge Institute ke grand fest briefing mein students ki bheed hai. Tum public scholarship student ho; tumhari billionaire backing aur private identity abhi sabse chhupi hui hai.*",
+        "*Meher, student council ki lead, podium ke paas ek file dekh kar rukti hai. Sponsor Reyansh tumhari taraf ishara karke entry par sawaal uthata hai.*",
+        "Meher: \"Yeh restricted briefing hai. Tumhara naam guest list par nahi dikh raha—tum yahan kyun aaye ho?\"",
+        "*Woh file sambhalte hue tumhe bolne ka mauka deti hai, lekin room ki nazrein ab tum par hain.*"
+      ],
+      "fallbackLines": [
+        "Meher: \"Yeh restricted briefing hai. Tumhara naam guest list par nahi dikh raha—tum yahan kyun aaye ho?\"",
+        "*Woh file sambhalte hue tumhe bolne ka mauka deti hai, lekin room ki nazrein ab tum par hain.*"
+      ],
+      "choices": [
+        {
+          "id": "calm",
+          "text": "Main yahan padhne aaya hoon. Pehle meri baat sun lo.",
+          "shortLabel": "Shaanti se",
+          "next": null
+        },
+        {
+          "id": "tease",
+          "text": "Itna dramatic welcome sabhi newcomers ko milta hai?",
+          "shortLabel": "Tease karo",
+          "next": null
+        },
+        {
+          "id": "question",
+          "text": "Pehle batao tumhe kya lagta hai maine kiya hai?",
+          "shortLabel": "Sawaal karo",
+          "next": null
+        },
+        {
+          "id": "introduce",
+          "text": "Main {{playerName}} hoon. Tum apna naam bataogi?",
+          "shortLabel": "Introduce karo",
+          "next": null
+        }
+      ]
+    }
+  ],
+  "endings": []
+}

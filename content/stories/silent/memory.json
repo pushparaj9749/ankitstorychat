@@ -1,0 +1,20 @@
+{
+  "storyId": "silent",
+  "version": 1,
+  "shortTermWindow": 24,
+  "seedMemories": [
+    "The player is a 23-year-old adult scholarship student with secret billionaire backing.",
+    "Naina is a 25-year-old independent archive project lead who hides family pressure.",
+    "The first public archive dispute has begun; the player has not responded."
+  ],
+  "extractionHints": [
+    "Player choices, boundaries and actual relationship changes.",
+    "Who learned which secrets and evidence through what events.",
+    "Ongoing clues, promises and the heroine’s independent goals."
+  ],
+  "neverRemember": [
+    "Real-world credentials.",
+    "Unchosen player actions, feelings or consent.",
+    "Illustrative images or potential future events as facts."
+  ]
+}

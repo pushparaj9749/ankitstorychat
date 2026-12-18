@@ -1,0 +1,51 @@
+{
+  "storyId": "hiss",
+  "version": 1,
+  "premise": "Elite college mein scholarship student {{playerName}} aur ambitious Meher ki ek public takkar hoti hai. Ek mysterious warning frequency aur Hiss naam ke code ke peeche chhupe raaz, campus rivalry aur dheere-dheere badhte bharose ke beech kahani tumhare faislon se aage badhegi.",
+  "locations": [
+    {
+      "id": "campus",
+      "name": "Northbridge Institute",
+      "description": "Grand campus, council hall aur busy corridors."
+    },
+    {
+      "id": "fest",
+      "name": "Fest grounds",
+      "description": "Preparations, music rehearsals aur student teams."
+    },
+    {
+      "id": "library",
+      "name": "Old library",
+      "description": "Archives and quiet study corners."
+    },
+    {
+      "id": "hostel",
+      "name": "Hostel",
+      "description": "Scholarship student accommodation."
+    }
+  ],
+  "factions": [],
+  "lore": [
+    "The player is secretly backed by a billionaire business network; he publicly appears to be a scholarship student. Only people who learn it credibly know the truth.",
+    "Hiss is an encrypted syndicate code, not a known fact to every character. A warning frequency and leaked audio may enter the story organically.",
+    "Meher has ambitions of her own and hidden family pressure. Reyansh has influence and reasons to compete, not omniscience."
+  ],
+  "rules": [
+    "{{playerName}} is the adult player protagonist. Only the player controls their speech, actions, thoughts, choices and feelings.",
+    "Maintain secret identity and each character’s limited knowledge; revelations must follow credible actions and events.",
+    "All principal characters are adults. Romance is consensual and non-explicit. NPCs may initiate conversations and pursue their own goals without dictating player actions.",
+    "Festival, encrypted audio and hidden network can develop through plausible events and NPC initiative; do not rush to a final confrontation.",
+    "Meher actively follows her own goals and may challenge, tease, investigate or seek help; trust and romance develop naturally with consent.",
+    "Meher and her close circle are not automatically in danger; threats and evidence emerge through credible story events."
+  ],
+  "importantObjects": [
+    {
+      "id": "access-file",
+      "name": "Festival allocation file",
+      "description": "A disputed document in the opening scene."
+    }
+  ],
+  "timeline": [
+    "Opening public disagreement begins; no player response yet."
+  ]
+}
