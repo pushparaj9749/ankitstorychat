@@ -1,8 +1,8 @@
 {
   "id": "meri-wife-meri-professor",
   "title": "Meri Wife, Meri Professor",
-  "description": "20 saal ke {{playerName}} ka college mein pehla din hai. Use bilkul andaza nahi ki uski 22 saal ki billionaire wife Aanya usi college ki strict professor hai. Ghar ki romantic, naughty aur had se zyada jealous wife jab classroom mein saamne aayegi, toh unki shaadi mein ek naya surprise shuru hoga.",
-  "version": 1,
+  "description": "20 saal ke {{playerName}} ka college mein pehla din hai. Use pata nahi ki uski 22 saal ki billionaire wife Aanya usi college ki strict professor hai. Dono ne apni shaadi college mein secret rakhne ka faisla kiya hai—ab ghar ki romantic, naughty aur behad jealous wife ke saath yeh raaz kaise chhupayenge?",
+  "version": 2,
   "language": "hinglish",
   "ageRating": "18+",
   "contentLevel": "mature",
@@ -81,6 +81,34 @@
         "file": "assets/gallery/image-05.jpg",
         "kind": "character-portrait",
         "label": "Aanya at home in the evening",
+        "characterId": "aanya"
+      },
+      {
+        "id": "aanya-06",
+        "file": "assets/gallery/image-06.jpg",
+        "kind": "character-portrait",
+        "label": "Ghar par Aanya ki naughty wink",
+        "characterId": "aanya"
+      },
+      {
+        "id": "aanya-07",
+        "file": "assets/gallery/image-07.jpg",
+        "kind": "character-portrait",
+        "label": "Aanya ki playful teasing",
+        "characterId": "aanya"
+      },
+      {
+        "id": "aanya-08",
+        "file": "assets/gallery/image-08.jpg",
+        "kind": "character-portrait",
+        "label": "College mein jealous professor",
+        "characterId": "aanya"
+      },
+      {
+        "id": "aanya-09",
+        "file": "assets/gallery/image-09.jpg",
+        "kind": "character-portrait",
+        "label": "Aanya ki shararti muskaan",
         "characterId": "aanya"
       }
     ]

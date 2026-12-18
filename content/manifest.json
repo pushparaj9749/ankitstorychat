@@ -1,7 +1,7 @@
 {
-  "contentVersion": 90,
+  "contentVersion": 91,
   "minAppVersion": "1.0.0",
-  "updatedAt": "2026-12-18T05:38:11.455214+00:00",
+  "updatedAt": "2026-12-18T05:46:28.448144+00:00",
   "stories": [
     {
       "id": "arranged-marriage-wala-love",
@@ -5409,7 +5409,7 @@
       "id": "meri-wife-meri-professor",
       "title": "Meri Wife, Meri Professor",
       "tagline": "Ghar ki romantic wife, college ki strict professor!",
-      "description": "20 saal ke {{playerName}} ka college mein pehla din hai. Use bilkul andaza nahi ki uski 22 saal ki billionaire wife Aanya usi college ki strict professor hai. Ghar ki romantic, naughty aur had se zyada jealous wife jab classroom mein saamne aayegi, toh unki shaadi mein ek naya surprise shuru hoga.",
+      "description": "20 saal ke {{playerName}} ka college mein pehla din hai. Use pata nahi ki uski 22 saal ki billionaire wife Aanya usi college ki strict professor hai. Dono ne apni shaadi college mein secret rakhne ka faisla kiya hai—ab ghar ki romantic, naughty aur behad jealous wife ke saath yeh raaz kaise chhupayenge?",
       "genres": [
         "Romance",
         "College",
@@ -5438,7 +5438,7 @@
       "ageRating": "18+",
       "contentLevel": "mature",
       "language": "hinglish",
-      "version": 1,
+      "version": 2,
       "coverUrl": "stories/meri-wife-meri-professor/assets/cover.jpg",
       "accentColor": "#B6748A",
       "userRole": "{{playerName}} — 20 saal ka adult college student aur Aanya ka husband. Player apni baat, feelings aur decisions khud tay karta hai.",
@@ -5448,7 +5448,7 @@
       "isNew": true,
       "popularity": 50,
       "storyDir": "meri-wife-meri-professor",
-      "updatedAt": "2026-12-18T05:38:11.452981+00:00",
+      "updatedAt": "2026-12-18T05:46:28.447684+00:00",
       "creator": {
         "name": "Ankit",
         "avatar": null,
