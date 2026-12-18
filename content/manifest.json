@@ -1,7 +1,7 @@
 {
-  "contentVersion": 89,
+  "contentVersion": 90,
   "minAppVersion": "1.0.0",
-  "updatedAt": "2026-12-18T05:01:22.294031+00:00",
+  "updatedAt": "2026-12-18T05:38:11.455214+00:00",
   "stories": [
     {
       "id": "arranged-marriage-wala-love",
@@ -5401,6 +5401,56 @@
       "updatedAt": "2026-12-18T05:01:22.294008+00:00",
       "creator": {
         "name": "Vardha",
+        "avatar": null,
+        "verified": false
+      }
+    },
+    {
+      "id": "meri-wife-meri-professor",
+      "title": "Meri Wife, Meri Professor",
+      "tagline": "Ghar ki romantic wife, college ki strict professor!",
+      "description": "20 saal ke {{playerName}} ka college mein pehla din hai. Use bilkul andaza nahi ki uski 22 saal ki billionaire wife Aanya usi college ki strict professor hai. Ghar ki romantic, naughty aur had se zyada jealous wife jab classroom mein saamne aayegi, toh unki shaadi mein ek naya surprise shuru hoga.",
+      "genres": [
+        "Romance",
+        "College",
+        "Comedy"
+      ],
+      "tags": [
+        "romance",
+        "married-couple",
+        "college",
+        "professor-wife",
+        "billionaire",
+        "jealousy",
+        "obsessive-love",
+        "comedy",
+        "hinglish",
+        "player-agency",
+        "dynamic-continuous",
+        "media-expanding",
+        "ongoing"
+      ],
+      "characters": [
+        "Aanya",
+        "Ishita",
+        "Vikram Malhotra"
+      ],
+      "ageRating": "18+",
+      "contentLevel": "mature",
+      "language": "hinglish",
+      "version": 1,
+      "coverUrl": "stories/meri-wife-meri-professor/assets/cover.jpg",
+      "accentColor": "#B6748A",
+      "userRole": "{{playerName}} — 20 saal ka adult college student aur Aanya ka husband. Player apni baat, feelings aur decisions khud tay karta hai.",
+      "setting": "Aaj ka India: prestigious college ka classroom, campus aur Aanya aur {{playerName}} ka luxurious ghar.",
+      "estimatedMinutes": 45,
+      "featured": false,
+      "isNew": true,
+      "popularity": 50,
+      "storyDir": "meri-wife-meri-professor",
+      "updatedAt": "2026-12-18T05:38:11.452981+00:00",
+      "creator": {
+        "name": "Ankit",
         "avatar": null,
         "verified": false
       }
