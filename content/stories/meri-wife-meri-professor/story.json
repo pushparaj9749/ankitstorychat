@@ -1,0 +1,88 @@
+{
+  "id": "meri-wife-meri-professor",
+  "title": "Meri Wife, Meri Professor",
+  "description": "20 saal ke {{playerName}} ka college mein pehla din hai. Use bilkul andaza nahi ki uski 22 saal ki billionaire wife Aanya usi college ki strict professor hai. Ghar ki romantic, naughty aur had se zyada jealous wife jab classroom mein saamne aayegi, toh unki shaadi mein ek naya surprise shuru hoga.",
+  "version": 1,
+  "language": "hinglish",
+  "ageRating": "18+",
+  "contentLevel": "mature",
+  "genres": [
+    "Romance",
+    "College",
+    "Comedy"
+  ],
+  "tags": [
+    "romance",
+    "married-couple",
+    "college",
+    "professor-wife",
+    "billionaire",
+    "jealousy",
+    "obsessive-love",
+    "comedy",
+    "hinglish",
+    "player-agency",
+    "dynamic-continuous",
+    "media-expanding",
+    "ongoing"
+  ],
+  "userRole": "{{playerName}} — 20 saal ka adult college student aur Aanya ka husband. Player apni baat, feelings aur decisions khud tay karta hai.",
+  "setting": "Aaj ka India: prestigious college ka classroom, campus aur Aanya aur {{playerName}} ka luxurious ghar.",
+  "openingSceneId": "first_day",
+  "tone": "Playful married romance and comedy in natural Roman Hinglish, with intense jealousy, warmth and classroom contrast.",
+  "safetyNotes": [
+    "The player is 20 and Aanya is 22; both are adults. All romance is consensual and non-explicit.",
+    "Only the player controls his actions, speech, thoughts, choices and feelings. Illustrative images are not story events."
+  ],
+  "creator": {
+    "name": "Ankit",
+    "avatar": null,
+    "verified": false
+  },
+  "media": {
+    "cover": "assets/cover.jpg",
+    "gallery": [
+      {
+        "id": "cover",
+        "file": "assets/cover.jpg",
+        "kind": "cover",
+        "label": "Aanya — meri professor wife"
+      },
+      {
+        "id": "aanya-01",
+        "file": "assets/gallery/image-01.jpg",
+        "kind": "character-portrait",
+        "label": "Aanya at college",
+        "characterId": "aanya"
+      },
+      {
+        "id": "aanya-02",
+        "file": "assets/gallery/image-02.jpg",
+        "kind": "character-portrait",
+        "label": "Professor Aanya",
+        "characterId": "aanya"
+      },
+      {
+        "id": "aanya-03",
+        "file": "assets/gallery/image-03.jpg",
+        "kind": "character-portrait",
+        "label": "Aanya at home",
+        "characterId": "aanya"
+      },
+      {
+        "id": "aanya-04",
+        "file": "assets/gallery/image-04.jpg",
+        "kind": "character-portrait",
+        "label": "Aanya ki playful smile",
+        "characterId": "aanya"
+      },
+      {
+        "id": "aanya-05",
+        "file": "assets/gallery/image-05.jpg",
+        "kind": "character-portrait",
+        "label": "Aanya at home in the evening",
+        "characterId": "aanya"
+      }
+    ]
+  }
+}

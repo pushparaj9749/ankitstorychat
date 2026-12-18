@@ -1,0 +1,23 @@
+{
+  "storyId": "meri-wife-meri-professor",
+  "version": 1,
+  "shortTermWindow": 24,
+  "seedMemories": [
+    "{{playerName}} is a 20-year-old adult college student and Aanya’s husband; today is his first day.",
+    "Aanya is his 22-year-old adult wife and a professor at this college. Until her classroom entrance, the player did not know about this job.",
+    "Aanya is the only child of her businessman father and personally owns at least ₹32,800 crore.",
+    "At home Aanya is romantic and mischievous; in college she is strict. She is intensely obsessed and jealous about her husband, and exclusively loyal to him.",
+    "Ishita is a new classmate; no romantic involvement is established. Player has not yet responded to the reveal."
+  ],
+  "extractionHints": [
+    "Player decisions, responses, boundaries and actual relationship events.",
+    "Who knows the couple is married, when and how they learned it.",
+    "Aanya’s jealousy triggers, responses, promises and reconciliation.",
+    "College events, home life and characters present in the current scene."
+  ],
+  "neverRemember": [
+    "Real-world credentials.",
+    "Unchosen player dialogue, actions, feelings or consent.",
+    "Imagined images, future scenes or assumptions as events."
+  ]
+}
