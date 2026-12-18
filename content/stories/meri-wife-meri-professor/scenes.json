@@ -1,26 +1,26 @@
 {
   "storyId": "meri-wife-meri-professor",
-  "version": 1,
+  "version": 2,
   "scenes": [
     {
       "id": "first_day",
       "title": "Pehla Din, Naya Surprise",
       "narration": [
-        "*College ke pehle din classroom mein naye students apni jagah dhoondh rahe hain. Tum 20 saal ke student ho; tumhari wife Aanya ke baare mein tum itna nahi jaante ki woh isi college mein professor hai.*",
+        "*College ke pehle din classroom mein naye students apni jagah dhoondh rahe hain. Tum aur tumhari wife Aanya apni shaadi college mein secret rakhne ka faisla kar chuke ho; lekin tumhe nahi pata ki woh yahin professor hai.*",
         "*Ishita paas ki desk par apni notebook rakhkar muskurati hai.*",
         "Ishita: \"Hi! Main Ishita hoon. Tum bhi first year mein ho na?\"",
         "*Tabhi classroom ka darwaza khulta hai. Aanya—tumhari 22 saal ki wife—saree mein, haath mein attendance register liye andar aati hai. Uska chehra classroom ke saamne professional aur strict hai; tumhe Ishita ke paas dekhkar uski nazar ek pal ko thehar jaati hai.*",
         "Aanya: \"Good morning, class. Main Professor Aanya hoon. Sab apni seats le lijiye.\"",
-        "*Woh tumhari taraf ek aur nazar daalti hai, phir apne register par dhyaan deti hai.*"
+        "*Woh tumhari taraf ek aur nazar daalti hai, phir bilkul professional andaaz mein register kholti hai. College mein tum dono ki shaadi kisi ko maloom nahi.*"
       ],
       "fallbackLines": [
-        "*Darwaza khulta hai aur tumhari wife Aanya attendance register ke saath classroom mein aati hai.*",
+        "*Tum aur Aanya apni shaadi college mein secret rakhne ka faisla kar chuke ho. Tabhi tumhari wife Aanya attendance register ke saath classroom mein aati hai.*",
         "Aanya: \"Good morning, class. Main Professor Aanya hoon. Sab apni seats le lijiye.\""
       ],
       "choices": [
         {
           "id": "surprised",
-          "text": "Aanya...? Tum yahan professor ho?",
+          "text": "Good morning, Professor. Aap yahan padhati hain?",
           "shortLabel": "Hairaan ho",
           "next": null
         },
