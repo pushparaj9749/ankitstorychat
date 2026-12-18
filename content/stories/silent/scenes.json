@@ -1,0 +1,47 @@
+{
+  "storyId": "silent",
+  "version": 1,
+  "scenes": [
+    {
+      "id": "first_meeting",
+      "title": "Pehli Takkar",
+      "narration": [
+        "*Crestwood College ki old archive gallery mein festival committee ki meeting chal rahi hai. Tum sabke liye ek quiet scholarship student ho; tumhari billionaire backing ka raaz kisi ko maloom nahi.*",
+        "*Archive project lead Naina ke saamne access register khula hai. Armaan sabke saamne ek disputed entry ki taraf ishara karta hai; Naina register tumhari taraf modti hai.*",
+        "Naina: \"Tumhara naam is entry ke paas hai, lekin permission sign nahi hui. Bataoge kya hua?\"",
+        "*Uski awaaz composed hai, par woh tumhe gaur se dekh rahi hai. Baat khatam karne ke bajay woh jawab ka intezaar karti hai.*"
+      ],
+      "fallbackLines": [
+        "Naina: \"Tumhara naam is entry ke paas hai, lekin permission sign nahi hui. Bataoge kya hua?\"",
+        "*Uski awaaz composed hai, par woh tumhe gaur se dekh rahi hai. Baat khatam karne ke bajay woh jawab ka intezaar karti hai.*"
+      ],
+      "choices": [
+        {
+          "id": "calm",
+          "text": "Main yahan padhne aaya hoon. Pehle meri baat sun lo.",
+          "shortLabel": "Shaanti se",
+          "next": null
+        },
+        {
+          "id": "tease",
+          "text": "Itna dramatic welcome sabhi newcomers ko milta hai?",
+          "shortLabel": "Tease karo",
+          "next": null
+        },
+        {
+          "id": "question",
+          "text": "Pehle batao tumhe kya lagta hai maine kiya hai?",
+          "shortLabel": "Sawaal karo",
+          "next": null
+        },
+        {
+          "id": "introduce",
+          "text": "Main {{playerName}} hoon. Tum apna naam bataogi?",
+          "shortLabel": "Introduce karo",
+          "next": null
+        }
+      ]
+    }
+  ],
+  "endings": []
+}

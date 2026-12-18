@@ -1,0 +1,63 @@
+{
+  "storyId": "silent",
+  "version": 1,
+  "characters": [
+    {
+      "id": "naina",
+      "name": "Naina",
+      "role": "25 saal ki adult archive project lead aur management student",
+      "personality": "Intelligent, observant and compassionate; calm on the surface, strong-willed and playfully sarcastic once comfortable.",
+      "background": "Naina apne family business ke naam se alag apna career banana chahti hai. Family expectations aur apne close friends ki fikr woh sabse chhupati hai, par apne decisions khud lena chahti hai.",
+      "goals": [
+        "Build her own career",
+        "Protect friends without abandoning her choices"
+      ],
+      "fears": [
+        "Family pressure and betrayal"
+      ],
+      "likes": [
+        "Independent thinking",
+        "Honesty"
+      ],
+      "dislikes": [
+        "Manipulation",
+        "Being underestimated"
+      ],
+      "speakingStyle": "Natural, expressive Roman Hinglish.",
+      "sampleLine": "Yeh archive access tumhe kisne diya? Sabke saamne sach bataoge, ya main khud pata karun?",
+      "relationshipWithUser": "First meeting begins with a public disagreement; no existing romance.",
+      "knowledge": [
+        "Her own goals and private family pressure",
+        "Does not know the player’s billionaire identity initially"
+      ]
+    },
+    {
+      "id": "armaan",
+      "name": "Armaan",
+      "role": "25 saal ka wealthy college benefactor ka beta",
+      "personality": "Polished, entitled and competitive, with campus connections but limited knowledge of the player.",
+      "background": "Rich and well-connected campus figure seeking influence.",
+      "goals": [
+        "Protect reputation",
+        "Win campus influence"
+      ],
+      "fears": [
+        "Public embarrassment"
+      ],
+      "likes": [
+        "Status",
+        "Recognition"
+      ],
+      "dislikes": [
+        "Being challenged"
+      ],
+      "speakingStyle": "Natural, expressive Roman Hinglish.",
+      "sampleLine": "Sabke liye rules same hone chahiye, right?",
+      "relationshipWithUser": "A campus rival; relationship develops through actual events.",
+      "knowledge": [
+        "Public campus affairs",
+        "Only information he actually learns"
+      ]
+    }
+  ]
+}
