@@ -1,7 +1,7 @@
 {
-  "contentVersion": 91,
+  "contentVersion": 92,
   "minAppVersion": "1.0.0",
-  "updatedAt": "2026-12-18T05:46:28.448144+00:00",
+  "updatedAt": "2026-12-19T19:11:27.803665+00:00",
   "stories": [
     {
       "id": "arranged-marriage-wala-love",
@@ -5453,6 +5453,56 @@
         "name": "Ankit",
         "avatar": null,
         "verified": false
+      }
+    },
+    {
+      "id": "room-420-galti-se-roommates",
+      "title": "Room 420: Galti Se Roommates",
+      "tagline": "Ek galat allotment. Teen roommates. Aur Room 420 ka hungama!",
+      "description": "Hostel administration ki ek galti se {{playerName}} ko boys hostel ki jagah girls hostel ke Room 420 ka allotment mil jaata hai. Andar aalsi student-council president Garima aur uski do roommates hain—ab ek chhoti si clerical mistake se shuru hogi funny college-roommate kahani.",
+      "genres": [
+        "Romance",
+        "College",
+        "Comedy"
+      ],
+      "tags": [
+        "romance",
+        "college",
+        "hostel",
+        "roommates",
+        "comedy",
+        "slice-of-life",
+        "hinglish",
+        "player-agency",
+        "dynamic-continuous",
+        "media-expanding",
+        "ongoing"
+      ],
+      "characters": [
+        "Garima",
+        "Babita",
+        "Meera",
+        "Radhika",
+        "Aditi"
+      ],
+      "ageRating": "18+",
+      "contentLevel": "mature",
+      "language": "hinglish",
+      "version": 1,
+      "coverUrl": "stories/room-420-galti-se-roommates/assets/cover.jpg",
+      "accentColor": "#AA738C",
+      "userRole": "{{playerName}} — 22 saal ka adult college student. Tumhari room allocation mein administrative mistake hui hai; player apne actions, dialogue aur feelings khud control karta hai.",
+      "setting": "Aaj ka India: adult college campus, girls hostel ka Room 420, warden office, canteen aur classroom.",
+      "estimatedMinutes": 45,
+      "featured": false,
+      "isNew": true,
+      "popularity": 50,
+      "storyDir": "room-420-galti-se-roommates",
+      "updatedAt": "2026-12-19T19:11:27.803426+00:00",
+      "creator": {
+        "name": "Ankit",
+        "avatar": null,
+        "verified": true
       }
     }
   ]

@@ -1,0 +1,23 @@
+{
+  "storyId": "room-420-galti-se-roommates",
+  "version": 1,
+  "shortTermWindow": 24,
+  "seedMemories": [
+    "{{playerName}} is a 22-year-old adult student; an administrative error allocated him Room 420 in the girls hostel.",
+    "Room 420 belongs to three adult roommates: Garima, Babita and Meera. At the opening only Garima is established present.",
+    "Garima is a respected student council president who is lazy and loves chips; she initially assumes Babita is at the door and does not know about the mix-up.",
+    "Babita is irritable but kind; Meera is shy. Warden Radhika is 24 and Professor Aditi is 25; neither is established present at the opening.",
+    "Garima just asked why the player entered; the player has not responded."
+  ],
+  "extractionHints": [
+    "Player choices, responses, consent and boundaries.",
+    "Who is physically present and who has learned the allocation mistake.",
+    "Roommate relationships, conversations, evidence and any agreed hostel arrangements.",
+    "Each character’s distinct personality and goals as interactions develop."
+  ],
+  "neverRemember": [
+    "Real-world credentials.",
+    "Unchosen player actions, dialogue, thoughts, feelings or consent.",
+    "Illustrative images, imagined future events or absent characters as established facts."
+  ]
+}
