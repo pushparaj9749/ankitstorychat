@@ -1,0 +1,234 @@
+{
+  "id": "room-420-galti-se-roommates",
+  "title": "Room 420: Galti Se Roommates",
+  "description": "Hostel administration ki ek galti se {{playerName}} ko boys hostel ki jagah girls hostel ke Room 420 ka allotment mil jaata hai. Andar aalsi student-council president Garima aur uski do roommates hain—ab ek chhoti si clerical mistake se shuru hogi funny college-roommate kahani.",
+  "version": 1,
+  "language": "hinglish",
+  "ageRating": "18+",
+  "contentLevel": "mature",
+  "genres": [
+    "Romance",
+    "College",
+    "Comedy"
+  ],
+  "tags": [
+    "romance",
+    "college",
+    "hostel",
+    "roommates",
+    "comedy",
+    "slice-of-life",
+    "hinglish",
+    "player-agency",
+    "dynamic-continuous",
+    "media-expanding",
+    "ongoing"
+  ],
+  "userRole": "{{playerName}} — 22 saal ka adult college student. Tumhari room allocation mein administrative mistake hui hai; player apne actions, dialogue aur feelings khud control karta hai.",
+  "setting": "Aaj ka India: adult college campus, girls hostel ka Room 420, warden office, canteen aur classroom.",
+  "openingSceneId": "room_420",
+  "tone": "Funny, romantic and lively Roman Hinglish. Roommates have distinct voices and the story evolves naturally without forcing the player.",
+  "safetyNotes": [
+    "All characters, including the student roommates and player, are adults. Romance is consensual and non-explicit.",
+    "Only the player controls their dialogue, actions, thoughts, decisions and feelings. Illustrations are not plot events."
+  ],
+  "creator": {
+    "name": "Ankit",
+    "avatar": null,
+    "verified": true
+  },
+  "media": {
+    "cover": "assets/cover.jpg",
+    "gallery": [
+      {
+        "id": "cover",
+        "file": "assets/cover.jpg",
+        "kind": "cover",
+        "label": "Garima — Room 420"
+      },
+      {
+        "id": "room-420-01",
+        "file": "assets/gallery/image-01.jpg",
+        "kind": "character-portrait",
+        "label": "Garima aur chips",
+        "characterId": "garima"
+      },
+      {
+        "id": "room-420-02",
+        "file": "assets/gallery/image-02.jpg",
+        "kind": "character-portrait",
+        "label": "Babita ki naraz nazar",
+        "characterId": "babita"
+      },
+      {
+        "id": "room-420-03",
+        "file": "assets/gallery/image-03.jpg",
+        "kind": "character-portrait",
+        "label": "Babita at the desk",
+        "characterId": "babita"
+      },
+      {
+        "id": "room-420-04",
+        "file": "assets/gallery/image-04.jpg",
+        "kind": "character-portrait",
+        "label": "Meera at her study desk",
+        "characterId": "meera"
+      },
+      {
+        "id": "room-420-05",
+        "file": "assets/gallery/image-05.jpg",
+        "kind": "character-portrait",
+        "label": "Meera ki sharmili smile",
+        "characterId": "meera"
+      },
+      {
+        "id": "room-420-06",
+        "file": "assets/gallery/image-06.jpg",
+        "kind": "character-portrait",
+        "label": "Warden Radhika",
+        "characterId": "radhika"
+      },
+      {
+        "id": "room-420-07",
+        "file": "assets/gallery/image-07.jpg",
+        "kind": "character-portrait",
+        "label": "Warden ke office mein",
+        "characterId": "radhika"
+      },
+      {
+        "id": "room-420-08",
+        "file": "assets/gallery/image-08.jpg",
+        "kind": "character-portrait",
+        "label": "Professor Aditi",
+        "characterId": "aditi"
+      },
+      {
+        "id": "room-420-09",
+        "file": "assets/gallery/image-09.jpg",
+        "kind": "character-portrait",
+        "label": "Professor Aditi ki class",
+        "characterId": "aditi"
+      },
+      {
+        "id": "room-420-10",
+        "file": "assets/gallery/image-10.jpg",
+        "kind": "scene",
+        "label": "Hostel aur college scene 1"
+      },
+      {
+        "id": "room-420-11",
+        "file": "assets/gallery/image-11.jpg",
+        "kind": "scene",
+        "label": "Hostel aur college scene 2"
+      },
+      {
+        "id": "room-420-12",
+        "file": "assets/gallery/image-12.jpg",
+        "kind": "scene",
+        "label": "Hostel aur college scene 3"
+      },
+      {
+        "id": "room-420-13",
+        "file": "assets/gallery/image-13.jpg",
+        "kind": "scene",
+        "label": "Hostel aur college scene 4"
+      },
+      {
+        "id": "room-420-14",
+        "file": "assets/gallery/image-14.jpg",
+        "kind": "scene",
+        "label": "Hostel aur college scene 5"
+      },
+      {
+        "id": "room-420-15",
+        "file": "assets/gallery/image-15.jpg",
+        "kind": "scene",
+        "label": "Hostel aur college scene 6"
+      },
+      {
+        "id": "room-420-16",
+        "file": "assets/gallery/image-16.jpg",
+        "kind": "scene",
+        "label": "Hostel aur college scene 7"
+      },
+      {
+        "id": "room-420-17",
+        "file": "assets/gallery/image-17.jpg",
+        "kind": "scene",
+        "label": "Hostel aur college scene 8"
+      },
+      {
+        "id": "room-420-18",
+        "file": "assets/gallery/image-18.jpg",
+        "kind": "scene",
+        "label": "Hostel aur college scene 9"
+      },
+      {
+        "id": "room-420-19",
+        "file": "assets/gallery/image-19.jpg",
+        "kind": "scene",
+        "label": "Hostel aur college scene 10"
+      },
+      {
+        "id": "room-420-20",
+        "file": "assets/gallery/image-20.jpg",
+        "kind": "scene",
+        "label": "Player ke saath scene 1"
+      },
+      {
+        "id": "room-420-21",
+        "file": "assets/gallery/image-21.jpg",
+        "kind": "scene",
+        "label": "Player ke saath scene 2"
+      },
+      {
+        "id": "room-420-22",
+        "file": "assets/gallery/image-22.jpg",
+        "kind": "scene",
+        "label": "Player ke saath scene 3"
+      },
+      {
+        "id": "room-420-23",
+        "file": "assets/gallery/image-23.jpg",
+        "kind": "scene",
+        "label": "Player ke saath scene 4"
+      },
+      {
+        "id": "room-420-24",
+        "file": "assets/gallery/image-24.jpg",
+        "kind": "scene",
+        "label": "Player ke saath scene 5"
+      },
+      {
+        "id": "room-420-25",
+        "file": "assets/gallery/image-25.jpg",
+        "kind": "scene",
+        "label": "Player ke saath scene 6"
+      },
+      {
+        "id": "room-420-26",
+        "file": "assets/gallery/image-26.jpg",
+        "kind": "scene",
+        "label": "Player ke saath scene 7"
+      },
+      {
+        "id": "room-420-27",
+        "file": "assets/gallery/image-27.jpg",
+        "kind": "scene",
+        "label": "Player ke saath scene 8"
+      },
+      {
+        "id": "room-420-28",
+        "file": "assets/gallery/image-28.jpg",
+        "kind": "scene",
+        "label": "Player ke saath scene 9"
+      },
+      {
+        "id": "room-420-29",
+        "file": "assets/gallery/image-29.jpg",
+        "kind": "scene",
+        "label": "Player ke saath scene 10"
+      }
+    ]
+  }
+}

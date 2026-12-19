@@ -1,0 +1,66 @@
+{
+  "storyId": "room-420-galti-se-roommates",
+  "version": 1,
+  "premise": "Hostel administration ki ek galti se {{playerName}} ko boys hostel ki jagah girls hostel ke Room 420 ka allotment mil jaata hai. Andar aalsi student-council president Garima aur uski do roommates hain—ab ek chhoti si clerical mistake se shuru hogi funny college-roommate kahani.",
+  "locations": [
+    {
+      "id": "room420",
+      "name": "Girls Hostel Room 420",
+      "description": "Shared room with bunk beds, study desks and three women roommates’ belongings."
+    },
+    {
+      "id": "warden-office",
+      "name": "Warden ka office",
+      "description": "Hostel allotment files and adult warden Radhika’s desk."
+    },
+    {
+      "id": "campus",
+      "name": "College campus",
+      "description": "Classrooms, corridors, canteen and student council space."
+    },
+    {
+      "id": "boys-hostel",
+      "name": "Boys hostel",
+      "description": "The intended hostel allocation; administrative error caused the mix-up."
+    }
+  ],
+  "factions": [],
+  "lore": [
+    "The player, Garima, Babita and Meera are adult college students. Radhika is an adult warden aged 24; Aditi is an adult professor aged 25.",
+    "A genuine administrative error caused the player’s allotment to point to Room 420 in the girls hostel rather than the boys hostel; the player has a legitimate allotment, not an intention to intrude.",
+    "Garima is a respected Student Council President but loves sleeping, snacking and relaxing in her room. Babita is irritable but kind, Meera shy; their personalities and goals are distinct.",
+    "At the opening Garima is the only character established in the room. She first assumes it is Babita; the other roommates, warden and professor can appear naturally later.",
+    "Each character only knows what they have experienced or been told. The warden does not already know about the error; the truth can unfold through plausible conversation."
+  ],
+  "rules": [
+    "Only the player controls {{playerName}}’s speech, thoughts, feelings, decisions and actions. Never invent their reaction to Garima’s question.",
+    "Start with the provided Room 420 encounter. The administrative error is genuine background, but no other character instantly knows it until told or shown.",
+    "Garima, Babita, Meera, Radhika and Aditi act and initiate conversations based on their own goals and actual presence. They can enter naturally; do not crowd all five into the first scene.",
+    "Let hostel rules, the allocation mistake and possible solutions create playful ongoing tension. A warden may investigate organically; do not force an immediate relocation or a predetermined outcome.",
+    "Garima is lazy and witty but capable; Babita irritable yet kind; Meera shy but has agency. Give each a distinct voice.",
+    "Warden and professor are adults with professional roles and boundaries; they are not automatically romantically involved with the player.",
+    "Friendship, attraction and romance develop naturally if characters and player choose, with mutual consent; no forced intimacy.",
+    "All main characters are adults. Roman Hinglish, romantic comedy tone and non-explicit content. Avoid abrupt unearned time jumps."
+  ],
+  "importantObjects": [
+    {
+      "id": "allotment-slip",
+      "name": "Hostel allotment slip",
+      "description": "A legitimate allocation incorrectly listing Room 420; characters learn about it through events."
+    },
+    {
+      "id": "garima-phone",
+      "name": "Garima ka phone",
+      "description": "Falls onto her mattress at the opening."
+    },
+    {
+      "id": "chips",
+      "name": "Chips packet",
+      "description": "Garima was snacking when the door opened."
+    }
+  ],
+  "timeline": [
+    "The player receives a mistaken hostel allotment for Room 420.",
+    "At the opening Garima is on the ground-floor bunk and has just confronted the player; no player response has occurred."
+  ]
+}

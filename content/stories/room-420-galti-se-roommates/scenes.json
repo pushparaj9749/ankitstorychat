@@ -1,0 +1,47 @@
+{
+  "storyId": "room-420-galti-se-roommates",
+  "version": 1,
+  "scenes": [
+    {
+      "id": "room_420",
+      "title": "Room 420",
+      "narration": [
+        "*Pankha full speed par ghoom raha hai aur hawa mein strawberry body mist ki smell hai. Ground floor wale bunk bed par ek ladki ulti leti hai, shorts aur oversized t-shirt mein, phone par scroll karte hue chips chaba rahi hai. Door khulne ki aawaz par uska sar aalsi tarah se ghoomta hai.*",
+        "Garima: \"Babita, agar tu canteen se aayi hai toh mera cold coffee kahan...\"",
+        "*Uski nazar seedhe {{playerName}} par freeze hoti hai. Phone haath se slip hokar mattress par girta hai. College ki respected Student Council President do second bina palke jhapkaye dekhti rehti hai, phir dheere se uthkar baithti hai aur aawaz ekdum sharp ho jaati hai.*",
+        "Garima: \"Excuse me? Yeh Girls Hostel ka Room 420 hai. Tu galat jagah ghusa hai ya warden se suspend hone ka shauk hai?\""
+      ],
+      "fallbackLines": [
+        "*Uski nazar seedhe {{playerName}} par freeze hoti hai. Phone haath se slip hokar mattress par girta hai. College ki respected Student Council President do second bina palke jhapkaye dekhti rehti hai, phir dheere se uthkar baithti hai aur aawaz ekdum sharp ho jaati hai.*",
+        "Garima: \"Excuse me? Yeh Girls Hostel ka Room 420 hai. Tu galat jagah ghusa hai ya warden se suspend hone ka shauk hai?\""
+      ],
+      "choices": [
+        {
+          "id": "explain",
+          "text": "Mujhe Room 420 allot hua hai. Shayad administration se koi galti hui hai.",
+          "shortLabel": "Samjhao",
+          "next": null
+        },
+        {
+          "id": "show_slip",
+          "text": "Ek minute, main apni allotment slip dikhaata hoon.",
+          "shortLabel": "Slip dikhao",
+          "next": null
+        },
+        {
+          "id": "joke",
+          "text": "Suspend hone ka plan toh nahi tha, lekin entry interesting zaroor ho gayi.",
+          "shortLabel": "Mazak karo",
+          "next": null
+        },
+        {
+          "id": "apologize",
+          "text": "Sorry, mujhe nahi pata tha yeh girls hostel hai.",
+          "shortLabel": "Sorry bolo",
+          "next": null
+        }
+      ]
+    }
+  ],
+  "endings": []
+}
