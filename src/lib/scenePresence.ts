@@ -96,6 +96,16 @@ export function findUninvitedSpeakers(input: PresenceCheckInput): string[] {
 
 const ARRIVAL_RE = /\b(aaya|aayi|aaye|aa gaya|aa gayi|aa gaye|aa pahunch\w*|pahuncha|pahunchi|pahunche|andar aa\w*|walks? in|walked in|enters?|entered|arrives?|arrived|shows? up|showed up|darwaze par|darwaza khol\w*)\b/i;
 const DEPARTURE_RE = /\b(chala gaya|chali gayi|chale gaye|nikal gaya|nikal gayi|nikal gaye|chala jaata|left|leaves|went away|walks? out|walked out|bahar chala|bahar chali|ghar chala|ghar chali)\b/i;
+const REMOTE_DIALOGUE_RE = /\([^)]*\b(phone|call|video|speakerphone|telephone|mobile)\b[^)]*\)\s*:/i;
+
+/** Explicitly labelled remote speech is not evidence of physical arrival. */
+function spokeOnlyRemotely(text: string, name: string): boolean {
+  const lines = (text ?? '').split('\n').filter((line) => {
+    const match = line.match(DIALOGUE_SPEAKER_RE);
+    return !!match && mentions(match[1], name);
+  });
+  return lines.length > 0 && lines.every((line) => REMOTE_DIALOGUE_RE.test(line));
+}
 
 function sentencesOf(text: string): string[] {
   return (text || '').split(/(?<=[.!?\u0964])\s+|\n+/).map((x) => x.trim()).filter(Boolean);
@@ -110,9 +120,10 @@ function mentions(sentence: string, name: string): boolean {
 
 /**
  * Evidence-based presence after one exchange, starting from who was present.
- * A character becomes present only by SPEAKING in the reply or by an arrival
- * phrase in the same sentence as their name; leaves on a departure phrase.
- * Mentions alone change nothing. Returns ids, or null when nothing changed.
+ * A character becomes present by local speech or an arrival phrase in the
+ * same sentence as their name; leaves on a departure phrase. A labelled
+ * phone/video call or a mention alone is not evidence of physical presence.
+ * Returns ids, or null when nothing changed.
  */
 export function inferPresence(
   cast: { id: string; name: string }[],
@@ -122,7 +133,9 @@ export function inferPresence(
 ): string[] | null {
   const present = new Set(currentPresent);
   const speakers = castSpeakersIn(assistantText, speaker, cast.map((c) => c.name));
-  for (const c of cast) if (speakers.includes(c.name)) present.add(c.id);
+  for (const c of cast) {
+    if (speakers.includes(c.name) && !spokeOnlyRemotely(assistantText, c.name)) present.add(c.id);
+  }
   for (const sentence of sentencesOf(assistantText)) {
     for (const c of cast) {
       if (!mentions(sentence, c.name)) continue;
