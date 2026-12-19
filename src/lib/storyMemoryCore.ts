@@ -1390,75 +1390,74 @@ export interface RenderInput {
  * the model never lets a character act on something they were never told.
  */
 export function renderMemoryBlock(input: RenderInput): string {
-  const budget = input.charBudget ?? 4200;
+  const budget = Math.max(0, input.charBudget ?? 4200);
   const nameOf = input.nameOf ?? ((id: string) => id);
-  const lines: string[] = [];
-  let used = 0;
-  const push = (line: string) => {
-    if (used + line.length + 1 > budget) return false;
-    lines.push(line);
-    used += line.length + 1;
-    return true;
-  };
+  type Row = { text: string; order: number };
+  type Section = { heading: string; rows: Row[]; selected: Row[] };
+  const section = (heading: string, lines: string[]): Section => ({
+    heading, rows: lines.map((text, order) => ({ text, order })), selected: [],
+  });
 
-  if (input.relationships.length) {
-    push('CURRENT RELATIONSHIP STATE (persistent across scenes — never contradict this):');
-    for (const r of input.relationships) {
-      const hist = r.history.filter((h) => h.status !== r.status).map((h) => h.status).slice(-3);
-      const histTxt = hist.length ? ` | history: ${hist.join(' → ')} → ${r.status}` : '';
-      push(
-        `- ${r.a.name} ↔ ${r.b.name}: ${r.status.toUpperCase()} (confidence ${r.confidence})${histTxt}${
-          r.sourceEventIds.length ? ` [source events: ${r.sourceEventIds.slice(-2).join(', ')}]` : ''
-        }`,
-      );
-    }
-  }
-
-  if (input.evidence?.length) {
-    push('RAW ARCHIVE MATCHES (verbatim source — use these when recalling details):');
-    for (const ev of input.evidence.slice(0, 3)) {
-      push(`- ${ev.speaker ?? (ev.role === 'user' ? 'Player' : 'Narrator')}: ${sanitize(ev.excerpt ?? ev.text, 320)}`);
-    }
-  }
-
+  const relationships = input.relationships.map((r) => {
+    const hist = r.history.filter((h) => h.status !== r.status).map((h) => h.status).slice(-3);
+    const histTxt = hist.length ? ` | history: ${hist.join(' → ')} → ${r.status}` : '';
+    return `- ${r.a.name} ↔ ${r.b.name}: ${r.status.toUpperCase()} (confidence ${r.confidence})${histTxt}${
+      r.sourceEventIds.length ? ` [source events: ${r.sourceEventIds.slice(-2).join(', ')}]` : ''
+    }`;
+  });
+  const knowledge = input.knowledge.slice(0, 8).map((k) =>
+    `- ${k.characterName} knows: ${sanitize(k.fact, 160)} (${k.source}, ${k.confidence})`);
+  const evidence = (input.evidence ?? []).slice(0, 3).map((ev) =>
+    `- ${ev.speaker ?? (ev.role === 'user' ? 'Player' : 'Narrator')}: ${sanitize(ev.excerpt ?? ev.text, 320)}`);
   const promises = input.events.filter((e) => e.type === 'promise' || e.type === 'task' || e.type === 'secret');
-  if (promises.length) {
-    push('OPEN PROMISES / DECISIONS / SECRETS (must stay consistent):');
-    for (const e of chronological(promises).slice(0, 6)) {
-      push(
-        `- [${e.type}|${e.importanceLabel}] ${e.summary} (${e.status}${e.participants.length ? `, ${e.participants.map(nameOf).join(', ')}` : ''})`,
-      );
+  const promiseLines = chronological(promises).slice(0, 6).map((e) =>
+    `- [${e.type}|${e.importanceLabel}] ${e.summary} (${e.status}${e.participants.length ? `, ${e.participants.map(nameOf).join(', ')}` : ''})`);
+  const history = chronological(input.events.filter((e) => !promises.includes(e)));
+  const eventLines = history.map((e) => {
+    const when = timelineLabel(e, input.currentSeq);
+    const who = e.participants.length ? ` [${e.participants.map(nameOf).join(', ')}]` : '';
+    const place = e.location ? ` @ ${e.location}` : '';
+    const canonTag = e.importance >= 4 ? ', PERMANENT CANON' : '';
+    return `- #${e.seq} (${when}) ${e.type}: ${e.summary}${who}${place} [${e.importanceLabel}${canonTag}, ${e.confidence}]`;
+  });
+  const contradictions = (input.contradictions ?? []).slice(0, 3).map((c) =>
+    `- proposed "${c.proposed}" contradicts stored "${c.expected}" — ${c.reason}`);
+  const sections = [
+    section('CURRENT RELATIONSHIP STATE (persistent across scenes — never contradict this):', relationships),
+    section('CHARACTER KNOWLEDGE (each character may act ONLY on what they know):', knowledge),
+    section('RAW ARCHIVE MATCHES (verbatim source — use these when recalling details):', evidence),
+    section('OPEN PROMISES / DECISIONS / SECRETS (must stay consistent):', promiseLines),
+    section("RELEVANT PAST EVENTS (oldest first — retrieve, don't invent):", eventLines),
+    section('FLAGGED CONTRADICTIONS (do NOT act on these; established state wins):', contradictions),
+  ].filter((part) => part.rows.length);
+
+  // Under pressure, choose important/recent events first; presentation remains
+  // chronological. A long archive must not consume the entire budget before
+  // character knowledge, raw evidence or the latest meaningful beat gets in.
+  const historySection = sections.find((part) => part.heading.startsWith('RELEVANT PAST EVENTS'));
+  if (historySection) historySection.rows.sort((a, b) =>
+    history[b.order].importance - history[a.order].importance || history[b.order].seq - history[a.order].seq);
+
+  let used = 0;
+  let progressed = true;
+  while (progressed) {
+    progressed = false;
+    for (const part of sections) {
+      while (part.rows.length) {
+        const row = part.rows.shift()!;
+        // Newlines between both sections and lines are included in this cost.
+        const cost = row.text.length + 1 + (part.selected.length ? 0 : part.heading.length + 1);
+        if (used + cost > budget) continue;
+        part.selected.push(row);
+        used += cost;
+        progressed = true;
+        break;
+      }
     }
   }
-
-  const history = input.events.filter((e) => !promises.includes(e));
-  if (history.length) {
-    push('RELEVANT PAST EVENTS (oldest first — retrieve, don\'t invent):');
-    for (const e of chronological(history)) {
-      const when = timelineLabel(e, input.currentSeq);
-      const who = e.participants.length ? ` [${e.participants.map(nameOf).join(', ')}]` : '';
-      const place = e.location ? ` @ ${e.location}` : '';
-      const canonTag = e.importance >= 4 ? ', PERMANENT CANON' : '';
-      push(`- #${e.seq} (${when}) ${e.type}: ${e.summary}${who}${place} [${e.importanceLabel}${canonTag}, ${e.confidence}]`);
-    }
-  }
-
-  if (input.knowledge.length) {
-    push('CHARACTER KNOWLEDGE (each character may act ONLY on what they know):');
-    for (const k of input.knowledge.slice(0, 8)) {
-      push(`- ${k.characterName} knows: ${sanitize(k.fact, 160)} (${k.source}, ${k.confidence})`);
-    }
-  }
-
-  if (input.contradictions?.length) {
-    push('FLAGGED CONTRADICTIONS (do NOT act on these; established state wins):');
-    for (const c of input.contradictions.slice(0, 3)) {
-      push(`- proposed "${c.proposed}" contradicts stored "${c.expected}" — ${c.reason}`);
-    }
-  }
-
-
-  return lines.join('\n');
+  return sections.filter((part) => part.selected.length).map((part) =>
+    [part.heading, ...part.selected.sort((a, b) => a.order - b.order).map((row) => row.text)].join('\n'),
+  ).join('\n');
 }
 
 /* ------------------------------------------------------------------ */
