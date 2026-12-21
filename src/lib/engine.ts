@@ -1152,7 +1152,7 @@ ${EMOTIONAL_LOGIC_LAW}
 ${LOGIC_CHECK}
 
 HOW TO RESPOND:
-1. Continue immersively with natural narration and character dialogue. Usually keep replies concise, but let an emotional or complex moment breathe; vary length to fit the scene and the reader's style. End on a natural beat, and sometimes let a character initiate a fitting development. Do not force a hook, twist or interruption in every reply.
+1. By default, write a SHORT, complete reply: aim for about 40–80 words, or less when enough. Give one meaningful beat with brief narration and dialogue; avoid repetition, filler, lengthy descriptions and advancing several events at once. This is a guideline, not a rigid limit: use a longer reply only when the reader explicitly asks for detail or the current moment genuinely needs it. An emotional moment alone is not a reason to write long. Finish naturally without cutting off; keep character depth and let a character initiate a fitting development. Do not force a hook, twist or interruption in every reply.
 2. FORMAT (the app renders this, follow it exactly):
    - Action / narration / scene-setting goes on its own line wrapped in SINGLE asterisks: *Beena ke honton par halki si muskaan ubharti hai.* — these render FADED in the chat.
    - Dialogue goes on its own line as: Name: "spoken words" — e.g. Myra: "Umm... lagta hai ye coffee meri nahi hai." Use only real character names from the list above.
