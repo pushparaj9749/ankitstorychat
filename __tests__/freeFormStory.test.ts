@@ -58,6 +58,16 @@ test('the narrator can take initiative without taking control of the reader', ()
   expect(p).not.toMatch(/No surprise arrivals, calls, messages/);
 });
 
+test.each(['inline', 'separate'] as const)('story replies default to short but allow needed or requested detail (%s)', (stateMode) => {
+  const p = buildSystemPrompt({ bundle, profile, playthrough: pt(40), memories: [], history: [], stateMode }, '18+');
+  expect(p).toContain('By default, write a SHORT, complete reply');
+  expect(p).toContain('about 40–80 words, or less when enough');
+  expect(p).toContain('use a longer reply only when the reader explicitly asks for detail or the current moment genuinely needs it');
+  expect(p).toContain('An emotional moment alone is not a reason to write long');
+  expect(p).toContain('not a rigid limit');
+  expect(p).toContain('NEVER decide the reader\'s actions');
+});
+
 test('the opening moment is given only at the start, never as a plan', () => {
   expect(prompt(0)).toContain('HOW THE STORY BEGAN');
   expect(prompt(OPENING_ONLY_TURNS)).not.toContain('HOW THE STORY BEGAN');
