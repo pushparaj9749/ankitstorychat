@@ -1,0 +1,31 @@
+name: Temporary submission status audit
+on:
+  push:
+    branches: [arena/bbff3dfb-ankitstorychat]
+    paths: [.github/workflows/temporary-submissions-audit.yml]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inspect canonical pending rows and published title matches (read only)
+        env:
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_D1_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
+          ADMIN_TOKEN: ${{ secrets.ADMIN_TOKEN }}
+        run: |
+          node <<'NODE'
+          const fs=require('fs'); const base=`https://api.cloudflare.com/client/v4/accounts/${process.env.CF_ACCOUNT}/d1/database`;
+          async function cf(path,opts={}) {const r=await fetch(base+path,{...opts,headers:{Authorization:`Bearer ${process.env.CF_TOKEN}`,'Content-Type':'application/json'}});const j=await r.json();if(!r.ok||!j.success)throw Error(`D1 HTTP ${r.status}: ${JSON.stringify(j.errors)}`);return j.result}
+          async function main(){const db=(await cf('?per_page=100')).find(d=>d.name==='kissa-db');if(!db)throw Error('DB missing');
+            const sql=`SELECT s.id,s.type,s.status,s.title,s.creator_name,s.submitted_at,s.expires_at,s.decided_at,s.payload,CASE WHEN s.account_id IS NOT NULL AND a.status='active' THEN 1 ELSE 0 END AS active_account,(SELECT count(*) FROM notifications n WHERE n.submission_id=s.id AND n.kind='story_accepted') AS accept_notifications FROM submissions s LEFT JOIN accounts a ON a.id=s.account_id WHERE s.status='pending' ORDER BY s.submitted_at DESC LIMIT 500`;
+            const result=await cf(`/${db.uuid||db.id}/query`,{method:'POST',body:JSON.stringify({sql})});const rows=result[0].results||[];
+            const manifest=JSON.parse(fs.readFileSync('content/manifest.json','utf8'));const norm=s=>(s||'').trim().toLocaleLowerCase().replace(/[^a-z0-9]/g,'');
+            const matches=rows.flatMap(({payload,...r})=>{const found=manifest.stories.filter(s=>norm(s.title)===norm(r.title));return found.map(s=>({...r,published:s.id,liveCreator:s.creator?.name??'Ankit'}))});
+            console.log('::notice title=Canonical pending and published exact-title matches::'+JSON.stringify(matches));
+            const ids=['idea_mxodh7c3_j2783mw3','idea_mxpr338j_ndpftdzl'];for(const id of ids){const r=rows.find(s=>s.id===id);if(r)console.log('::notice title=Historical matching submission::'+JSON.stringify(r));else console.log('::notice title=Historical matching submission::not pending '+id)}
+            const resp=await fetch('https://beyondredeye.site/api/admin/pending',{headers:{Authorization:`Bearer ${process.env.ADMIN_TOKEN}`}});if(!resp.ok)throw Error('admin pending HTTP '+resp.status);const pending=await resp.json();console.log('::notice title=Live pending::'+JSON.stringify({ideas:(pending.ideas||[]).map(x=>({id:x.id,title:x.title})),stories:(pending.stories||[]).map(x=>({id:x.id,title:x.title}))}));
+          }main().catch(e=>{console.error(e.message);process.exit(1)});
+          NODE
