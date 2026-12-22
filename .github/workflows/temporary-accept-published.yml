@@ -1,0 +1,50 @@
+name: One-time acceptance of published ideas
+on:
+  push:
+    branches: [arena/bbff3dfb-ankitstorychat]
+    paths: [.github/workflows/temporary-accept-published.yml]
+permissions:
+  contents: read
+jobs:
+  accept:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Restore and accept two verified expired submissions once
+        env:
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          D1_TOKEN: ${{ secrets.CLOUDFLARE_D1_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
+          KV_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          ADMIN_TOKEN: ${{ secrets.ADMIN_TOKEN }}
+        run: |
+          node <<'NODE'
+          const root=`https://api.cloudflare.com/client/v4/accounts/${process.env.CF_ACCOUNT}`;
+          const targets=[{id:'idea_mxodh7c3_j2783mw3',title:'Hiss',slug:'hiss'},{id:'idea_mxpr338j_ndpftdzl',title:'Silent',slug:'silent'}];
+          const wait=ms=>new Promise(r=>setTimeout(r,ms));
+          async function api(path,token,options={}) {const r=await fetch(root+path,{...options,headers:{Authorization:`Bearer ${token}`,...options.headers}});if(!r.ok)throw Error(`Cloudflare ${r.status} on ${path.split('?')[0]}`);const j=await r.json();if(!j.success)throw Error(`Cloudflare failed on ${path.split('?')[0]}`);return j.result}
+          async function main(){
+            const db=(await api('/d1/database?per_page=100',process.env.D1_TOKEN)).find(x=>x.name==='kissa-db');
+            const kv=(await api('/storage/kv/namespaces?per_page=100',process.env.KV_TOKEN)).find(x=>x.title==='KISSA_SUBMISSIONS');
+            if(!db||!kv)throw Error('Required production binding missing');
+            const sql=async(s,params=[])=>{const r=await api(`/d1/database/${db.uuid||db.id}/query`,process.env.D1_TOKEN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sql:s,params})});return r[0].results||[]};
+            const keyPath=k=>`${root}/storage/kv/namespaces/${kv.id}/values/${encodeURIComponent(k)}`;
+            async function value(k){const r=await fetch(keyPath(k),{headers:{Authorization:`Bearer ${process.env.KV_TOKEN}`}});if(r.status===404)return null;if(!r.ok)throw Error(`KV read ${r.status}`);return await r.text()}
+            const adminHeaders={Authorization:`Bearer ${process.env.ADMIN_TOKEN}`,Accept:'application/json'};
+            for(const t of targets){
+              const story=await fetch(`https://beyondredeye.site/api/stories/${t.slug}?gallery=full`);if(!story.ok)throw Error(`${t.title}: story is not live`);const live=await story.json();if(live.story?.id!==t.slug||live.story?.creator?.name!=='Vardha')throw Error(`${t.title}: published story mismatch`);
+              const rows=await sql(`SELECT s.*,a.status AS account_status,(SELECT count(*) FROM notifications n WHERE n.submission_id=s.id AND n.kind='story_accepted') AS notifications FROM submissions s LEFT JOIN accounts a ON s.account_id=a.id WHERE s.id=?`,[t.id]);const row=rows[0];
+              if(!row||row.type!=='idea'||row.status!=='pending'||row.title!==t.title||row.creator_name!=='Vardha'||!row.account_id||row.account_status!=='active'||row.notifications!==0||Date.parse(row.expires_at)>Date.now())throw Error(`${t.title}: canonical preconditions not met`);
+              if(await value('acc:'+t.id)||await value('rej:'+t.id)||await value('sub:'+t.id))throw Error(`${t.title}: existing KV record; refusing duplicate or overwrite`);
+              const payload=JSON.parse(row.payload);if(payload.title!==t.title||!payload.concept||!payload.concept.includes('syndicate'))throw Error(`${t.title}: original payload mismatch`);
+              const sub={id:t.id,type:'idea',status:'pending',creator:{name:row.creator_name,avatar:null,verified:false},title:row.title,submittedAt:row.submitted_at,expiresAt:row.expires_at,genre:row.genre,payload,...(row.client?{client:row.client}:{})};
+              // Restore the original record without changing its historical expiration. A short KV TTL
+              // allows the existing admin acceptance to process it; never add it back to pending lists.
+              const put=await fetch(keyPath('sub:'+t.id)+'?expiration_ttl=600',{method:'PUT',headers:{Authorization:`Bearer ${process.env.KV_TOKEN}`,'Content-Type':'application/json'},body:JSON.stringify(sub)});if(!put.ok)throw Error(`${t.title}: restore failed ${put.status}`);
+              let accepted=false;for(let attempt=0;attempt<10;attempt++){const r=await fetch(`https://beyondredeye.site/api/admin/idea/${t.id}/accept`,{method:'POST',headers:adminHeaders});if(r.ok){const body=await r.json();if(!body.ok||body.id!==t.id)throw Error(`${t.title}: unexpected response`);accepted=true;break}if(r.status!==404)throw Error(`${t.title}: acceptance HTTP ${r.status}; no retry`);await wait(5000)}if(!accepted)throw Error(`${t.title}: acceptance unavailable; no further action`);
+              const check=await sql(`SELECT s.status,s.decided_at,(SELECT count(*) FROM notifications n WHERE n.submission_id=s.id AND n.kind='story_accepted') AS notifications FROM submissions s WHERE s.id=?`,[t.id]);
+              if(check[0]?.status!=='accepted'||check[0]?.notifications!==1)throw Error(`${t.title}: accepted via API but database/notification needs manual review: ${JSON.stringify(check)}`);
+              console.log(`::notice title=Accepted published idea::${t.title} ${t.id}; canonical status accepted, one notification`);
+            }
+            for(let n=0;n<12;n++){const r=await fetch(`https://beyondredeye.site/api/submit/status?ids=${targets.map(x=>x.id).join(',')}`,{cache:'no-store'});if(!r.ok)throw Error(`status HTTP ${r.status}`);const result=await r.json();if(targets.every(t=>result.statuses?.[t.id]==='accepted')){console.log('::notice title=Public status verified::'+JSON.stringify(result));return}await wait(5000)}throw Error('Accepted via API but public status not yet propagated');
+          }main().catch(e=>{console.error(e.message);process.exit(1)});
+          NODE
