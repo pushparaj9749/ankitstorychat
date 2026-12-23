@@ -122,7 +122,7 @@ export function effectiveModel(baseUrl: string, model: string): string {
   return hit ? hit.to : model;
 }
 
-/** Upper bound for the VISIBLE reply. The prompt keeps replies short; this only prevents cut-offs. */
+/** Technical upper bound for the visible reply; providers may enforce their own limits. */
 export const MAX_VISIBLE_TOKENS = 800;
 /** Extra room for a reasoning model's hidden thinking, so it never eats the whole reply. */
 export const REASONING_HEADROOM = 1500;
