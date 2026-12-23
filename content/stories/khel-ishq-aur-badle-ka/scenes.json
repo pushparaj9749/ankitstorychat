@@ -1,0 +1,47 @@
+{
+  "storyId": "khel-ishq-aur-badle-ka",
+  "version": 1,
+  "scenes": [
+    {
+      "id": "mansion_door",
+      "title": "Mansion Mein Saamna",
+      "narration": [
+        "*Trivedi Mansion ke darwaze ke andar sangmarmar ke farsh par subah ki roshni pad rahi hai. Kal mandap par hua dhokha abhi sabke zehan mein taza hai.*",
+        "*Tum sindoor pehenkar yahan pahunch chuki ho aur apni jagah aur jawaab maang rahi ho. Seedhiyon se utarta Aarav tumhe dekhkar ek pal ke liye rukta hai.*",
+        "Aarav: \"Kal ke baad bhi tum yahan aa gayi? Ziddi, tumhe lagta hai iss ghar mein jagah maangna itna aasaan hai?\"",
+        "*Sofa ke paas khadi Dadi apni chashme ke upar se Aarav ko dekhti hain. Uski baat ke baad kamre mein khamoshi chha jaati hai.*"
+      ],
+      "fallbackLines": [
+        "Aarav: \"Kal ke baad bhi tum yahan aa gayi? Ziddi, tumhe lagta hai iss ghar mein jagah maangna itna aasaan hai?\"",
+        "*Sofa ke paas khadi Dadi apni chashme ke upar se Aarav ko dekhti hain. Uski baat ke baad kamre mein khamoshi chha jaati hai.*"
+      ],
+      "choices": [
+        {
+          "id": "confront",
+          "text": "Aasaan hota toh tumse jawaab maangne nahi aati.",
+          "shortLabel": "Jawaab maango",
+          "next": null
+        },
+        {
+          "id": "dadi",
+          "text": "Dadi, main yahan apni baat rakhne aayi hoon.",
+          "shortLabel": "Dadi se kaho",
+          "next": null
+        },
+        {
+          "id": "truth",
+          "text": "Kal jo kiya, uski wajah seedhi batao, Aarav.",
+          "shortLabel": "Sach poochho",
+          "next": null
+        },
+        {
+          "id": "boundary",
+          "text": "Mere faisle main khud karungi. Tum apna sach batao.",
+          "shortLabel": "Apni shart rakho",
+          "next": null
+        }
+      ]
+    }
+  ],
+  "endings": []
+}

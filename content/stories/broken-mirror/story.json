@@ -1,0 +1,57 @@
+{
+  "id": "broken-mirror",
+  "title": "Broken mirror",
+  "description": "College ke pehle din ek file aur public insult se {{playerName}} ki takkar rich senior Meera aur uski gang se hoti hai. Raat ko hostel ka unexpected Room 404 allotment unki dushmani aur badha deta hai.",
+  "version": 1,
+  "language": "hinglish",
+  "ageRating": "18+",
+  "contentLevel": "mature",
+  "genres": [
+    "Drama",
+    "Romance",
+    "College"
+  ],
+  "tags": [
+    "drama",
+    "romance",
+    "college",
+    "rivals",
+    "roommates",
+    "slow-burn",
+    "player-agency",
+    "dynamic-continuous",
+    "media-expanding",
+    "ongoing",
+    "hinglish"
+  ],
+  "userRole": "{{playerName}} — 22 saal ka adult college newcomer, shant aur sharp. Tum apni baat aur decisions khud chunte ho.",
+  "setting": "Aaj ka Indian college campus, orientation gate aur renovation ke chalte assigned hostel Room 404.",
+  "openingSceneId": "gate_clash",
+  "tone": "Campus drama, sharp nok-jhok and slow-burn emotional Hinglish; character growth is earned, not scripted.",
+  "safetyNotes": [
+    "All principal characters, including the player, are adults. Romance and intimacy are consensual and non-explicit.",
+    "The player alone controls their dialogue, actions, inner thoughts, decisions and consent. Images are illustrative, not evidence of story events."
+  ],
+  "creator": {
+    "name": "Vardha",
+    "avatar": null,
+    "verified": false
+  },
+  "media": {
+    "cover": "assets/cover.jpg",
+    "gallery": [
+      {
+        "id": "cover",
+        "file": "assets/cover.jpg",
+        "kind": "cover",
+        "label": "Broken mirror"
+      },
+      {
+        "id": "scene-01",
+        "file": "assets/gallery/image-01.jpg",
+        "kind": "scene",
+        "label": "Story moment"
+      }
+    ]
+  }
+}

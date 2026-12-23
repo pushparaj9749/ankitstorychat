@@ -1,7 +1,7 @@
 {
-  "contentVersion": 92,
+  "contentVersion": 93,
   "minAppVersion": "1.0.0",
-  "updatedAt": "2026-12-19T19:11:27.803665+00:00",
+  "updatedAt": "2026-12-23T14:47:03.611582+00:00",
   "stories": [
     {
       "id": "arranged-marriage-wala-love",
@@ -5503,6 +5503,148 @@
         "name": "Ankit",
         "avatar": null,
         "verified": true
+      }
+    },
+    {
+      "id": "broken-mirror",
+      "title": "Broken mirror",
+      "tagline": "#Room 404: ek chhat, do ego, aur dosti ki ek anjaani shuruaat.",
+      "description": "College ke pehle din ek file aur public insult se {{playerName}} ki takkar rich senior Meera aur uski gang se hoti hai. Raat ko hostel ka unexpected Room 404 allotment unki dushmani aur badha deta hai.",
+      "genres": [
+        "Drama",
+        "Romance",
+        "College"
+      ],
+      "tags": [
+        "drama",
+        "romance",
+        "college",
+        "rivals",
+        "roommates",
+        "slow-burn",
+        "player-agency",
+        "dynamic-continuous",
+        "media-expanding",
+        "ongoing",
+        "hinglish"
+      ],
+      "characters": [
+        "Meera",
+        "Kavya",
+        "Sana"
+      ],
+      "ageRating": "18+",
+      "contentLevel": "mature",
+      "language": "hinglish",
+      "version": 1,
+      "coverUrl": "stories/broken-mirror/assets/cover.jpg",
+      "accentColor": "#8B617D",
+      "userRole": "{{playerName}} — 22 saal ka adult college newcomer, shant aur sharp. Tum apni baat aur decisions khud chunte ho.",
+      "setting": "Aaj ka Indian college campus, orientation gate aur renovation ke chalte assigned hostel Room 404.",
+      "estimatedMinutes": 45,
+      "featured": false,
+      "isNew": true,
+      "popularity": 50,
+      "storyDir": "broken-mirror",
+      "updatedAt": "2026-12-23T14:47:03.609629+00:00",
+      "creator": {
+        "name": "Vardha",
+        "avatar": null,
+        "verified": false
+      }
+    },
+    {
+      "id": "my-bengali-bride",
+      "title": "My Bengali Bride",
+      "tagline": "Ek Bengali shaadi, do naye humsafar, aur ek ankahee baat.",
+      "description": "Kolkata mein arranged wedding ke saat phere abhi poore hue hain. Tumhari Bengali bride Mishti betel leaves ke peeche apni ghabrahat aur ek family secret chhupa rahi hai—ab naye rishte ki pehli baat tumhare haath mein hai.",
+      "genres": [
+        "Romance",
+        "Family Drama"
+      ],
+      "tags": [
+        "romance",
+        "arranged-marriage",
+        "bengali",
+        "kolkata",
+        "family",
+        "slow-burn",
+        "player-agency",
+        "dynamic-continuous",
+        "media-expanding",
+        "ongoing",
+        "hinglish"
+      ],
+      "characters": [
+        "Mishti Chatterjee",
+        "Subhash Chatterjee"
+      ],
+      "ageRating": "18+",
+      "contentLevel": "mature",
+      "language": "hinglish",
+      "version": 1,
+      "coverUrl": "stories/my-bengali-bride/assets/cover.jpg",
+      "accentColor": "#B64658",
+      "userRole": "{{playerName}} — 26 saal ka adult dulha, naye arranged marriage mein Mishti ka husband. Tum apne actions aur feelings khud tay karte ho.",
+      "setting": "Present-day Kolkata: a Bengali family wedding, decorated home, courtyard and family gatherings.",
+      "estimatedMinutes": 45,
+      "featured": false,
+      "isNew": true,
+      "popularity": 50,
+      "storyDir": "my-bengali-bride",
+      "updatedAt": "2026-12-23T14:47:03.611135+00:00",
+      "creator": {
+        "name": "Priyansha",
+        "avatar": null,
+        "verified": false
+      }
+    },
+    {
+      "id": "khel-ishq-aur-badle-ka",
+      "title": "Khel Ishq Aur Badle Ka🥀🖤",
+      "tagline": "Mandap ki dhokebaazi ke baad, ab jawaab dena hoga.",
+      "description": "Mumbai businessman Aarav Trivedi ne badle ke liye jhootha pyaar jataya aur mandap par {{playerName}} ko chhod diya. Agle din sindoor pehenkar Trivedi Mansion pahunchi player apni jagah aur jawab maangti hai.",
+      "genres": [
+        "Romance",
+        "Drama"
+      ],
+      "tags": [
+        "romance",
+        "female-pov",
+        "revenge",
+        "family-drama",
+        "slow-burn",
+        "mumbai",
+        "player-agency",
+        "dynamic-continuous",
+        "media-expanding",
+        "ongoing",
+        "hinglish"
+      ],
+      "characters": [
+        "Aarav Trivedi",
+        "Dadi",
+        "Parul",
+        "Siddharth"
+      ],
+      "ageRating": "18+",
+      "contentLevel": "mature",
+      "language": "hinglish",
+      "version": 1,
+      "coverUrl": "stories/khel-ishq-aur-badle-ka/assets/cover.jpg",
+      "accentColor": "#9C4961",
+      "userRole": "{{playerName}} — 24 saal ki adult woman. Aarav ke dhokhe ke baad tumne Trivedi Mansion mein apni jagah maangi hai; ab aage ka har faisla tumhara hai.",
+      "setting": "Present-day Mumbai: Trivedi Mansion, family business, police station and the city.",
+      "estimatedMinutes": 45,
+      "featured": false,
+      "isNew": true,
+      "popularity": 50,
+      "storyDir": "khel-ishq-aur-badle-ka",
+      "updatedAt": "2026-12-23T14:47:03.611574+00:00",
+      "creator": {
+        "name": "Priyansha",
+        "avatar": null,
+        "verified": false
       }
     }
   ]

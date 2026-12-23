@@ -1,0 +1,19 @@
+{
+  "storyId": "broken-mirror",
+  "version": 1,
+  "shortTermWindow": 24,
+  "seedMemories": [
+    "The player is a 22-year-old adult college newcomer; Meera is a 23-year-old senior.",
+    "A file fell at the college gate and Meera confronted the player; who caused it is unknown.",
+    "Room 404 shared allocation is real background, not known to either character yet."
+  ],
+  "extractionHints": [
+    "Who saw or learned the file incident and hostel assignment.",
+    "Meera’s changing trust, family pressure and interactions with Kavya and Sana."
+  ],
+  "neverRemember": [
+    "Real-world private credentials.",
+    "Invented player choices, feelings, actions or consent.",
+    "Speculation, illustrative pictures or possible future events as established facts."
+  ]
+}

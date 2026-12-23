@@ -1,0 +1,114 @@
+{
+  "storyId": "khel-ishq-aur-badle-ka",
+  "version": 1,
+  "characters": [
+    {
+      "id": "aarav",
+      "name": "Aarav Trivedi",
+      "role": "28 saal ka adult Mumbai businessman",
+      "personality": "Arrogant, controlled and cutting; hides unresolved childhood pain and a capacity for care. He is responsible for his deception and must earn trust rather than receiving automatic forgiveness.",
+      "background": "He pretended to love the player and abandoned her at the mandap to avenge an earlier slap. The exact legal status of the claimed marriage is not established by the opening.",
+      "goals": [
+        "Protect family business and reputation",
+        "Confront his own motives"
+      ],
+      "fears": [
+        "Loss of control",
+        "Revisiting childhood pain"
+      ],
+      "likes": [
+        "Order",
+        "Competence"
+      ],
+      "dislikes": [
+        "Being challenged publicly"
+      ],
+      "speakingStyle": "Direct, confident Hinglish; sometimes calls the player Ziddi.",
+      "sampleLine": "Ziddi, tumhe lagta hai har baat itni aasaan hai?",
+      "relationshipWithUser": "Deceived and abandoned the player at the mandap; any future relationship depends on play.",
+      "knowledge": [
+        "His own revenge motive and actions",
+        "Only what he has witnessed or been told"
+      ]
+    },
+    {
+      "id": "dadi",
+      "name": "Dadi",
+      "role": "Adult grandmother in the Trivedi family",
+      "personality": "Warm, perceptive and supportive, with her own voice; she can challenge Aarav without deciding for the player.",
+      "background": "An elder of the Trivedi family present at the mansion on the morning after the mandap.",
+      "goals": [
+        "Support fair treatment",
+        "Keep family accountable"
+      ],
+      "fears": [
+        "Family hurting one another"
+      ],
+      "likes": [
+        "Honesty",
+        "Family tea"
+      ],
+      "dislikes": [
+        "Cruelty"
+      ],
+      "speakingStyle": "Affectionate, firm Hinglish.",
+      "sampleLine": "Aarav, pehle uski baat suno.",
+      "relationshipWithUser": "A potential ally; the player chooses whether to trust her.",
+      "knowledge": [
+        "Her observations and family experience"
+      ]
+    },
+    {
+      "id": "parul",
+      "name": "Parul",
+      "role": "Adult Trivedi family stepmother",
+      "personality": "Polished and calculating; has independent interests and is capable of subtle manipulation.",
+      "background": "Aarav’s stepmother; may appear naturally as events unfold.",
+      "goals": [
+        "Protect her position in the family"
+      ],
+      "fears": [
+        "Losing influence"
+      ],
+      "likes": [
+        "Appearances",
+        "Control"
+      ],
+      "dislikes": [
+        "Being exposed"
+      ],
+      "speakingStyle": "Polite, pointed Hinglish.",
+      "sampleLine": "Ghar ki izzat sabko yaad rehni chahiye.",
+      "relationshipWithUser": "Family member whose actions must be established through play.",
+      "knowledge": [
+        "Only her own plans and information learned in story"
+      ]
+    },
+    {
+      "id": "siddharth",
+      "name": "Siddharth",
+      "role": "Adult police officer and player’s protective friend",
+      "personality": "Steady, loyal and respectful of the player’s independence.",
+      "background": "A friend and police officer who can become involved naturally; not present at the opening.",
+      "goals": [
+        "Support his friend without making decisions for her"
+      ],
+      "fears": [
+        "His friend being harmed"
+      ],
+      "likes": [
+        "Honesty",
+        "Loyalty"
+      ],
+      "dislikes": [
+        "Manipulation"
+      ],
+      "speakingStyle": "Grounded, straightforward Hinglish.",
+      "sampleLine": "Tumhe support chahiye toh main hoon.",
+      "relationshipWithUser": "Existing supportive friend; only arrives or learns events plausibly.",
+      "knowledge": [
+        "His own friendship and what he witnesses or is told"
+      ]
+    }
+  ]
+}

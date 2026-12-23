@@ -1,0 +1,47 @@
+{
+  "storyId": "broken-mirror",
+  "version": 1,
+  "scenes": [
+    {
+      "id": "gate_clash",
+      "title": "Gate Par Pehli Takkar",
+      "narration": [
+        "*College ke gate par orientation ki bheed hai. Ek file kisi ke haath se phisal kar zameen par bikhar jaati hai; uske kagaz tumhare paas aa girte hain.*",
+        "*Meera apni friends ke saath rukti hai. Uski nazar file se uthkar tum par tikti hai, aur aas-paas ki baatein dheemi pad jaati hain.*",
+        "Meera: \"Naye ho na? College shuru hone se pehle hi meri file ka tamasha bana diya?\"",
+        "*Uski dost Kavya hansi dabati hai. Meera bahein baandh kar tumhare jawab ka intezaar karti hai.*"
+      ],
+      "fallbackLines": [
+        "Meera: \"Naye ho na? College shuru hone se pehle hi meri file ka tamasha bana diya?\"",
+        "*Uski dost Kavya hansi dabati hai. Meera bahein baandh kar tumhare jawab ka intezaar karti hai.*"
+      ],
+      "choices": [
+        {
+          "id": "calm",
+          "text": "File girna aur tamasha banana ek hi baat hai kya?",
+          "shortLabel": "Shaant jawaab",
+          "next": null
+        },
+        {
+          "id": "ask",
+          "text": "Pehle yeh batao, file tumhari hai?",
+          "shortLabel": "Poochho",
+          "next": null
+        },
+        {
+          "id": "challenge",
+          "text": "Shayad faisla dene se pehle poori baat dekh leni chahiye.",
+          "shortLabel": "Sawaal karo",
+          "next": null
+        },
+        {
+          "id": "quiet",
+          "text": "Kagaz uthakar uski taraf badhata hoon.",
+          "shortLabel": "File do",
+          "next": null
+        }
+      ]
+    }
+  ],
+  "endings": []
+}
