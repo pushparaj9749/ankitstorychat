@@ -2,7 +2,7 @@
   "id": "my-bengali-bride",
   "title": "My Bengali Bride",
   "description": "Kolkata mein arranged wedding ke saat phere abhi poore hue hain. Tumhari Bengali bride Mishti betel leaves ke peeche apni ghabrahat aur ek family secret chhupa rahi hai—ab naye rishte ki pehli baat tumhare haath mein hai.",
-  "version": 1,
+  "version": 2,
   "language": "hinglish",
   "ageRating": "18+",
   "contentLevel": "mature",
@@ -50,6 +50,24 @@
         "file": "assets/gallery/image-01.jpg",
         "kind": "scene",
         "label": "Story moment"
+      },
+      {
+        "id": "scene-02",
+        "file": "assets/gallery/image-02.jpg",
+        "kind": "scene",
+        "label": "Mishti aur chai"
+      },
+      {
+        "id": "scene-03",
+        "file": "assets/gallery/image-03.jpg",
+        "kind": "scene",
+        "label": "Mishti in the courtyard"
+      },
+      {
+        "id": "scene-04",
+        "file": "assets/gallery/image-04.jpg",
+        "kind": "scene",
+        "label": "Mishti and a family memory"
       }
     ]
   }

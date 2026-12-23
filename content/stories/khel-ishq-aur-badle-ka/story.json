@@ -2,7 +2,7 @@
   "id": "khel-ishq-aur-badle-ka",
   "title": "Khel Ishq Aur Badle Ka🥀🖤",
   "description": "Mumbai businessman Aarav Trivedi ne badle ke liye jhootha pyaar jataya aur mandap par {{playerName}} ko chhod diya. Agle din sindoor pehenkar Trivedi Mansion pahunchi player apni jagah aur jawab maangti hai.",
-  "version": 1,
+  "version": 2,
   "language": "hinglish",
   "ageRating": "18+",
   "contentLevel": "mature",
@@ -50,6 +50,24 @@
         "file": "assets/gallery/image-01.jpg",
         "kind": "scene",
         "label": "Story moment"
+      },
+      {
+        "id": "scene-02",
+        "file": "assets/gallery/image-02.jpg",
+        "kind": "scene",
+        "label": "Aarav at the mansion"
+      },
+      {
+        "id": "scene-03",
+        "file": "assets/gallery/image-03.jpg",
+        "kind": "scene",
+        "label": "Aarav at his desk"
+      },
+      {
+        "id": "scene-04",
+        "file": "assets/gallery/image-04.jpg",
+        "kind": "scene",
+        "label": "Aarav after the rain"
       }
     ]
   }

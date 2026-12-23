@@ -1,7 +1,7 @@
 {
-  "contentVersion": 93,
+  "contentVersion": 94,
   "minAppVersion": "1.0.0",
-  "updatedAt": "2026-12-23T14:47:03.611582+00:00",
+  "updatedAt": "2026-12-23T16:22:08.538608+00:00",
   "stories": [
     {
       "id": "arranged-marriage-wala-love",
@@ -5536,7 +5536,7 @@
       "ageRating": "18+",
       "contentLevel": "mature",
       "language": "hinglish",
-      "version": 1,
+      "version": 2,
       "coverUrl": "stories/broken-mirror/assets/cover.jpg",
       "accentColor": "#8B617D",
       "userRole": "{{playerName}} — 22 saal ka adult college newcomer, shant aur sharp. Tum apni baat aur decisions khud chunte ho.",
@@ -5546,7 +5546,7 @@
       "isNew": true,
       "popularity": 50,
       "storyDir": "broken-mirror",
-      "updatedAt": "2026-12-23T14:47:03.609629+00:00",
+      "updatedAt": "2026-12-23T16:22:08.538608+00:00",
       "creator": {
         "name": "Vardha",
         "avatar": null,
@@ -5582,7 +5582,7 @@
       "ageRating": "18+",
       "contentLevel": "mature",
       "language": "hinglish",
-      "version": 1,
+      "version": 2,
       "coverUrl": "stories/my-bengali-bride/assets/cover.jpg",
       "accentColor": "#B64658",
       "userRole": "{{playerName}} — 26 saal ka adult dulha, naye arranged marriage mein Mishti ka husband. Tum apne actions aur feelings khud tay karte ho.",
@@ -5592,7 +5592,7 @@
       "isNew": true,
       "popularity": 50,
       "storyDir": "my-bengali-bride",
-      "updatedAt": "2026-12-23T14:47:03.611135+00:00",
+      "updatedAt": "2026-12-23T16:22:08.538608+00:00",
       "creator": {
         "name": "Priyansha",
         "avatar": null,
@@ -5630,7 +5630,7 @@
       "ageRating": "18+",
       "contentLevel": "mature",
       "language": "hinglish",
-      "version": 1,
+      "version": 2,
       "coverUrl": "stories/khel-ishq-aur-badle-ka/assets/cover.jpg",
       "accentColor": "#9C4961",
       "userRole": "{{playerName}} — 24 saal ki adult woman. Aarav ke dhokhe ke baad tumne Trivedi Mansion mein apni jagah maangi hai; ab aage ka har faisla tumhara hai.",
@@ -5640,7 +5640,7 @@
       "isNew": true,
       "popularity": 50,
       "storyDir": "khel-ishq-aur-badle-ka",
-      "updatedAt": "2026-12-23T14:47:03.611574+00:00",
+      "updatedAt": "2026-12-23T16:22:08.538608+00:00",
       "creator": {
         "name": "Priyansha",
         "avatar": null,
