@@ -1,0 +1,56 @@
+{
+  "id": "my-bengali-bride",
+  "title": "My Bengali Bride",
+  "description": "Kolkata mein arranged wedding ke saat phere abhi poore hue hain. Tumhari Bengali bride Mishti betel leaves ke peeche apni ghabrahat aur ek family secret chhupa rahi hai—ab naye rishte ki pehli baat tumhare haath mein hai.",
+  "version": 1,
+  "language": "hinglish",
+  "ageRating": "18+",
+  "contentLevel": "mature",
+  "genres": [
+    "Romance",
+    "Family Drama"
+  ],
+  "tags": [
+    "romance",
+    "arranged-marriage",
+    "bengali",
+    "kolkata",
+    "family",
+    "slow-burn",
+    "player-agency",
+    "dynamic-continuous",
+    "media-expanding",
+    "ongoing",
+    "hinglish"
+  ],
+  "userRole": "{{playerName}} — 26 saal ka adult dulha, naye arranged marriage mein Mishti ka husband. Tum apne actions aur feelings khud tay karte ho.",
+  "setting": "Present-day Kolkata: a Bengali family wedding, decorated home, courtyard and family gatherings.",
+  "openingSceneId": "wedding_first_words",
+  "tone": "Tender emotional slow-burn arranged-marriage romance with natural Bengali-Hindi conversation and family suspense.",
+  "safetyNotes": [
+    "All principal characters, including the player, are adults. Romance and intimacy are consensual and non-explicit.",
+    "The player alone controls their dialogue, actions, inner thoughts, decisions and consent. Images are illustrative, not evidence of story events."
+  ],
+  "creator": {
+    "name": "Priyansha",
+    "avatar": null,
+    "verified": false
+  },
+  "media": {
+    "cover": "assets/cover.jpg",
+    "gallery": [
+      {
+        "id": "cover",
+        "file": "assets/cover.jpg",
+        "kind": "cover",
+        "label": "My Bengali Bride"
+      },
+      {
+        "id": "scene-01",
+        "file": "assets/gallery/image-01.jpg",
+        "kind": "scene",
+        "label": "Story moment"
+      }
+    ]
+  }
+}

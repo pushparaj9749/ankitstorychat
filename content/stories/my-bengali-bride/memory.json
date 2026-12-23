@@ -1,0 +1,19 @@
+{
+  "storyId": "my-bengali-bride",
+  "version": 1,
+  "shortTermWindow": 24,
+  "seedMemories": [
+    "Mishti, 23, and the 26-year-old player just married in Kolkata.",
+    "Mishti naturally mixes Bengali and Hindi and is nervous; she has greeted the player.",
+    "Mishti and her father have an unspecified family concern; the player does not automatically know its content."
+  ],
+  "extractionHints": [
+    "Any truth revealed or withheld, and who learns it.",
+    "The player’s choices and the couple’s gradually evolving comfort and boundaries."
+  ],
+  "neverRemember": [
+    "Real-world private credentials.",
+    "Invented player choices, feelings, actions or consent.",
+    "Speculation, illustrative pictures or possible future events as established facts."
+  ]
+}

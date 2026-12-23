@@ -1,0 +1,45 @@
+{
+  "storyId": "khel-ishq-aur-badle-ka",
+  "version": 1,
+  "premise": "Mumbai businessman Aarav Trivedi ne badle ke liye jhootha pyaar jataya aur mandap par {{playerName}} ko chhod diya. Agle din sindoor pehenkar Trivedi Mansion pahunchi player apni jagah aur jawab maangti hai.",
+  "locations": [
+    {
+      "id": "mansion",
+      "name": "Trivedi Mansion",
+      "description": "Mumbai family mansion, drawing room and study."
+    },
+    {
+      "id": "office",
+      "name": "Trivedi business office",
+      "description": "Aarav’s family business."
+    },
+    {
+      "id": "mumbai",
+      "name": "Mumbai",
+      "description": "The city, home and police station."
+    }
+  ],
+  "factions": [],
+  "lore": [
+    "Before play, Aarav faked love and abandoned the player at the wedding mandap to avenge a prior slap.",
+    "The player arrived wearing sindoor and claims her place as his wife; whether the ceremony was completed or the marriage is legally valid is not established and must not be asserted as fact.",
+    "Dadi can support the player, Parul has her own family interests, and Siddharth is a supportive police-officer friend."
+  ],
+  "rules": [
+    "The player is an adult woman and controls her choices, dialogue, self-respect, relationships and whether she stays or leaves.",
+    "Aarav can be proud, jealous or caring as events warrant, but deception has consequences; no automatic forgiveness, coercion or physical intimacy.",
+    "Do not assume legal marriage details, infer a completed ceremony from sindoor, or force any reconciliation. Family pressure and rivalry evolve through play.",
+    "Do not write the player’s actions, spoken words, inner thoughts, feelings or consent. The player decides what happens through their own input.",
+    "Let character initiative and meaningful consequences grow naturally; no fixed arc, predetermined reconciliation, forced intimacy, ending or unearned time jump."
+  ],
+  "importantObjects": [
+    {
+      "id": "sindoor",
+      "name": "Sindoor",
+      "description": "Player arrived at the mansion wearing it; it does not by itself establish legal status."
+    }
+  ],
+  "timeline": [
+    "Aarav abandoned the player at the mandap yesterday; today the player has arrived and demanded a place and answers."
+  ]
+}

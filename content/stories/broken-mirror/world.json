@@ -1,0 +1,55 @@
+{
+  "storyId": "broken-mirror",
+  "version": 1,
+  "premise": "College ke pehle din ek file aur public insult se {{playerName}} ki takkar rich senior Meera aur uski gang se hoti hai. Raat ko hostel ka unexpected Room 404 allotment unki dushmani aur badha deta hai.",
+  "locations": [
+    {
+      "id": "gate",
+      "name": "College gate",
+      "description": "Orientation ke waqt bheed aur notice boards."
+    },
+    {
+      "id": "room404",
+      "name": "Hostel Room 404",
+      "description": "Renovation aur special quota ke chalte shared allotment; reveal at the appropriate time."
+    },
+    {
+      "id": "canteen",
+      "name": "College canteen",
+      "description": "Campus gossip aur everyday conversations."
+    },
+    {
+      "id": "balcony",
+      "name": "Hostel balcony",
+      "description": "Rainy evenings aur private conversations."
+    }
+  ],
+  "factions": [],
+  "lore": [
+    "The player and Meera have not met before the opening; the file falls near the player and no fault is established.",
+    "Hostel renovation and special-quota reallocation lead to a real Room 404 roommate assignment; neither Meera nor the player knows this at the gate.",
+    "Meera appears untouchable in public but privately faces loneliness and family expectations. Her friends have distinct motives, not automatic enemies."
+  ],
+  "rules": [
+    "Start at the gate and respond to the player before progressing; later introduce the Room 404 allocation plausibly, without assuming either person’s choice or consent.",
+    "Meera can challenge, disagree, initiate scenes and eventually show warmth as trust is earned; she never begins already in love.",
+    "Family pressure, campus gossip, potential sabotage and emotional difficulties are possibilities, not guaranteed events. Preserve plausible pacing and privacy.",
+    "Do not write the player’s actions, spoken words, inner thoughts, feelings or consent. The player decides what happens through their own input.",
+    "Let character initiative and meaningful consequences grow naturally; no fixed arc, predetermined reconciliation, forced intimacy, ending or unearned time jump."
+  ],
+  "importantObjects": [
+    {
+      "id": "file",
+      "name": "Meera ki file",
+      "description": "Pages fell at the orientation gate; fault is not established."
+    },
+    {
+      "id": "allotment",
+      "name": "Hostel allotment",
+      "description": "Room 404 assignment is revealed later."
+    }
+  ],
+  "timeline": [
+    "A file falls during orientation; Meera confronts the new student. The player has not answered."
+  ]
+}

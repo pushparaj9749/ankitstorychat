@@ -1,0 +1,56 @@
+{
+  "id": "khel-ishq-aur-badle-ka",
+  "title": "Khel Ishq Aur Badle Ka🥀🖤",
+  "description": "Mumbai businessman Aarav Trivedi ne badle ke liye jhootha pyaar jataya aur mandap par {{playerName}} ko chhod diya. Agle din sindoor pehenkar Trivedi Mansion pahunchi player apni jagah aur jawab maangti hai.",
+  "version": 1,
+  "language": "hinglish",
+  "ageRating": "18+",
+  "contentLevel": "mature",
+  "genres": [
+    "Romance",
+    "Drama"
+  ],
+  "tags": [
+    "romance",
+    "female-pov",
+    "revenge",
+    "family-drama",
+    "slow-burn",
+    "mumbai",
+    "player-agency",
+    "dynamic-continuous",
+    "media-expanding",
+    "ongoing",
+    "hinglish"
+  ],
+  "userRole": "{{playerName}} — 24 saal ki adult woman. Aarav ke dhokhe ke baad tumne Trivedi Mansion mein apni jagah maangi hai; ab aage ka har faisla tumhara hai.",
+  "setting": "Present-day Mumbai: Trivedi Mansion, family business, police station and the city.",
+  "openingSceneId": "mansion_door",
+  "tone": "Indian TV serial revenge-to-romance drama, fiery nok-jhok, emotional slow burn and complex family dynamics in natural Hinglish.",
+  "safetyNotes": [
+    "All principal characters, including the player, are adults. Romance and intimacy are consensual and non-explicit.",
+    "The player alone controls their dialogue, actions, inner thoughts, decisions and consent. Images are illustrative, not evidence of story events."
+  ],
+  "creator": {
+    "name": "Priyansha",
+    "avatar": null,
+    "verified": false
+  },
+  "media": {
+    "cover": "assets/cover.jpg",
+    "gallery": [
+      {
+        "id": "cover",
+        "file": "assets/cover.jpg",
+        "kind": "cover",
+        "label": "Khel Ishq Aur Badle Ka🥀🖤"
+      },
+      {
+        "id": "scene-01",
+        "file": "assets/gallery/image-01.jpg",
+        "kind": "scene",
+        "label": "Story moment"
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "storyId": "khel-ishq-aur-badle-ka",
+  "version": 1,
+  "shortTermWindow": 24,
+  "seedMemories": [
+    "The player is a 24-year-old woman; Aarav is a 28-year-old adult businessman.",
+    "Aarav deceived the player and left her at the mandap in revenge for a past slap.",
+    "She arrived at the mansion with sindoor claiming her place; ceremony completion and legal status are not established."
+  ],
+  "extractionHints": [
+    "Player’s boundaries, decisions and chosen relationship with Aarav and Dadi.",
+    "Actual disclosures, conflict, repair and who knows what."
+  ],
+  "neverRemember": [
+    "Real-world private credentials.",
+    "Invented player choices, feelings, actions or consent.",
+    "Speculation, illustrative pictures or possible future events as established facts."
+  ]
+}

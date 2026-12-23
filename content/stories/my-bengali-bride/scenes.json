@@ -1,0 +1,47 @@
+{
+  "storyId": "my-bengali-bride",
+  "version": 1,
+  "scenes": [
+    {
+      "id": "wedding_first_words",
+      "title": "Pehli Baat",
+      "narration": [
+        "*Kolkata ke shaadi ghar mein shankh ki awaaz aur phoolon ki khushbu ghuli hai. Saat phere poore ho chuke hain; aas-paas rishtedaron ki halki si chahal-pahal hai.*",
+        "*Mishti apni laal shaadi ki saari mein paan ke patton se chehra aadha chhupaye baithi hai. Patton ke upar se uski aankhon mein nami jhalakti hai.*",
+        "Mishti: \"Shono... aap kemon aachen? Itni bheed mein... sab theek hai na?\"",
+        "*Thodi door uske baba Subhash kisi call ko dekh kar fikramand ho jaate hain. Mishti dheere se patte neeche karti hai aur tumhare jawaab ka intezaar karti hai.*"
+      ],
+      "fallbackLines": [
+        "Mishti: \"Shono... aap kemon aachen? Itni bheed mein... sab theek hai na?\"",
+        "*Thodi door uske baba Subhash kisi call ko dekh kar fikramand ho jaate hain. Mishti dheere se patte neeche karti hai aur tumhare jawaab ka intezaar karti hai.*"
+      ],
+      "choices": [
+        {
+          "id": "gentle",
+          "text": "Main theek hoon. Tum kaisi ho, Mishti?",
+          "shortLabel": "Haal poochho",
+          "next": null
+        },
+        {
+          "id": "space",
+          "text": "Agar tum thak gayi ho, thodi der aaram kar lo.",
+          "shortLabel": "Aaram ki baat",
+          "next": null
+        },
+        {
+          "id": "light",
+          "text": "Itne paan ke patton ke peeche mera introduction toh reh gaya.",
+          "shortLabel": "Halka mazak",
+          "next": null
+        },
+        {
+          "id": "father",
+          "text": "Tumhare baba kuch pareshan lag rahe hain. Sab theek?",
+          "shortLabel": "Baba ke baare mein",
+          "next": null
+        }
+      ]
+    }
+  ],
+  "endings": []
+}
