@@ -2,7 +2,7 @@
   "id": "broken-mirror",
   "title": "Broken mirror",
   "description": "College ke pehle din ek file aur public insult se {{playerName}} ki takkar rich senior Meera aur uski gang se hoti hai. Raat ko hostel ka unexpected Room 404 allotment unki dushmani aur badha deta hai.",
-  "version": 1,
+  "version": 2,
   "language": "hinglish",
   "ageRating": "18+",
   "contentLevel": "mature",
@@ -51,6 +51,24 @@
         "file": "assets/gallery/image-01.jpg",
         "kind": "scene",
         "label": "Story moment"
+      },
+      {
+        "id": "scene-02",
+        "file": "assets/gallery/image-02.jpg",
+        "kind": "scene",
+        "label": "Meera at college"
+      },
+      {
+        "id": "scene-03",
+        "file": "assets/gallery/image-03.jpg",
+        "kind": "scene",
+        "label": "Rainy hostel evening"
+      },
+      {
+        "id": "scene-04",
+        "file": "assets/gallery/image-04.jpg",
+        "kind": "scene",
+        "label": "Coffee at the canteen"
       }
     ]
   }
