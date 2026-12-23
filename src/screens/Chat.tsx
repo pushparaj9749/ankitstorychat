@@ -481,8 +481,7 @@ export function Chat({ navigation, route }: Props) {
       let stateParsed: ParsedAssistant | null = null;
       try {
         const rawState = await chatCompletion(
-          // The archive JSON (events, hearts, knowledge…) needs more room than
-          // a short story reply: give the record-keeper the full visible cap.
+          // Give the archive JSON (events, hearts, knowledge…) the full visible cap.
           { ...activeProvider, maxTokens: MAX_VISIBLE_TOKENS },
           apiKey,
           buildStateExtractionMessages({
