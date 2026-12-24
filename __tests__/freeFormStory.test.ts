@@ -58,10 +58,13 @@ test('the narrator can take initiative without taking control of the reader', ()
   expect(p).not.toMatch(/No surprise arrivals, calls, messages/);
 });
 
-test.each(['inline', 'separate'] as const)('story reply length is chosen naturally for the moment (%s)', (stateMode) => {
+test.each(['inline', 'separate'] as const)('story replies are at least medium-length and may be longer (%s)', (stateMode) => {
   const p = buildSystemPrompt({ bundle, profile, playthrough: pt(40), memories: [], history: [], stateMode }, '18+');
-  expect(p).toContain('choose its length and level of detail to suit the moment and the reader');
-  expect(p).toContain('without a fixed word count or default length');
+  expect(p).toContain('Every story reply must be at least medium-length, never a short or one-line reply');
+  expect(p).toContain('you may write longer whenever the scene calls for it');
+  expect(p).toContain('Do not pad with repetition or filler');
+  expect(p).not.toContain('without a fixed word count or default length');
+  expect(p).not.toContain('stay in character briefly');
   expect(p).not.toContain('By default, write a SHORT');
   expect(p).not.toContain('40–80 words');
   expect(p).not.toContain('use a longer reply only');

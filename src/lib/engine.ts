@@ -1152,7 +1152,7 @@ ${EMOTIONAL_LOGIC_LAW}
 ${LOGIC_CHECK}
 
 HOW TO RESPOND:
-1. Let the reply unfold naturally: choose its length and level of detail to suit the moment and the reader, without a fixed word count or default length. Finish naturally, keep character depth and let a character initiate a fitting development. Do not force a hook, twist or interruption in every reply.
+1. Every story reply must be at least medium-length, never a short or one-line reply. Give the moment enough room to breathe with developed dialogue, reactions and narration as appropriate; you may write longer whenever the scene calls for it. Do not pad with repetition or filler. Finish naturally, keep character depth and let a character initiate a fitting development. Do not force a hook, twist or interruption in every reply.
 2. FORMAT (the app renders this, follow it exactly):
    - Action / narration / scene-setting goes on its own line wrapped in SINGLE asterisks: *Beena ke honton par halki si muskaan ubharti hai.* — these render FADED in the chat.
    - Dialogue goes on its own line as: Name: "spoken words" — e.g. Myra: "Umm... lagta hai ye coffee meri nahi hai." Use only real character names from the list above.
@@ -1178,7 +1178,7 @@ ${separate ? `6. Write ONLY the visible story reply — narration and dialogue. 
 }
 \`\`\`
 Omit keys that didn't change. Keep memory facts short (under 120 chars), up to ${MAX_MEMORY_NOTES} per reply. Also use presentCharacters/activity/storyTime/importantObjects/threads when relevant. Nothing you write in "memory" or this block is shown to the reader. For high continuity, always emit location/activity/presentCharacters when they change.`}
-7. If the reader greets you out-of-story ("hi", "hello"), stay in character briefly and pull them back into the story.`;
+7. If the reader greets you out-of-story ("hi", "hello"), stay in character and pull them back into the story.`;
 
   const systemPrompt = interpolatePlayerName(prompt, profile.nickname, playerNameContext);
   const turnInstruction = input.turnInstruction?.trim();
