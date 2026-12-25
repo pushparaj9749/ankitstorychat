@@ -50,7 +50,10 @@ test('narrator prompt carries the free-story law and no scene list / directions 
 
 test('the narrator can take initiative without taking control of the reader', () => {
   const p = prompt(40);
-  expect(p).toMatch(/characters pursue their own goals, initiate conversations/);
+  expect(p).toMatch(/characters pursue goals, initiate conversations/);
+  expect(p).toContain('The authored cast is a starting point, not a limit');
+  expect(p).toContain('without waiting for an invitation');
+  expect(p).not.toContain('Use only real character names from the list above');
   expect(p).toMatch(/let a character initiate a fitting development/);
   expect(p).toMatch(/NEVER decide the reader's actions/);
   expect(p).toMatch(/do not override safety or a specific boundary/);

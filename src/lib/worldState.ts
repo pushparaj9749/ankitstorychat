@@ -993,7 +993,7 @@ export function renderWorldStateForPrompt(state: WorldState): string {
   const timeStr = time.clockTime ? `${time.clockTime} (${tod}, Day ${time.day})` : `${tod}, Day ${time.day}`;
   lines.push(`- Story Time: ${timeStr} | elapsed ${time.elapsedMinutes} min`);
   if (state.presentCharacters.length) lines.push(`- Present: ${state.presentCharacters.map((id) => state.characterStates[id]?.name ?? id).join(', ')}`);
-  if (state.absentCharacters.length) lines.push(`- Absent: ${state.absentCharacters.slice(0, 4).map((id) => state.characterStates[id]?.name ?? id).join(', ')}`);
+  if (state.absentCharacters.length) lines.push(`- Not recorded as present (may be unknown; check the story): ${state.absentCharacters.slice(0, 4).map((id) => state.characterStates[id]?.name ?? id).join(', ')}`);
   for (const id of state.presentCharacters.slice(0, 3)) {
     const cs = state.characterStates[id];
     if (cs?.activity) lines.push(`  - ${cs.name} is ${cs.activity}${cs.mood ? ` (${cs.mood})` : ''}`);
