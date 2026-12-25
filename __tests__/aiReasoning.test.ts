@@ -18,6 +18,9 @@ import {
   modelProfile,
   PROVIDER_PRESETS,
   REASONING_HEADROOM,
+  RECORD_KEEPER_TOKENS,
+  STORY_REPLY_TOKENS,
+  storyReplyProvider,
   trimUnfinished,
 } from '../src/lib/ai';
 import { buildSystemPrompt, LOGIC_CHECK } from '../src/lib/engine';
@@ -40,6 +43,19 @@ describe('model profiles', () => {
     ['omni-model', 'standard'],
   ])('%s → %s', (model, profile) => {
     expect(modelProfile(model)).toBe(profile);
+  });
+});
+
+describe('story reply budget', () => {
+  test('raises only the story request budget without changing the saved provider', () => {
+    const saved = prov('gpt-4o-mini');
+    const story = storyReplyProvider(saved);
+    expect(saved.maxTokens).toBe(600);
+    expect(story.maxTokens).toBe(STORY_REPLY_TOKENS);
+    expect(buildCompletionBody(story, msgs).max_tokens).toBe(STORY_REPLY_TOKENS);
+    expect(storyReplyProvider({ ...saved, maxTokens: 2200 }).maxTokens).toBe(2200);
+    expect(RECORD_KEEPER_TOKENS).toBe(800);
+    expect(buildCompletionBody({ ...saved, maxTokens: RECORD_KEEPER_TOKENS }, msgs).max_tokens).toBe(800);
   });
 });
 

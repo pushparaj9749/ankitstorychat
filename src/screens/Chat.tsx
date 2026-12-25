@@ -22,7 +22,7 @@ import { Avatar } from '../components/bits';
 import { ErrorState, LoadingState, OfflineState } from '../components/states';
 import { effectiveContentApiBaseUrl, getBundle, getBundledCoverSource, mediaApiUrl, StoryContentError, type CoverSource } from '../content/loader';
 import { getApiKey } from '../lib/secureKeys';
-import { MAX_VISIBLE_TOKENS, aiErrorMessage, chatCompletion } from '../lib/ai';
+import { RECORD_KEEPER_TOKENS, aiErrorMessage, chatCompletion, storyReplyProvider } from '../lib/ai';
 import { readerAskedForTimeSkip } from '../lib/storyClock';
 import { applyEffects, buildContext, buildStateExtractionMessages, castSpeakersIn, checkAssistantReply, HISTORY_HEADROOM, isRecallQuery, parseAssistantResponse, parseExtractedState, rewriteInstructionFor, shortTermWindowOf, type ParsedAssistant, type ReplyCheck } from '../lib/engine';
 import { chapterDue, closeChapter, getChapterBook, getChapters, searchChapterArchive } from '../lib/chapters';
@@ -442,16 +442,17 @@ export function Chat({ navigation, route }: Props) {
           }
         : undefined,
     };
-    const raw = await chatCompletion(activeProvider, apiKey, [{ role: 'system', content: ctx.system }, ...transcript]);
+    const replyProvider = request.kind === 'choices' ? activeProvider : storyReplyProvider(activeProvider);
+    const raw = await chatCompletion(replyProvider, apiKey, [{ role: 'system', content: ctx.system }, ...transcript], { timeoutMs: 90000 });
     let parsed: ParsedAssistant = parseAssistantResponse(raw);
     let check: ReplyCheck = checkAssistantReply(parsed, checkOpts);
     if (check.needsRewrite) {
       // One silent rewrite. If it is not better, the cleaned first draft stays.
       try {
-        const raw2 = await chatCompletion(activeProvider, apiKey, [
+        const raw2 = await chatCompletion(replyProvider, apiKey, [
           { role: 'system', content: `${ctx.system}\n\n${rewriteInstructionFor(check.reasons)}` },
           ...transcript,
-        ]);
+        ], { timeoutMs: 90000 });
         const parsed2 = parseAssistantResponse(raw2);
         const check2 = checkAssistantReply(parsed2, checkOpts);
         if (!check2.needsRewrite || check2.reasons.length < check.reasons.length) {
@@ -475,14 +476,14 @@ export function Chat({ navigation, route }: Props) {
     if (!writesStoryState) return;
 
     // ---- SILENT RECORD-KEEPER (after the reply is visible) ---------------
-    const summarize = (prompt: string) => chatCompletion({ ...activeProvider, maxTokens: MAX_VISIBLE_TOKENS }, apiKey, [{ role: 'user', content: prompt }], { timeoutMs: 30000 });
+    const summarize = (prompt: string) => chatCompletion({ ...activeProvider, maxTokens: RECORD_KEEPER_TOKENS }, apiKey, [{ role: 'user', content: prompt }], { timeoutMs: 30000 });
     const userText = isAuthoredMessage ? request.prompt : '';
     const task = (async () => {
       let stateParsed: ParsedAssistant | null = null;
       try {
         const rawState = await chatCompletion(
-          // Give the archive JSON (events, hearts, knowledge…) the full visible cap.
-          { ...activeProvider, maxTokens: MAX_VISIBLE_TOKENS },
+          // Keep the existing budget for the archive JSON (events, hearts, knowledge…).
+          { ...activeProvider, maxTokens: RECORD_KEEPER_TOKENS },
           apiKey,
           buildStateExtractionMessages({
             bundle: b,

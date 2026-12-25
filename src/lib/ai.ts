@@ -123,7 +123,15 @@ export function effectiveModel(baseUrl: string, model: string): string {
 }
 
 /** Technical upper bound for the visible reply; providers may enforce their own limits. */
-export const MAX_VISIBLE_TOKENS = 800;
+export const MAX_VISIBLE_TOKENS = 2400;
+/** Allow longer story replies without changing saved provider settings. */
+export const STORY_REPLY_TOKENS = 2000;
+/** Keep background record-keeping at its existing budget. */
+export const RECORD_KEEPER_TOKENS = 800;
+
+export function storyReplyProvider<T extends Pick<AIProvider, 'maxTokens'>>(provider: T): T {
+  return { ...provider, maxTokens: Math.max(provider.maxTokens ?? 0, STORY_REPLY_TOKENS) };
+}
 /** Extra room for a reasoning model's hidden thinking, so it never eats the whole reply. */
 export const REASONING_HEADROOM = 1500;
 
