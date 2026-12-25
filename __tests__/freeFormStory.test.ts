@@ -60,9 +60,10 @@ test('the narrator can take initiative without taking control of the reader', ()
 
 test.each(['inline', 'separate'] as const)('story replies are at least medium-length and may be longer (%s)', (stateMode) => {
   const p = buildSystemPrompt({ bundle, profile, playthrough: pt(40), memories: [], history: [], stateMode }, '18+');
-  expect(p).toContain('Every story reply must be at least medium-length, never a short or one-line reply');
-  expect(p).toContain('you may write longer whenever the scene calls for it');
-  expect(p).toContain('Do not pad with repetition or filler');
+  expect(p).toContain('Every visible story reply must be at least 240 words');
+  expect(p).toContain('around 240–450 words');
+  expect(p).toContain('450 is not an upper limit');
+  expect(p).toContain('without padding, repetition or taking over the reader');
   expect(p).not.toContain('without a fixed word count or default length');
   expect(p).not.toContain('stay in character briefly');
   expect(p).not.toContain('By default, write a SHORT');

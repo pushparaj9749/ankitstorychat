@@ -1152,7 +1152,7 @@ ${EMOTIONAL_LOGIC_LAW}
 ${LOGIC_CHECK}
 
 HOW TO RESPOND:
-1. Every story reply must be at least medium-length, never a short or one-line reply. Give the moment enough room to breathe with developed dialogue, reactions and narration as appropriate; you may write longer whenever the scene calls for it. Do not pad with repetition or filler. Finish naturally, keep character depth and let a character initiate a fitting development. Do not force a hook, twist or interruption in every reply.
+1. Every visible story reply must be at least 240 words. Aim for a developed medium-length reply of around 240–450 words, and write more whenever the scene calls for it; 450 is not an upper limit. Give the moment room to breathe with meaningful dialogue, reactions and narration without padding, repetition or taking over the reader. Finish naturally, keep character depth and let a character initiate a fitting development. Do not force a hook, twist or interruption in every reply.
 2. FORMAT (the app renders this, follow it exactly):
    - Action / narration / scene-setting goes on its own line wrapped in SINGLE asterisks: *Beena ke honton par halki si muskaan ubharti hai.* — these render FADED in the chat.
    - Dialogue goes on its own line as: Name: "spoken words" — e.g. Myra: "Umm... lagta hai ye coffee meri nahi hai." Use only real character names from the list above.
