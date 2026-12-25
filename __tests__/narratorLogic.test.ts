@@ -102,7 +102,7 @@ describe('the three laws are in every story prompt, before the logic check', () 
     expect(p.indexOf(law)).toBeGreaterThan(p.indexOf('=== END OF PRIVATE NARRATOR NOTES ==='));
   });
   test('the laws say what the owner asked for', () => {
-    expect(SCENE_PRESENCE_LAW).toMatch(/Talking ABOUT someone does not bring them in/);
+    expect(SCENE_PRESENCE_LAW).toMatch(/Talking about someone alone does not prove they are present/);
     expect(SCENE_PRESENCE_LAW).toMatch(/Private and romantic moments stay private/);
     expect(PROMISE_LAW).toMatch(/KNOWS it/);
     expect(PROMISE_LAW).toMatch(/consequences persist/);
@@ -118,10 +118,11 @@ describe('the three laws are in every story prompt, before the logic check', () 
 });
 
 describe('scene roster + relationship baseline in the private notes', () => {
-  test('roster names who is here and who is elsewhere', () => {
+  test('roster records known people without treating it as an exhaustive guest list', () => {
     const line = sceneRosterLine(bundle, worldWith(['riya']));
     expect(line).toMatch(/WHO IS IN THE SCENE RIGHT NOW: Riya Chaturvedi/);
-    expect(line).toMatch(/ELSEWHERE.*Ajay Chaturvedi/);
+    expect(line).toContain('partial record, not a complete guest list');
+    expect(line).not.toMatch(/ELSEWHERE/);
     expect(sceneRosterLine(bundle, null)).toBe('');
     expect(sceneRosterLine(bundle, createInitialWorldState(pt, bundle))).toBe('');
   });
@@ -211,15 +212,11 @@ describe('reply guard: nobody barges in', () => {
   test('unknown roster → no check', () => {
     expect(findUninvitedSpeakers({ ...base, presentNames: [], text: 'Ajay: "Hey"', speaker: null })).toEqual([]);
   });
-  test('checkAssistantReply asks for one silent rewrite with a specific nudge', () => {
-    const parsed = { displayText: '*Darwaza khulta hai.*\nAjay Chaturvedi: "Riya! Ghar chalo."', speaker: 'Riya Chaturvedi', memoryNotes: [] } as unknown as ParsedAssistant;
-    const check = checkAssistantReply(parsed, { castNames, readerName: 'Ankit', presence: { presentNames: ['Riya Chaturvedi'], readerText: 'Main ja raha hoon' } });
-    expect(check.needsRewrite).toBe(true);
-    expect(check.reasons).toContain('uninvited:Ajay Chaturvedi');
-    const nudge = rewriteInstructionFor(check.reasons);
-    expect(nudge).toMatch(/Ajay Chaturvedi speak without showing how they entered/);
-    expect(nudge).toMatch(/plausible arrival before they speak/);
-    expect(nudge).not.toContain(REWRITE_INSTRUCTION);
+  test('an incomplete saved roster does not force a rewrite for a character speaking', () => {
+    const parsed = { displayText: '*Darwaza khulta hai.*\nAjay Chaturvedi: "Riya! Ghar chalo."', speaker: null, memoryNotes: [] } as unknown as ParsedAssistant;
+    const check = checkAssistantReply(parsed, { castNames, readerName: 'Ankit', presence: { presentNames: ['Riya Chaturvedi'], readerText: 'Main ghar mein hoon' } });
+    expect(check.reasons).not.toContain('uninvited:Ajay Chaturvedi');
+    expect(check.needsRewrite).toBe(false);
   });
   test('without the presence option nothing changes for old callers', () => {
     const parsed = { displayText: 'Ajay Chaturvedi: "Riya!"', speaker: null, memoryNotes: [] } as unknown as ParsedAssistant;
@@ -293,6 +290,29 @@ describe('memory write pipeline (end to end)', () => {
       expect.objectContaining({ by: 'gappu', to: 'player', text: 'Raat 12 baje naav tayyar rahegi', status: 'active' }),
     ]);
   });
+  test('new people can join and stay remembered across turns, without adding the reader', async () => {
+    const first = await runMemoryWritePipeline({
+      playthrough: pt, bundle, userText: 'Main ghar aaya',
+      assistantText: '*Ghar mein ek aurat muskurati hai.*\nNeelam: "Aao, chai piyoge?"\nAnkit: "Hello."',
+      parsedExtractionRaw: { presentCharacters: ['Riya'] }, worldState: worldWith(['riya']), skipEpisode: true, playerName: 'Ankit',
+    });
+    expect(first.worldState.presentCharacters).toContain('Neelam');
+    expect(first.worldState.presentCharacters).not.toContain('Ankit');
+    const second = await runMemoryWritePipeline({
+      playthrough: pt, bundle, userText: 'Haan', assistantText: 'Neelam: "Abhi laati hoon."',
+      worldState: first.worldState, skipEpisode: true, playerName: 'Ankit',
+    });
+    expect(second.worldState.presentCharacters).toContain('Neelam');
+    expect(sceneRosterLine(bundle, second.worldState)).toContain('Neelam');
+  });
+  test('new remote speakers are not marked physically present', () => {
+    const out = heuristicExtraction('Phone baja', 'Neelam (phone pe): "Hello!"', bundle, worldWith(['riya']), 'Ankit');
+    expect(out?.presentCharacters).toBeUndefined();
+  });
+  test('a larger scene roster is not cut to eight people', () => {
+    const names = Array.from({ length: 12 }, (_, i) => `person${i}`);
+    expect(validateExtraction({ presentCharacters: names })?.presentCharacters).toEqual(names);
+  });
   test('a reply that only MENTIONS Ajay leaves the roster alone', async () => {
     const ws = worldWith(['riya']);
     const res = await runMemoryWritePipeline({
@@ -316,9 +336,10 @@ describe('Chat wiring', () => {
     expect(src).toMatch(/rewriteInstructionFor\(check\.reasons\)/);
     expect(src).toMatch(/request\.kind !== 'scene'/);
   });
-  test('Continue only moves characters already in the scene and never invents conflict', () => {
-    expect(src).toMatch(/characters ALREADY IN THE SCENE move the moment forward — nobody new arrives/);
-    expect(src).toMatch(/never invent a conflict/);
+  test('Continue lets people act or arrive naturally without deciding for the reader', () => {
+    expect(src).toMatch(/people naturally present at the location, or someone arriving for a believable reason/);
+    expect(src).toMatch(/Do not force an interruption or conflict/);
+    expect(src).not.toMatch(/nobody new arrives, calls or interrupts/);
     expect(src).not.toMatch(/end with an organic opening/);
   });
   test('the memory pipeline learns who actually spoke', () => {

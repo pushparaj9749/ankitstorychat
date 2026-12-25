@@ -722,8 +722,8 @@ export function Chat({ navigation, route }: Props) {
     } else {
       prompt = 'Continue karo.';
       instruction = [
-        'The reader tapped “Continue” without typing a message. Advance the current story by one short, natural beat.',
-        'Let the narrator, the setting or the characters ALREADY IN THE SCENE move the moment forward — nobody new arrives, calls or interrupts, and time does not skip ahead (the same night stays night). Never invent an action or spoken line for the reader, and never invent a conflict. Respect all established continuity and leave room for the reader’s own free-text move.',
+        'The reader tapped “Continue” without typing a message. Advance the current story naturally, without choosing the reader’s actions.',
+        'Let characters already there, people naturally present at the location, or someone arriving for a believable reason act and speak on their own. Do not force an interruption or conflict; time does not skip ahead. Never invent an action, feeling, consent or spoken line for the reader. Respect continuity and leave room for the reader’s own free-text move.',
       ].join(' ');
     }
 

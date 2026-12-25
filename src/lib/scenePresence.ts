@@ -148,6 +148,26 @@ export function inferPresence(
   return same ? null : next;
 }
 
+/** Add newly speaking people to the known cast without treating mentions as arrivals. */
+export function extendCastFromDialogue(
+  cast: { id: string; name: string }[],
+  text: string,
+  readerName?: string,
+): { id: string; name: string }[] {
+  const extended = [...cast];
+  const reserved = new Set(['player', 'reader', 'user', 'you', 'tum', 'aap', 'narrator', 'narration', 'action', 'memory', 'location', norm(readerName ?? '')]);
+  for (const line of (text ?? '').split('\n')) {
+    const match = line.match(DIALOGUE_SPEAKER_RE);
+    if (!match) continue;
+    const name = match[1].trim();
+    const key = norm(name);
+    if (!key || reserved.has(key)) continue;
+    if (extended.some((c) => norm(c.name) === key || norm(c.id) === key || (key.length >= 3 && norm(c.name).split(' ')[0] === key))) continue;
+    extended.push({ id: name, name });
+  }
+  return extended;
+}
+
 /** Map record-keeper ids OR names onto real character ids; drop the reader. */
 export function normalizeCharacterRefs(refs: string[], cast: { id: string; name: string }[], readerName?: string): string[] {
   const byKey = new Map<string, string>();

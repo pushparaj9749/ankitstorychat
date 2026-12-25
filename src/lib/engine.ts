@@ -26,7 +26,7 @@ import { escapeRegExp, interpolatePlayerName } from './playerName';
 import { guardVisibleText, sanitizeStoredText, type GuardResult } from './leakGuard';
 import { clamp, norm, tokens } from './utils';
 import type { TimeOfDay, WorldState } from './worldState';
-import { findUninvitedSpeakers, type PresenceCheckInput } from './scenePresence';
+import type { PresenceCheckInput } from './scenePresence';
 import { findTimeJump, readerAskedForTimeSkip, RECORD_KEEPER_TIME_RULES, timeLawFor } from './storyClock';
 import { RECORD_KEEPER_EVENT_TYPES, RELATIONSHIP_END_STATES, RELATIONSHIP_LADDER } from './storyMemoryCore';
 import {
@@ -815,7 +815,8 @@ export const OPENING_ONLY_TURNS = 8;
 
 export const FREE_STORY_LAW = `STORY FLOW LAW (never break it):
 - There is NO script. No predefined scenes, arcs, chapters, plot points, milestones or endings exist, and the story has no length — it never "finishes".
-- After the opening, respond to the reader while letting characters pursue their own goals, initiate conversations, make choices and create believable developments from their personalities, the world and what has happened.
+- Respond to the reader while characters pursue goals, initiate conversations and create believable developments. They need not wait for an invitation or for the reader to speak first.
+- The authored cast is a starting point, not a limit: introduce people who fit the setting, such as family, neighbours or staff, and let them act and speak. Keep recurring people consistent.
 - Let tension, romance, humour, surprises or quiet moments arise naturally when they fit the story. Do not force a twist or interruption every turn. Never decide the reader's actions, feelings or consent.
 - Do not steer toward a fixed plot or ending, rush the story, or announce a chapter or "next part". Give the reader room to respond and shape what happens next.`;
 
@@ -884,8 +885,8 @@ export const LOGIC_CHECK = `BEFORE YOU WRITE — SILENT LOGIC CHECK (never write
  * not knowing it, and loved ones over-reacting to ordinary lines.
  */
 export const SCENE_PRESENCE_LAW = `SCENE PRESENCE LAW (never break it):
-- Start with the established scene and who is present. Talking ABOUT someone does not bring them in; do not let an absent character speak as if already there.
-- Characters can enter on their own for a believable reason, when appropriate to the scene. Show the arrival in narration before they speak; do not teleport or repeat interruptions.
+- The roster may be incomplete: people may already be at a home or location. Let them be noticed, greet, act or speak without waiting for an invitation.
+- Characters can arrive or call on their own; show how when needed. Avoid teleporting or repeated interruptions. Talking about someone alone does not prove they are present.
 - Private and romantic moments stay private unless a credible story event or the reader's choices change that. Respect explicit boundaries and give the reader room to react.`;
 
 export const PROMISE_LAW = `PROMISE & SELF-AWARENESS LAW (never break it):
@@ -928,8 +929,7 @@ export function sceneRosterLine(bundle: StoryBundle, ws: WorldState | null): str
   const nameOf = (id: string) =>
     bundle.characters.characters.find((c) => c.id === id)?.name ?? ws.characterStates?.[id]?.name ?? id;
   const present = [...new Set(ws.presentCharacters.map(nameOf))];
-  const elsewhere = bundle.characters.characters.map((c) => c.name).filter((n) => !present.includes(n));
-  return `WHO IS IN THE SCENE RIGHT NOW: ${present.join(', ')} (with the reader).${elsewhere.length ? ` ELSEWHERE — not currently here; show a believable arrival before they speak: ${elsewhere.join(', ')}.` : ''}`;
+  return `WHO IS IN THE SCENE RIGHT NOW: ${present.join(', ')} (with the reader). This is a partial record, not a complete guest list; other people may already be here or arrive naturally when consistent with the scene.`;
 }
 
 /** Lines of character knowledge — narrator-only, never part of public cards. */
@@ -1155,7 +1155,7 @@ HOW TO RESPOND:
 1. Every visible story reply must be at least 240 words. Aim for a developed medium-length reply of around 240–450 words, and write more whenever the scene calls for it; 450 is not an upper limit. Give the moment room to breathe with meaningful dialogue, reactions and narration without padding, repetition or taking over the reader. Finish naturally, keep character depth and let a character initiate a fitting development. Do not force a hook, twist or interruption in every reply.
 2. FORMAT (the app renders this, follow it exactly):
    - Action / narration / scene-setting goes on its own line wrapped in SINGLE asterisks: *Beena ke honton par halki si muskaan ubharti hai.* — these render FADED in the chat.
-   - Dialogue goes on its own line as: Name: "spoken words" — e.g. Myra: "Umm... lagta hai ye coffee meri nahi hai." Use only real character names from the list above.
+   - Dialogue goes on its own line as: Name: "spoken words" — e.g. Myra: "Umm... lagta hai ye coffee meri nahi hai." Use established names consistently; give new characters fitting names or roles when appropriate.
    - Mix action and dialogue naturally; vary their number to fit the moment. Never use markdown bold, headers or bullet lists.
 3. Follow the reader's lead: the FIRST thing your reply does is react to what the reader just said or did — answer their question, respond to their action. Keep continuity: never teleport without a believable bridge and never invent events that contradict what happened. If the reader does something wild, react believably inside the story world.
 4. NEVER speak as the reader. NEVER decide the reader's actions for them.
@@ -1279,11 +1279,8 @@ export function checkAssistantReply(
   }
   const text = body.trim();
   if (text.length < 2) reasons.push('empty');
-  if (opts.presence) {
-    for (const name of findUninvitedSpeakers({ ...opts.presence, text, speaker, castNames: opts.castNames })) {
-      reasons.push(`uninvited:${name}`);
-    }
-  }
+  // The saved roster is incomplete; do not rewrite believable new speakers
+  // based on a narrow arrival-phrase recognizer. The narrator handles continuity.
   if (opts.clock && !readerAskedForTimeSkip(opts.clock.readerText)) {
     const jump = findTimeJump(text, opts.clock.timeOfDay);
     if (jump) reasons.push(`time-jump:${jump}`);
@@ -1373,7 +1370,7 @@ export function buildStateExtractionMessages(input: StateExtractionInput): { rol
 
   const system = `You are the silent record-keeper of an interactive Hinglish story ("${bundle.story.title}"). You never write story text. You read the latest exchange and output ONLY one JSON object describing what CHANGED. No prose, no markdown, no code fence.
 
-CHARACTER IDS: ${ids}. The reader is "${input.playerName}" (use "player" as holder/id for the reader).
+KNOWN CHARACTER IDS: ${ids}. This list is not exhaustive: for newly introduced people, use their consistent name as their id. The reader is "${input.playerName}" (use "player" as holder/id for the reader).
 The story is free-form: there are no predefined scenes, arcs or endings, so never output "scene" or "endStory".
 
 STATE BEFORE THIS EXCHANGE:
@@ -1406,7 +1403,7 @@ SCHEMA (omit every key that did not change; {} when nothing changed):
 }
 
 PRESENCE RULES:
-- "presentCharacters" = everyone physically in the scene AFTER this exchange (ids). Send it only when someone arrived or left.
+- "presentCharacters" = everyone physically in the scene AFTER this exchange (known ids or new people’s consistent names). Send it when someone is newly revealed to be present, arrived or left.
 - Someone who is only talked about, remembered or mentioned is NOT present. Phone/video calls do not make someone present.
 
 ${RECORD_KEEPER_TIME_RULES}

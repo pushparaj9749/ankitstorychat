@@ -17,7 +17,7 @@ import type { MemoryEntry } from '../types';
 import { hashText, sanitize, looksTooPrivate, MEMORY_MAX_CHARS, episodeLine } from './memoryCore';
 import { insertMemory, kvGet, kvSet, reinforceMemories, restoreMemory } from './db';
 import { nowIso, uid } from './utils';
-import { inferPresence, normalizeCharacterRefs, normalizePromiseParty } from './scenePresence';
+import { extendCastFromDialogue, inferPresence, normalizeCharacterRefs, normalizePromiseParty } from './scenePresence';
 import {
   getWorldState,
   ensureWorldState,
@@ -162,7 +162,7 @@ export function validateExtraction(raw: unknown): RawExtraction | null {
   }
   if (Array.isArray(o.presentCharacters)) {
     const arr = o.presentCharacters.filter((x): x is string => typeof x === 'string' && x.trim().length > 0 && x.trim().length < 40).map((s) => s.trim());
-    if (arr.length) out.presentCharacters = arr.slice(0, 8);
+    if (arr.length) out.presentCharacters = arr;
   }
   if (o.characterActions && typeof o.characterActions === 'object' && !Array.isArray(o.characterActions)) {
     out.characterActions = {};
@@ -330,7 +330,7 @@ export function validateExtraction(raw: unknown): RawExtraction | null {
 }
 
 // Extract deterministic signals from user+assistant text when AI didn't emit structured block
-export function heuristicExtraction(userText: string, assistantText: string, bundle: StoryBundle, currentWorld: WorldState): RawExtraction | null {
+export function heuristicExtraction(userText: string, assistantText: string, bundle: StoryBundle, currentWorld: WorldState, readerName?: string): RawExtraction | null {
   const combined = `${userText} ${assistantText}`.toLowerCase();
   const out: RawExtraction = { confidence: 'low' };
   let has = false;
@@ -353,7 +353,11 @@ export function heuristicExtraction(userText: string, assistantText: string, bun
   // name, and leaves on a departure phrase. Merely being MENTIONED ("Ajay
   // bhaiya ko pata chala to…") no longer drags them into the scene — that
   // was what made close characters barge into every scene.
-  const inferred = inferPresence(bundle.characters.characters, currentWorld.presentCharacters ?? [], assistantText);
+  const knownCast: { id: string; name: string }[] = [...bundle.characters.characters];
+  for (const c of Object.values(currentWorld.characterStates ?? {})) {
+    if (!knownCast.some((known) => known.id === c.id)) knownCast.push({ id: c.id, name: c.name });
+  }
+  const inferred = inferPresence(extendCastFromDialogue(knownCast, assistantText, readerName), currentWorld.presentCharacters ?? [], assistantText);
   const present: string[] = inferred ?? [...(currentWorld.presentCharacters ?? [])];
   if (inferred) {
     out.presentCharacters = inferred;
@@ -549,7 +553,7 @@ export async function runMemoryWritePipeline(input: WritePipelineInput): Promise
   // Providers often return a valid state block but omit one important field;
   // filling only missing fields avoids letting a noisy heuristic overwrite a
   // deliberate model decision.
-  const heuristic = heuristicExtraction(userText, assistantText, bundle, ws);
+  const heuristic = heuristicExtraction(userText, assistantText, bundle, ws, input.playerName);
   if (!rawExtraction) {
     rawExtraction = heuristic;
   } else if (heuristic) {
@@ -573,7 +577,11 @@ export async function runMemoryWritePipeline(input: WritePipelineInput): Promise
     // v2.10.3: the record-keeper may name characters instead of ids; map both
     // onto real ids (and drop the reader) so the scene roster stays correct.
     // Whoever SPOKE in the reply is in the scene, whatever the list says.
-    const cast = bundle.characters.characters;
+    const existingCast: { id: string; name: string }[] = [...bundle.characters.characters];
+    for (const c of Object.values(ws.characterStates ?? {})) {
+      if (!existingCast.some((known) => known.id === c.id)) existingCast.push({ id: c.id, name: c.name });
+    }
+    const cast = extendCastFromDialogue(existingCast, assistantText, input.playerName);
     if (rawExtraction.presentCharacters) {
       const ids = normalizeCharacterRefs(rawExtraction.presentCharacters, cast, input.playerName);
       const spoke = inferPresence(cast, ids, assistantText) ?? ids;
