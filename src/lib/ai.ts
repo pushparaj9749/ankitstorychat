@@ -128,6 +128,8 @@ export const MAX_VISIBLE_TOKENS = 2400;
 export const STORY_REPLY_TOKENS = 2000;
 /** Keep background record-keeping at its existing budget. */
 export const RECORD_KEEPER_TOKENS = 800;
+/** Structured extraction needs room for longer scenes and complete JSON. */
+export const STORY_EXTRACTION_TOKENS = 1400;
 
 export function storyReplyProvider<T extends Pick<AIProvider, 'maxTokens'>>(provider: T): T {
   return { ...provider, maxTokens: Math.max(provider.maxTokens ?? 0, STORY_REPLY_TOKENS) };

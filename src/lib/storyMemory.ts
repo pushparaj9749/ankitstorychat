@@ -67,6 +67,8 @@ export const PLAYER_ID = 'player';
 /** Bump when the archive layout changes so old installs migrate once. */
 export const STORY_MEMORY_VERSION = 3;
 const MIGRATION_KEY = 'migrated';
+/** Independent of typed-event migration; safe to repeat after interruption. */
+const FULL_MESSAGE_INDEX_KEY = 'full_message_index_v1';
 
 /** Return a verbatim excerpt around the strongest query-term cluster in a long raw message. */
 function rawMessageQueryScore(text: string, query: string): number {
@@ -140,6 +142,7 @@ export function createStoryMemoryEngine(store: StoryMemoryStore = createSqliteSt
       const ctx = contextFromBundle(input.bundle, {
         playerName: input.playerName ?? 'Player',
         currentLocation: input.location ?? null,
+        knownCharacters: input.knownCharacters,
       });
       const detected = detectEvents(input.userText, input.assistantText, ctx, { maxEvents: 6, minImportance: 2 });
       const proposed = parseProposedState(input.parsedState, ctx);
@@ -155,8 +158,8 @@ export function createStoryMemoryEngine(store: StoryMemoryStore = createSqliteSt
       const rawTurnMessages = storedTurnMessages.length
         ? storedTurnMessages
         : [
-            ...(messageIds[0] ? [{ id: messageIds[0], role: 'user', speaker: input.playerName ?? null, text: input.userText }] : []),
-            ...messageIds.slice(1).map((id) => ({ id, role: 'assistant', speaker: null, text: input.assistantText })),
+            ...(input.userText.trim() && messageIds[0] ? [{ id: messageIds[0], role: 'user', speaker: input.playerName ?? null, text: input.userText }] : []),
+            ...messageIds.slice(input.userText.trim() ? 1 : 0).map((id) => ({ id, role: 'assistant', speaker: null, text: input.assistantText })),
           ];
       if (rawTurnMessages.length) {
         await store.indexMessages(input.playthrough.storyId, input.playthrough.id, rawTurnMessages).catch(() => 0);
@@ -836,6 +839,8 @@ export interface WriteTurnInput {
   /** 1-based story turn number (distinct from the number of extracted events). */
   turnSeq?: number;
   playerName?: string;
+  /** Scene characters introduced during the journey, beyond the authored cast. */
+  knownCharacters?: { id: string; name: string }[];
   source?: StoryEventRecord['source'];
   at?: string;
 }
@@ -867,12 +872,18 @@ export interface MigrateInput {
 
 export function contextFromBundle(
   bundle: StoryBundle,
-  opts: { playerName: string; currentLocation?: string | null },
+  opts: { playerName: string; currentLocation?: string | null; knownCharacters?: { id: string; name: string }[] },
 ): MemoryContextRef {
+  const cast = [...bundle.characters.characters.map((c) => ({ id: c.id, name: c.name }))];
+  for (const c of opts.knownCharacters ?? []) {
+    if (!c.id || !c.name || cast.some((known) => known.id.toLowerCase() === c.id.toLowerCase())) continue;
+    if (c.id.toLowerCase() === PLAYER_ID || c.name.toLowerCase() === opts.playerName.toLowerCase()) continue;
+    cast.push(c);
+  }
   return {
     playerId: PLAYER_ID,
     playerName: opts.playerName,
-    characters: bundle.characters.characters.map((c) => ({
+    characters: cast.map((c) => ({
       id: c.id,
       name: c.name,
       aliases: [c.id.replace(/[-_]+/g, ' ')].filter((a) => a && a.length >= 3 && a.toLowerCase() !== c.name.toLowerCase()),
@@ -1232,13 +1243,20 @@ export async function ensureStoryMemoryReady(
 
   const task = (async (): Promise<StoryMemoryMigrationResult> => {
     const done = await e.store.getMeta(playthroughId, MIGRATION_KEY).catch(() => null);
-    if (done && Number(done) >= STORY_MEMORY_VERSION) {
-      return { migrated: false, events: 0, relationships: 0, knowledge: 0 };
+    let result: StoryMemoryMigrationResult = { migrated: false, events: 0, relationships: 0, knowledge: 0 };
+    if (!done || Number(done) < STORY_MEMORY_VERSION) {
+      const { listMessagesAsc } = await import('./db');
+      const messages = await listMessagesAsc(playthroughId);
+      result = await migrateStoryMemory({ ...input, messages }, e);
     }
-
-    const { listMessagesAsc } = await import('./db');
-    const messages = await listMessagesAsc(playthroughId);
-    return migrateStoryMemory({ ...input, messages }, e);
+    // Old journeys can have missing action turns, interrupted writes or sampled
+    // keywords. Rebuild the derived raw-message index without deleting chats or
+    // existing entries; mark complete only after the entire history succeeds.
+    if (!(await e.store.getMeta(playthroughId, FULL_MESSAGE_INDEX_KEY))) {
+      if (!result.migrated) await e.store.indexRawMessages(input.playthrough.storyId, playthroughId);
+      await e.store.setMeta(playthroughId, FULL_MESSAGE_INDEX_KEY, '1');
+    }
+    return result;
   })();
   tasks.set(playthroughId, task);
   try {

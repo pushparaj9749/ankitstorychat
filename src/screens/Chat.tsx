@@ -22,7 +22,7 @@ import { Avatar } from '../components/bits';
 import { ErrorState, LoadingState, OfflineState } from '../components/states';
 import { effectiveContentApiBaseUrl, getBundle, getBundledCoverSource, mediaApiUrl, StoryContentError, type CoverSource } from '../content/loader';
 import { getApiKey } from '../lib/secureKeys';
-import { RECORD_KEEPER_TOKENS, aiErrorMessage, chatCompletion, storyReplyProvider } from '../lib/ai';
+import { RECORD_KEEPER_TOKENS, STORY_EXTRACTION_TOKENS, aiErrorMessage, chatCompletion, storyReplyProvider } from '../lib/ai';
 import { readerAskedForTimeSkip } from '../lib/storyClock';
 import { applyEffects, buildContext, buildStateExtractionMessages, castSpeakersIn, checkAssistantReply, HISTORY_HEADROOM, isRecallQuery, parseAssistantResponse, parseExtractedState, rewriteInstructionFor, shortTermWindowOf, type ParsedAssistant, type ReplyCheck } from '../lib/engine';
 import { chapterDue, closeChapter, getChapterBook, getChapters, searchChapterArchive } from '../lib/chapters';
@@ -31,6 +31,7 @@ import { ensureWorldState, getWorldState } from '../lib/worldState';
 import { resolveMeters, type MeterView } from '../lib/storyMeters';
 import { recallWithWorldState } from '../lib/memoryEngine';
 import { writeTurnMemory } from '../lib/memoryWriteQueue';
+import { trackStoryMemoryWrite, waitForStoryMemoryWrite } from '../lib/pendingStoryMemory';
 import { listMemoryCandidates } from '../lib/db';
 import { attachReplyIds, checkpointCovers, getTurnCheckpoint, rollbackTurn, saveTurnCheckpoint } from '../lib/turnCheckpoint';
 import { countMessages, getPlaythrough, insertMessage, listMessages, listRecentMessagesAsc, updatePlaythrough, updateStats } from '../lib/db';
@@ -161,9 +162,10 @@ export function Chat({ navigation, route }: Props) {
   const retryRequestRef = useRef<ChatTurnRequest | null>(null);
   /**
    * v2.7.0: the record-keeper call runs AFTER the reply is on screen. The next
-   * turn waits for it, so memory is always complete before the story moves on.
+   * turn waits for it, so the previous write has finished before the story moves on.
    */
   const pendingStateRef = useRef<Promise<void> | null>(null);
+  const memoryReadyRef = useRef<{ playthroughId: string; task: Promise<void> } | null>(null);
   const listRef = useRef<FlatList<ChatMessage>>(null);
 
   const aiReady = !!playthrough && !!activeProvider && providersWithKeys.has(activeProvider.id);
@@ -198,8 +200,17 @@ export function Chat({ navigation, route }: Props) {
         void ensureWorldState(pt, b).catch(() => undefined);
         // Backfill older journeys' transcript and typed archive. This is
         // idempotent, local-only, and shared with the first-retrieval barrier.
-        void ensureStoryMemoryReady({ playthrough: pt, bundle: b, playerName: profile.nickname }).catch(() => {
-          /* migration is best effort — chat must never be blocked by it */
+        const memoryReady = (async () => {
+          await waitForStoryMemoryWrite(pt.id);
+          await ensureStoryMemoryReady({ playthrough: pt, bundle: b, playerName: profile.nickname });
+          // Recover recent raw turns if the app closed after saving a reply but
+          // before its background archive write completed.
+          const recentRows = await listRecentMessagesAsc(pt.id, 120);
+          await indexStoryMemoryMessages(pt, recentRows);
+        })();
+        memoryReadyRef.current = { playthroughId: pt.id, task: memoryReady };
+        void memoryReady.catch(() => {
+          /* the transcript remains intact; retry on the next chat open */
         });
       } catch (e) {
         if (!alive) return;
@@ -297,6 +308,7 @@ export function Chat({ navigation, route }: Props) {
 
     // The previous turn's record-keeper must finish first: this turn's prompt
     // has to see the state it wrote. Then re-read the journey from disk.
+    await waitForStoryMemoryWrite(ptIn.id);
     if (pendingStateRef.current) await pendingStateRef.current.catch(() => undefined);
     const pt = (await getPlaythrough(ptIn.id).catch(() => null)) ?? ptIn;
 
@@ -307,7 +319,11 @@ export function Chat({ navigation, route }: Props) {
 
     // The screen starts migration in the background; share/wait for it here so
     // the first answer cannot race an incomplete transcript index.
-    await ensureStoryMemoryReady({ playthrough: pt, bundle: b, playerName: profile.nickname }).catch(() => undefined);
+    if (memoryReadyRef.current?.playthroughId === pt.id) {
+      await memoryReadyRef.current.task.catch(() => undefined);
+    } else {
+      await ensureStoryMemoryReady({ playthrough: pt, bundle: b, playerName: profile.nickname }).catch(() => undefined);
+    }
     const worldState = await ensureWorldState(pt, b).catch(() => null);
     // Rewind point: Regenerate on this turn's reply restores everything below.
     if (writesStoryState) {
@@ -469,6 +485,7 @@ export function Chat({ navigation, route }: Props) {
 
     const saved = await persistAssistantLines(pt, [{ role: 'assistant', speaker, text: displayText }], pt.currentSceneId);
     if (writesStoryState) await attachReplyIds(pt.id, saved.map((m) => m.id)).catch(() => undefined);
+    if (writesStoryState) await indexStoryMemoryMessages(pt, saved).catch(() => 0);
     setMessages((prev) => [...saved.slice().reverse(), ...prev]);
     playReceive(settings.sound);
     if (settings.haptics) successBuzz();
@@ -482,8 +499,8 @@ export function Chat({ navigation, route }: Props) {
       let stateParsed: ParsedAssistant | null = null;
       try {
         const rawState = await chatCompletion(
-          // Keep the existing budget for the archive JSON (events, hearts, knowledge…).
-          { ...activeProvider, maxTokens: RECORD_KEEPER_TOKENS },
+          // Leave room for complete state JSON from the longer story replies.
+          { ...activeProvider, maxTokens: STORY_EXTRACTION_TOKENS },
           apiKey,
           buildStateExtractionMessages({
             bundle: b,
@@ -494,7 +511,7 @@ export function Chat({ navigation, route }: Props) {
             assistantSpeaker: speaker,
             playerName: profile.nickname,
           }),
-          { timeoutMs: 45000 },
+          { timeoutMs: 75000 },
         );
         stateParsed = parseExtractedState(rawState);
       } catch {
@@ -522,26 +539,27 @@ export function Chat({ navigation, route }: Props) {
         playerName: profile.nickname,
       });
 
-      if (isAuthoredMessage) {
-        await completeEpisode(pt.id, request.prompt, displayText).catch(() => undefined);
-        // Typed archive events are created only for reader-authored turns.
-        try {
-          await rememberTurn({
-            playthrough: pt,
-            bundle: b,
-            userText: request.prompt,
-            assistantText: displayText,
-            parsedState: rawStateJson,
-            messageIds: [userMessageId, ...saved.map((m) => m.id)].filter((x): x is string => !!x),
-            sceneId: pt.currentSceneId,
-            location: wsForPrompt?.currentLocation ?? null,
-            storyDay: wsForPrompt?.storyTime?.day ?? null,
-            turnSeq: Math.max(wsForPrompt?.episodeCount ?? 0, pt.messageCount) + 1,
-            playerName: profile.nickname,
-          });
-        } catch {
-          /* the archive is additive: a failure must never break the chat */
-        }
+      if (isAuthoredMessage) await completeEpisode(pt.id, request.prompt, displayText).catch(() => undefined);
+      // Continue and Naya mod are real story turns too. Save their events and
+      // raw assistant rows without inventing a reader-authored message.
+      try {
+        const latestWorld = await getWorldState(pt.id).catch(() => wsForPrompt);
+        await rememberTurn({
+          playthrough: pt,
+          bundle: b,
+          userText,
+          assistantText: speaker ? `${speaker}: ${displayText}` : displayText,
+          parsedState: rawStateJson,
+          messageIds: [userMessageId, ...saved.map((m) => m.id)].filter((x): x is string => !!x),
+          sceneId: pt.currentSceneId,
+          location: wsForPrompt?.currentLocation ?? null,
+          storyDay: wsForPrompt?.storyTime?.day ?? null,
+          turnSeq: Math.max(wsForPrompt?.episodeCount ?? 0, pt.messageCount) + 1,
+          playerName: profile.nickname,
+          knownCharacters: Object.values(latestWorld?.characterStates ?? {}).map((c) => ({ id: c.id, name: c.name })),
+        });
+      } catch {
+        /* raw messages stay searchable even if typed extraction fails */
       }
 
       const applied = await applyTurnEffects(pt, source?.effects, memoryNotes);
@@ -577,8 +595,7 @@ export function Chat({ navigation, route }: Props) {
         void consolidateStoryMemory(pt.id, pt.storyId).catch(() => undefined);
       }
     })();
-    const tracked: Promise<void> = task
-      .catch(() => undefined)
+    const tracked: Promise<void> = trackStoryMemoryWrite(pt.id, task.catch(() => undefined))
       .finally(() => {
         if (pendingStateRef.current === tracked) pendingStateRef.current = null;
       });
@@ -641,6 +658,7 @@ export function Chat({ navigation, route }: Props) {
     retryRequestRef.current = request;
 
     await insertMessage(userMsg);
+    await indexStoryMemoryMessages(playthrough, [userMsg]).catch(() => 0);
     setMessages((prev) => [userMsg, ...prev]);
     await updateStats({ messagesSent: 1 });
     await executeTurnRequest(request, playthrough, bundle);
@@ -657,6 +675,7 @@ export function Chat({ navigation, route }: Props) {
     let rewound = false;
     setSending(true);
     try {
+      await waitForStoryMemoryWrite(pt.id);
       if (pendingStateRef.current) await pendingStateRef.current.catch(() => undefined);
       const ck = await getTurnCheckpoint(pt.id).catch(() => null);
       if (!checkpointCovers(ck, old?.id)) return false;

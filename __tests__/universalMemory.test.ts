@@ -24,6 +24,7 @@ import { KISSA_OWNER_CREATOR, createInitialState } from '../src/types';
 import {
   createStoryMemoryEngine,
   contextFromBundle,
+  ensureStoryMemoryReady,
   PLAYER_ID,
   STORY_MEMORY_VERSION,
   type StoryMemoryEngine,
@@ -857,5 +858,61 @@ describe('knowledge validity', () => {
     expect(live.every((k) => k.status !== 'invalidated')).toBe(true);
     // …but the record itself is still on disk.
     expect(after.length).toBeGreaterThan(live.length);
+  });
+});
+
+describe('memory repair for long and autonomous turns', () => {
+  test('existing journeys repair missing message indexes, retry interrupted repair, and keep original chats', async () => {
+    const h = harness();
+    const msg = rawMessage(h.pt.id, 'assistant', 'Poonam: "Mera raaz kesari patang hai."');
+    h.store._data.messages.push({ ...msg, playthroughId: h.pt.id });
+    await h.store.setMeta(h.pt.id, 'migrated', String(STORY_MEMORY_VERSION));
+    const original = h.store.indexRawMessages.bind(h.store);
+    const indexSpy = jest.spyOn(h.store, 'indexRawMessages').mockRejectedValueOnce(new Error('interrupted')).mockImplementation(original);
+    await expect(ensureStoryMemoryReady({ playthrough: h.pt, bundle: h.bundle, playerName: 'Ankit' }, h.engine)).rejects.toThrow('interrupted');
+    expect(h.store._data.messages).toHaveLength(1);
+    await ensureStoryMemoryReady({ playthrough: h.pt, bundle: h.bundle, playerName: 'Ankit' }, h.engine);
+    const result = await h.engine.memorySearch({ storyId: h.pt.storyId, playthroughId: h.pt.id, query: 'kesari patang' });
+    expect(result.evidence.some((e) => e.messageId === msg.id)).toBe(true);
+    await ensureStoryMemoryReady({ playthrough: h.pt, bundle: h.bundle, playerName: 'Ankit' }, h.engine);
+    expect(indexSpy).toHaveBeenCalledTimes(2);
+    expect(h.store._data.messages).toHaveLength(1);
+  });
+
+  test('a Continue reply is indexed and its record-keeper events are retained without a fake user message', async () => {
+    const h = harness();
+    const msg = rawMessage(h.pt.id, 'assistant', 'Poonam: "Meri nayi diary ka naam SunehriHai."');
+    h.store._data.messages.push({ ...msg, playthroughId: h.pt.id });
+    await h.engine.writeTurn({
+      playthrough: h.pt, bundle: h.bundle, userText: '', assistantText: msg.text,
+      messageIds: [msg.id], playerName: 'Ankit',
+      parsedState: { events: [{ type: 'discovery', summary: 'Poonam ki diary ka naam SunehriHai hai', who: ['poonam'], importance: 3 }] },
+    });
+    const search = await h.engine.memorySearch({ storyId: h.pt.storyId, playthroughId: h.pt.id, query: 'SunehriHai' });
+    expect(search.evidence.some((m) => m.messageId === msg.id && m.role === 'assistant')).toBe(true);
+    expect(search.events.some((e) => /SunehriHai/i.test(e.summary))).toBe(true);
+  });
+
+  test('a unique detail in a long reply is not lost by index sampling', async () => {
+    const h = harness();
+    const words = Array.from({ length: 400 }, (_, i) => `distinctword${i}`);
+    words.splice(1, 0, 'vilakshanpankh');
+    const msg = rawMessage(h.pt.id, 'assistant', words.join(' '));
+    h.store._data.messages.push({ ...msg, playthroughId: h.pt.id });
+    await h.store.indexMessages(h.pt.storyId, h.pt.id, [msg]);
+    const search = await h.engine.memorySearch({ storyId: h.pt.storyId, playthroughId: h.pt.id, query: 'vilakshanpankh' });
+    expect(search.evidence.some((m) => m.messageId === msg.id)).toBe(true);
+  });
+
+  test('knowledge from an introduced character survives typed archive extraction', async () => {
+    const h = harness();
+    await h.engine.writeTurn({
+      playthrough: h.pt, bundle: h.bundle, userText: 'Neelam, mera raaz sirf tum jaanti ho.',
+      assistantText: 'Neelam: "Main yeh raaz kisi ko nahi bataungi."',
+      knownCharacters: [{ id: 'Neelam', name: 'Neelam' }], playerName: 'Ankit',
+      parsedState: { characterKnowledge: [{ characterId: 'Neelam', fact: 'Neelam knows Ankit ka raaz', source: 'told' }] },
+    });
+    const k = await h.store.listKnowledge(h.pt.id, { characterId: 'Neelam' });
+    expect(k.some((x) => /Ankit ka raaz/.test(x.fact))).toBe(true);
   });
 });
