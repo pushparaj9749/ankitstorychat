@@ -169,15 +169,12 @@ function keywordRow(...parts: string[]): string[] {
 
 /**
  * Keep literal tokens from across the whole message (not just its opening
- * sentences), plus every concept alias, within a bounded local index.
+ * sentences), plus every concept alias, in the local index.
  */
 function messageKeywords(text: string): string[] {
-  const all = [...new Set(tokenize(text))];
-  const maxLiteral = 192;
-  const literal = all.length <= maxLiteral
-    ? all
-    : Array.from({ length: maxLiteral }, (_, i) => all[Math.round((i * (all.length - 1)) / (maxLiteral - 1))]);
-  return [...new Set([...literal, ...numericTokens(text), ...conceptTokens(text)])];
+  // The raw reply is already bounded by the provider. Sampling distinct words
+  // dropped specific facts in long replies, making those facts unsearchable.
+  return [...new Set([...tokenize(text), ...numericTokens(text), ...conceptTokens(text)])];
 }
 
 function tokenWeight(token: string): number {
@@ -527,10 +524,8 @@ export function createSqliteStoryMemoryStore(): StoryMemoryStore {
 
     async indexRawMessages(storyId, playthroughId) {
       const d = await db();
-      await d.runAsync(
-        "DELETE FROM memory_index WHERE playthrough_id = ? AND record_type = 'message'",
-        playthroughId,
-      );
+      // Additive and restartable: never erase the existing searchable index
+      // before a potentially interrupted full-history repair has completed.
       let offset = 0;
       let total = 0;
       const pageSize = 300;
@@ -992,10 +987,6 @@ export function createInMemoryStoryMemoryStore(): InMemoryStoryMemoryStore {
       const raw = messages
         .filter((m) => m.playthroughId === playthroughId)
         .map(({ id, role, speaker, text }) => ({ id, role, speaker, text }));
-      for (let i = index.length - 1; i >= 0; i--) {
-        const row = index[i];
-        if (row.playthroughId === playthroughId && row.recordType === 'message') index.splice(i, 1);
-      }
       return this.indexMessages(storyId, playthroughId, raw);
     },
 

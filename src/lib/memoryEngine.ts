@@ -603,14 +603,11 @@ export async function runMemoryWritePipeline(input: WritePipelineInput): Promise
     // Validate contradiction before applying
     const next = applyWorldStateUpdate(ws, update);
     if (next !== ws) {
-      try {
-        await setWorldState(next);
-        worldStateUpdated = next;
-        threadsUpdated = (next.unresolvedThreads.length - ws.unresolvedThreads.length) + (next.resolvedThreads.length - ws.resolvedThreads.length);
-      } catch {
-        // Keep last valid state on failure
-        worldStateUpdated = ws;
-      }
+      // Let the caller's retry wrapper see persistence failures rather than
+      // reporting success while the new scene state never reached storage.
+      await setWorldState(next);
+      worldStateUpdated = next;
+      threadsUpdated = (next.unresolvedThreads.length - ws.unresolvedThreads.length) + (next.resolvedThreads.length - ws.resolvedThreads.length);
     }
     // Store facts into memories table with importance
     if (rawExtraction.facts && rawExtraction.facts.length) {
@@ -643,7 +640,7 @@ export async function runMemoryWritePipeline(input: WritePipelineInput): Promise
             archived: false,
           },
           hashText(clean),
-        ).catch(() => {});
+        );
       }
     }
   }
@@ -654,25 +651,23 @@ export async function runMemoryWritePipeline(input: WritePipelineInput): Promise
   let episodeStored = false;
   const episodeText = buildEpisodeLine(userText, assistantText);
   if (!input.skipEpisode && episodeText && !looksTooPrivate(episodeText)) {
-    try {
-      await insertMemory(
-        {
-          id: uid('mem'),
-          playthroughId: playthrough.id,
-          kind: 'episode',
-          text: episodeText,
-          importance: 1,
-          createdAt: nowIso(),
-          hash: hashText(episodeText),
-          hits: 0,
-          confidence: 'high',
-          source: 'episode',
-          archived: false,
-        },
-        hashText(episodeText),
-      );
-      episodeStored = true;
-    } catch {}
+    await insertMemory(
+      {
+        id: uid('mem'),
+        playthroughId: playthrough.id,
+        kind: 'episode',
+        text: episodeText,
+        importance: 1,
+        createdAt: nowIso(),
+        hash: hashText(episodeText),
+        hits: 0,
+        confidence: 'high',
+        source: 'episode',
+        archived: false,
+      },
+      hashText(episodeText),
+    );
+    episodeStored = true;
   }
 
   return { worldState: worldStateUpdated, storedFacts: rawExtraction?.facts?.length ?? 0, episodeStored, threadsUpdated };

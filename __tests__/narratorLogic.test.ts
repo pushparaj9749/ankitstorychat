@@ -38,6 +38,8 @@ import {
   type ParsedAssistant,
 } from '../src/lib/engine';
 import { heuristicExtraction, runMemoryWritePipeline, toStateUpdate, validateExtraction } from '../src/lib/memoryEngine';
+import { writeTurnMemory } from '../src/lib/memoryWriteQueue';
+import { kvSet } from '../src/lib/db';
 import { inferPresence, normalizeCharacterRefs, normalizePromiseParty } from '../src/lib/scenePresence';
 import {
   applyPromiseChanges,
@@ -270,6 +272,18 @@ describe('promise ledger', () => {
 });
 
 describe('memory write pipeline (end to end)', () => {
+  test('a failed world-state save reaches the retry wrapper and succeeds on retry', async () => {
+    (kvSet as jest.Mock).mockRejectedValueOnce(new Error('temporary storage failure'));
+    const warn = jest.fn();
+    const result = await writeTurnMemory({
+      playthrough: pt, bundle, userText: 'Riya se baat karta hoon',
+      assistantText: 'Riya: "Haan bolo."', parsedExtractionRaw: { activity: 'talking with Riya' },
+      worldState: worldWith(['riya']), skipEpisode: true, playerName: 'Ankit',
+    }, { retryDelayMs: 0, warn });
+    expect(result).toEqual({ ok: true, attempts: 2 });
+    expect(warn).toHaveBeenCalledTimes(1);
+  });
+
   test('record-keeper names become ids, the speaker counts as present, promises land in the ledger', async () => {
     const ws = worldWith(['riya']);
     const res = await runMemoryWritePipeline({
