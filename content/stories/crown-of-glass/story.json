@@ -1,0 +1,61 @@
+{
+  "id": "crown-of-glass",
+  "title": "Crown of glass",
+  "description": "Orientation ke din auditorium ke bahar {{playerName}} ki takkar famous senior Meera aur uske circle se hoti hai. Fest politics, family pressure aur dheere-dheere badalta bharosa: kya dushmani ke peeche ek nayi dosti ban sakti hai?",
+  "version": 1,
+  "language": "hinglish",
+  "ageRating": "18+",
+  "contentLevel": "mature",
+  "genres": [
+    "Romance",
+    "College",
+    "Drama"
+  ],
+  "tags": [
+    "romance",
+    "college",
+    "rivals",
+    "campus-politics",
+    "slow-burn",
+    "player-agency",
+    "dynamic-continuous",
+    "ongoing",
+    "hinglish"
+  ],
+  "userRole": "{{playerName}} — 22 saal ka adult naya student. Tumhara naam, alfaaz, soch, actions, boundaries aur faisle sirf tumhare hain.",
+  "setting": "Present-day Indian university: auditorium, fest committee, library, terrace and student council.",
+  "openingSceneId": "auditorium_clash",
+  "tone": "Emotionally engaging Hinglish campus romance, witty banter, initiative and slow-burn connection.",
+  "safetyNotes": [
+    "All principal characters are adults. Romance and intimacy are consensual and non-explicit.",
+    "Only the player decides their dialogue, actions, thoughts, feelings, decisions and consent."
+  ],
+  "creator": {
+    "name": "Vardha",
+    "avatar": null,
+    "verified": false
+  },
+  "media": {
+    "cover": "assets/cover.jpg",
+    "gallery": [
+      {
+        "id": "cover",
+        "file": "assets/cover.jpg",
+        "kind": "cover",
+        "label": "Crown of glass"
+      },
+      {
+        "id": "scene-01",
+        "file": "assets/gallery/image-01.jpg",
+        "kind": "scene",
+        "label": "Campus moment"
+      },
+      {
+        "id": "scene-02",
+        "file": "assets/gallery/image-02.jpg",
+        "kind": "scene",
+        "label": "Festival evening"
+      }
+    ]
+  }
+}

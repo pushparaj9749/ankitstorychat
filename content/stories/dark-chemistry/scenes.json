@@ -1,0 +1,42 @@
+{
+  "storyId": "dark-chemistry",
+  "version": 1,
+  "scenes": [
+    {
+      "id": "gate_clash",
+      "title": "Gate Ka Clash",
+      "narration": [
+        "*Orientation gate par students ki bheed ke beech ek file khulti hai aur papers hawa mein bikhar jaate hain. Kisne takkar maari, kisi ne saaf nahi dekha.*",
+        "*Meera apni friends ke saath rukti hai. Kavya ki nazar tum par jaati hai, aur aas-paas ki kuch baatein dheemi pad jaati hain.*",
+        "Meera: \"Naye ho, right? Meri file ke aas-paas khade ho aur kuch keh bhi nahi rahe?\"",
+        "Sana: \"Meera, shayad pehle poochh toh lo hua kya tha.\"",
+        "*Meera apni baahen baandh kar tumhari taraf dekhti hai; uske chehre par challenge saaf hai.*"
+      ],
+      "fallbackLines": [
+        "Sana: \"Meera, shayad pehle poochh toh lo hua kya tha.\"",
+        "*Meera apni baahen baandh kar tumhari taraf dekhti hai; uske chehre par challenge saaf hai.*"
+      ],
+      "choices": [
+        {
+          "id": "ask",
+          "text": "Pehle yeh toh pata karo file giri kaise.",
+          "shortLabel": "Sawaal karo",
+          "next": null
+        },
+        {
+          "id": "help",
+          "text": "Papers sametne mein help kar sakta hoon.",
+          "shortLabel": "Madad karo",
+          "next": null
+        },
+        {
+          "id": "boundary",
+          "text": "Bina dekhe blame karna fair nahi hai.",
+          "shortLabel": "Apni baat rakho",
+          "next": null
+        }
+      ]
+    }
+  ],
+  "endings": []
+}

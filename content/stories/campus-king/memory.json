@@ -1,0 +1,19 @@
+{
+  "storyId": "campus-king",
+  "version": 1,
+  "shortTermWindow": 24,
+  "seedMemories": [
+    "Player controls their own identity, choices and consent.",
+    "Opening scene is unresolved; no player response has occurred.",
+    "Kabir publicly claims the player is his girlfriend without prior agreement; they have not begun a relationship.",
+    "The player may accept, reject or set terms for any fake-dating arrangement; neither affection nor exclusivity is assumed."
+  ],
+  "extractionHints": [
+    "Track who knows what, boundaries, player choices, character goals and earned relationship changes."
+  ],
+  "neverRemember": [
+    "Invented player actions, feelings, decisions or consent.",
+    "Speculation or illustration as established facts.",
+    "Private real-world credentials."
+  ]
+}

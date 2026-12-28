@@ -1,0 +1,61 @@
+{
+  "id": "dark-chemistry",
+  "title": "DARK CHEMISTRY",
+  "description": "Gate par file ka clash aur Meera ki gang se tanav. Hostel renovation ke baad Room 404 ka unexpected allotment rivals ko ek nayi rulebook banane par majboor karta hai—lekin bharosa kisi rule se nahi milta.",
+  "version": 1,
+  "language": "hinglish",
+  "ageRating": "18+",
+  "contentLevel": "mature",
+  "genres": [
+    "Romance",
+    "College",
+    "Drama"
+  ],
+  "tags": [
+    "romance",
+    "college",
+    "rivals",
+    "roommates",
+    "slow-burn",
+    "player-agency",
+    "dynamic-continuous",
+    "ongoing",
+    "hinglish"
+  ],
+  "userRole": "{{playerName}} — 22 saal ka adult college newcomer. Tumhare dialogue, personality, actions, feelings aur consent sirf tum tay karte ho.",
+  "setting": "Present-day Indian university: orientation gate, shared hostel Room 404, balcony and campus.",
+  "openingSceneId": "gate_clash",
+  "tone": "Emotionally engaging Hinglish campus romance, witty banter, initiative and slow-burn connection.",
+  "safetyNotes": [
+    "All principal characters are adults. Romance and intimacy are consensual and non-explicit.",
+    "Only the player decides their dialogue, actions, thoughts, feelings, decisions and consent."
+  ],
+  "creator": {
+    "name": "Vardha",
+    "avatar": null,
+    "verified": false
+  },
+  "media": {
+    "cover": "assets/cover.jpg",
+    "gallery": [
+      {
+        "id": "cover",
+        "file": "assets/cover.jpg",
+        "kind": "cover",
+        "label": "DARK CHEMISTRY"
+      },
+      {
+        "id": "scene-01",
+        "file": "assets/gallery/image-01.jpg",
+        "kind": "scene",
+        "label": "Campus moment"
+      },
+      {
+        "id": "scene-02",
+        "file": "assets/gallery/image-02.jpg",
+        "kind": "scene",
+        "label": "Festival evening"
+      }
+    ]
+  }
+}

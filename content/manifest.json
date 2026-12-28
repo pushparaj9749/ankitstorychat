@@ -1,7 +1,7 @@
 {
-  "contentVersion": 94,
+  "contentVersion": 95,
   "minAppVersion": "1.0.0",
-  "updatedAt": "2026-12-23T16:22:08.538608+00:00",
+  "updatedAt": "2026-12-28T12:01:56.780896+00:00",
   "stories": [
     {
       "id": "arranged-marriage-wala-love",
@@ -5645,6 +5645,174 @@
         "name": "Priyansha",
         "avatar": null,
         "verified": false
+      }
+    },
+    {
+      "id": "crown-of-glass",
+      "title": "Crown of glass",
+      "tagline": "Campus ki queen ka taaj chamakta hai—par kya koi uski dararon ko samjhega?",
+      "description": "Orientation ke din auditorium ke bahar {{playerName}} ki takkar famous senior Meera aur uske circle se hoti hai. Fest politics, family pressure aur dheere-dheere badalta bharosa: kya dushmani ke peeche ek nayi dosti ban sakti hai?",
+      "genres": [
+        "Romance",
+        "College",
+        "Drama"
+      ],
+      "tags": [
+        "romance",
+        "college",
+        "rivals",
+        "campus-politics",
+        "slow-burn",
+        "player-agency",
+        "dynamic-continuous",
+        "ongoing",
+        "hinglish"
+      ],
+      "characters": [
+        "Meera",
+        "Sana",
+        "Kavya",
+        "Arjun"
+      ],
+      "ageRating": "18+",
+      "contentLevel": "mature",
+      "language": "hinglish",
+      "version": 1,
+      "coverUrl": "stories/crown-of-glass/assets/cover.jpg",
+      "accentColor": "#C49350",
+      "userRole": "{{playerName}} — 22 saal ka adult naya student. Tumhara naam, alfaaz, soch, actions, boundaries aur faisle sirf tumhare hain.",
+      "setting": "Present-day Indian university: auditorium, fest committee, library, terrace and student council.",
+      "estimatedMinutes": 45,
+      "featured": false,
+      "isNew": true,
+      "popularity": 50,
+      "storyDir": "crown-of-glass",
+      "updatedAt": "2026-12-28T12:01:56.780896+00:00",
+      "creator": {
+        "name": "Vardha",
+        "avatar": null,
+        "verified": false
+      },
+      "meters": {
+        "characterId": "meera",
+        "meters": [
+          {
+            "id": "love",
+            "label": "Love",
+            "source": "affection",
+            "start": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "dark-chemistry",
+      "title": "DARK CHEMISTRY",
+      "tagline": "Room 404: ek rulebook, do rivals, aur dosti ki unexpected chemistry.",
+      "description": "Gate par file ka clash aur Meera ki gang se tanav. Hostel renovation ke baad Room 404 ka unexpected allotment rivals ko ek nayi rulebook banane par majboor karta hai—lekin bharosa kisi rule se nahi milta.",
+      "genres": [
+        "Romance",
+        "College",
+        "Drama"
+      ],
+      "tags": [
+        "romance",
+        "college",
+        "rivals",
+        "roommates",
+        "slow-burn",
+        "player-agency",
+        "dynamic-continuous",
+        "ongoing",
+        "hinglish"
+      ],
+      "characters": [
+        "Meera",
+        "Kavya",
+        "Sana"
+      ],
+      "ageRating": "18+",
+      "contentLevel": "mature",
+      "language": "hinglish",
+      "version": 1,
+      "coverUrl": "stories/dark-chemistry/assets/cover.jpg",
+      "accentColor": "#764F7C",
+      "userRole": "{{playerName}} — 22 saal ka adult college newcomer. Tumhare dialogue, personality, actions, feelings aur consent sirf tum tay karte ho.",
+      "setting": "Present-day Indian university: orientation gate, shared hostel Room 404, balcony and campus.",
+      "estimatedMinutes": 45,
+      "featured": false,
+      "isNew": true,
+      "popularity": 50,
+      "storyDir": "dark-chemistry",
+      "updatedAt": "2026-12-28T12:01:56.780896+00:00",
+      "creator": {
+        "name": "Vardha",
+        "avatar": null,
+        "verified": false
+      }
+    },
+    {
+      "id": "campus-king",
+      "title": "Campus king👑",
+      "tagline": "Ek superbike entry, ek unexpected claim—aur fake dating ka faisla tumhara.",
+      "description": "University ke pehle din student president Kabir Singhania superbike se utar kar rival students ko rokta hai aur sabke saamne tumhe apni girlfriend keh deta hai. Kya tum uske fake-dating plan ko apni sharton par manogi?",
+      "genres": [
+        "Romance",
+        "College",
+        "Fake Relationship"
+      ],
+      "tags": [
+        "romance",
+        "female-pov",
+        "college",
+        "fake-dating",
+        "campus-politics",
+        "slow-burn",
+        "player-agency",
+        "dynamic-continuous",
+        "ongoing",
+        "hinglish"
+      ],
+      "characters": [
+        "Kabir Singhania",
+        "Riya",
+        "Rohan"
+      ],
+      "ageRating": "18+",
+      "contentLevel": "mature",
+      "language": "hinglish",
+      "version": 1,
+      "coverUrl": "stories/campus-king/assets/cover.jpg",
+      "accentColor": "#A33C61",
+      "userRole": "{{playerName}} — 20 saal ki adult new university student. Tum apni personality, words, choices, actions, feelings aur consent khud decide karti ho.",
+      "setting": "Present-day Indian university: campus gate, student council, canteen, festival and superbike parking.",
+      "estimatedMinutes": 45,
+      "featured": false,
+      "isNew": true,
+      "popularity": 50,
+      "storyDir": "campus-king",
+      "updatedAt": "2026-12-28T12:01:56.780896+00:00",
+      "creator": {
+        "name": "Priyansha",
+        "avatar": null,
+        "verified": false
+      },
+      "meters": {
+        "characterId": "kabir",
+        "meters": [
+          {
+            "id": "love",
+            "label": "Love",
+            "source": "affection",
+            "start": 0
+          },
+          {
+            "id": "influence",
+            "label": "Influence",
+            "source": "trust",
+            "start": 0
+          }
+        ]
       }
     }
   ]

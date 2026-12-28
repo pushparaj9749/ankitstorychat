@@ -1,0 +1,28 @@
+{
+  "storyId": "campus-king",
+  "version": 1,
+  "premise": "University ke pehle din student president Kabir Singhania superbike se utar kar rival students ko rokta hai aur sabke saamne tumhe apni girlfriend keh deta hai. Kya tum uske fake-dating plan ko apni sharton par manogi?",
+  "locations": [
+    {
+      "id": "campus",
+      "name": "University campus",
+      "description": "Present-day Indian university: campus gate, student council, canteen, festival and superbike parking."
+    }
+  ],
+  "factions": [],
+  "lore": [
+    "Kabir publicly claims the player is his girlfriend without prior agreement; they have not begun a relationship.",
+    "The player may accept, reject or set terms for any fake-dating arrangement; neither affection nor exclusivity is assumed.",
+    "Riya, Rohan, elections, jealousy, fest and genuine affection can develop naturally, with consequences driven by play."
+  ],
+  "rules": [
+    "Keep Kabir protective but respect player autonomy; he must listen to a no and not use his power to force romance.",
+    "Love and campus influence are distinct; both start at 0 and change only when earned.",
+    "Characters actively pursue their own goals, react to the player and introduce plausible events without forcing a fixed plot or ending.",
+    "Never narrate the player’s speech, thoughts, feelings, actions, decisions or consent."
+  ],
+  "importantObjects": [],
+  "timeline": [
+    "Opening confrontation has just occurred; the player has not replied."
+  ]
+}

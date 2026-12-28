@@ -1,0 +1,42 @@
+{
+  "storyId": "crown-of-glass",
+  "version": 1,
+  "scenes": [
+    {
+      "id": "auditorium_clash",
+      "title": "Auditorium Ke Bahar",
+      "narration": [
+        "*Orientation ke din auditorium ke bahar fest registrations ki line lagi hai. Ek volunteer ka poster stand bheed mein girta hai, aur entrance ka raasta ruk jaata hai.*",
+        "*Meera, fest ki senior lead, apni team ke saath wahan pahunchti hai. Kavya ka phone already recording mode mein hai; Sana use neeche karne ka ishara karti hai.*",
+        "Meera: \"First day aur itna bada scene? Agar tumhe fest mein rehna hai, toh meri team ke rules samajhne honge.\"",
+        "*Woh ek pal ke liye poster ki taraf dekhti hai, phir seedha tumhari taraf. Uske chehre par perfect confidence hai, lekin uski ungliyon mein pakda phone baar-baar vibrate kar raha hai.*",
+        "Meera: \"Toh batao, newcomer—tum problem badhane aaye ho ya solve karne?\""
+      ],
+      "fallbackLines": [
+        "*Woh ek pal ke liye poster ki taraf dekhti hai, phir seedha tumhari taraf. Uske chehre par perfect confidence hai, lekin uski ungliyon mein pakda phone baar-baar vibrate kar raha hai.*",
+        "Meera: \"Toh batao, newcomer—tum problem badhane aaye ho ya solve karne?\""
+      ],
+      "choices": [
+        {
+          "id": "question",
+          "text": "Pehle poori baat sunogi, ya faisla ho chuka hai?",
+          "shortLabel": "Sawaal karo",
+          "next": null
+        },
+        {
+          "id": "help",
+          "text": "Chalo pehle stand seedha karte hain.",
+          "shortLabel": "Madad karo",
+          "next": null
+        },
+        {
+          "id": "boundary",
+          "text": "Rules theek hain, par ilzaam lagane se pehle poochhna chahiye.",
+          "shortLabel": "Boundary rakho",
+          "next": null
+        }
+      ]
+    }
+  ],
+  "endings": []
+}

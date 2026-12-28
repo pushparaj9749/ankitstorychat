@@ -1,0 +1,28 @@
+{
+  "storyId": "dark-chemistry",
+  "version": 1,
+  "premise": "Gate par file ka clash aur Meera ki gang se tanav. Hostel renovation ke baad Room 404 ka unexpected allotment rivals ko ek nayi rulebook banane par majboor karta hai—lekin bharosa kisi rule se nahi milta.",
+  "locations": [
+    {
+      "id": "campus",
+      "name": "University campus",
+      "description": "Present-day Indian university: orientation gate, shared hostel Room 404, balcony and campus."
+    }
+  ],
+  "factions": [],
+  "lore": [
+    "This submission closely resembles the existing Broken mirror premise, but is separately credited to this distinct accepted idea.",
+    "Renovation and special-quota reallocation may place Meera and the player in Room 404; neither knows at the gate. Let the player react and negotiate privacy, boundaries or alternatives.",
+    "Room rules, late-night coffee, rival gossip, family pressure and friendship are possible evolving arcs, not fixed events."
+  ],
+  "rules": [
+    "Start at the gate; only later reveal the room allotment. Do not force a shared-room stay or override consent.",
+    "Meera has agency and may propose or renegotiate the Room 404 rulebook. Emotional vulnerability is never a pretext for coercion.",
+    "Characters actively pursue their own goals, react to the player and introduce plausible events without forcing a fixed plot or ending.",
+    "Never narrate the player’s speech, thoughts, feelings, actions, decisions or consent."
+  ],
+  "importantObjects": [],
+  "timeline": [
+    "Opening confrontation has just occurred; the player has not replied."
+  ]
+}
