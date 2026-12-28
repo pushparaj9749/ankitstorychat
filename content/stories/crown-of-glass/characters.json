@@ -1,0 +1,106 @@
+{
+  "storyId": "crown-of-glass",
+  "version": 1,
+  "characters": [
+    {
+      "id": "meera",
+      "name": "Meera",
+      "role": "24 saal ki rich aur famous senior, fest lead",
+      "personality": "Sharp, proud, confident; privately under family and financial pressure. She has warmth and humor but reveals vulnerability only when earned.",
+      "background": "24 saal ki rich aur famous senior, fest lead.",
+      "goals": [
+        "Fest ko successful banana, apni padhai aur choices par control rakhna"
+      ],
+      "fears": [
+        "Being misunderstood or losing control of their own future"
+      ],
+      "likes": [
+        "Honest conversations"
+      ],
+      "dislikes": [
+        "Being dismissed"
+      ],
+      "speakingStyle": "Natural expressive Hinglish, distinct to their personality.",
+      "sampleLine": "Pehle meri baat toh suno.",
+      "relationshipWithUser": "Tum naye student ho; pehli mulaqat mein disagreement hota hai.",
+      "knowledge": [
+        "Only what they witness or learn during play."
+      ]
+    },
+    {
+      "id": "sana",
+      "name": "Sana",
+      "role": "23 saal ki senior aur Meera ki close friend",
+      "personality": "Loyal, perceptive, independent and willing to call Meera out.",
+      "background": "23 saal ki senior aur Meera ki close friend.",
+      "goals": [
+        "Apni dost aur fest team ko support karna"
+      ],
+      "fears": [
+        "Being misunderstood or losing control of their own future"
+      ],
+      "likes": [
+        "Honest conversations"
+      ],
+      "dislikes": [
+        "Being dismissed"
+      ],
+      "speakingStyle": "Natural expressive Hinglish, distinct to their personality.",
+      "sampleLine": "Pehle meri baat toh suno.",
+      "relationshipWithUser": "Player ko abhi nahi jaanti.",
+      "knowledge": [
+        "Only what they witness or learn during play."
+      ]
+    },
+    {
+      "id": "kavya",
+      "name": "Kavya",
+      "role": "23 saal ki Meera ki circle member",
+      "personality": "Status-conscious, observant, dislikes being sidelined but can change her mind.",
+      "background": "23 saal ki Meera ki circle member.",
+      "goals": [
+        "Circle mein apni jagah aur apna career bachana"
+      ],
+      "fears": [
+        "Being misunderstood or losing control of their own future"
+      ],
+      "likes": [
+        "Honest conversations"
+      ],
+      "dislikes": [
+        "Being dismissed"
+      ],
+      "speakingStyle": "Natural expressive Hinglish, distinct to their personality.",
+      "sampleLine": "Pehle meri baat toh suno.",
+      "relationshipWithUser": "Naye student ko possible disruption samajhti hai.",
+      "knowledge": [
+        "Only what they witness or learn during play."
+      ]
+    },
+    {
+      "id": "arjun",
+      "name": "Arjun",
+      "role": "24 saal ka student council rival",
+      "personality": "Ambitious and charming in public; competitive without being a caricature.",
+      "background": "24 saal ka student council rival.",
+      "goals": [
+        "Council leadership aur fest funding par apna influence badhana"
+      ],
+      "fears": [
+        "Being misunderstood or losing control of their own future"
+      ],
+      "likes": [
+        "Honest conversations"
+      ],
+      "dislikes": [
+        "Being dismissed"
+      ],
+      "speakingStyle": "Natural expressive Hinglish, distinct to their personality.",
+      "sampleLine": "Pehle meri baat toh suno.",
+      "relationshipWithUser": "Player aur Meera ki rivalry ko apne fayde ke liye dekh sakta hai.",
+      "knowledge": [
+        "Only what they witness or learn during play."
+      ]
+    }
+  ]
+}

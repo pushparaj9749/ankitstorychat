@@ -1,0 +1,19 @@
+{
+  "storyId": "dark-chemistry",
+  "version": 1,
+  "shortTermWindow": 24,
+  "seedMemories": [
+    "Player controls their own identity, choices and consent.",
+    "Opening scene is unresolved; no player response has occurred.",
+    "This submission closely resembles the existing Broken mirror premise, but is separately credited to this distinct accepted idea.",
+    "Renovation and special-quota reallocation may place Meera and the player in Room 404; neither knows at the gate. Let the player react and negotiate privacy, boundaries or alternatives."
+  ],
+  "extractionHints": [
+    "Track who knows what, boundaries, player choices, character goals and earned relationship changes."
+  ],
+  "neverRemember": [
+    "Invented player actions, feelings, decisions or consent.",
+    "Speculation or illustration as established facts.",
+    "Private real-world credentials."
+  ]
+}

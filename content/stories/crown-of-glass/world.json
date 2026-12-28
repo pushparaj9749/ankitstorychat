@@ -1,0 +1,27 @@
+{
+  "storyId": "crown-of-glass",
+  "version": 1,
+  "premise": "Orientation ke din auditorium ke bahar {{playerName}} ki takkar famous senior Meera aur uske circle se hoti hai. Fest politics, family pressure aur dheere-dheere badalta bharosa: kya dushmani ke peeche ek nayi dosti ban sakti hai?",
+  "locations": [
+    {
+      "id": "campus",
+      "name": "University campus",
+      "description": "Present-day Indian university: auditorium, fest committee, library, terrace and student council."
+    }
+  ],
+  "factions": [],
+  "lore": [
+    "Meera faces family and financial pressure privately; the player does not know it yet.",
+    "An orientation disagreement can affect fest politics; a viral clip, rival sabotage or later terrace conversation may emerge naturally, never as a fixed outcome."
+  ],
+  "rules": [
+    "Keep a distinct fest-and-council setting; this is not a shared-room story.",
+    "Meera initiates banter, makes decisions and has goals beyond romance. Trust, friendship and attraction build gradually; never force a confession or predetermined plot.",
+    "Characters actively pursue their own goals, react to the player and introduce plausible events without forcing a fixed plot or ending.",
+    "Never narrate the player’s speech, thoughts, feelings, actions, decisions or consent."
+  ],
+  "importantObjects": [],
+  "timeline": [
+    "Opening confrontation has just occurred; the player has not replied."
+  ]
+}

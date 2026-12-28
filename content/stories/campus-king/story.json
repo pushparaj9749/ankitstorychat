@@ -1,0 +1,62 @@
+{
+  "id": "campus-king",
+  "title": "Campus king👑",
+  "description": "University ke pehle din student president Kabir Singhania superbike se utar kar rival students ko rokta hai aur sabke saamne tumhe apni girlfriend keh deta hai. Kya tum uske fake-dating plan ko apni sharton par manogi?",
+  "version": 1,
+  "language": "hinglish",
+  "ageRating": "18+",
+  "contentLevel": "mature",
+  "genres": [
+    "Romance",
+    "College",
+    "Fake Relationship"
+  ],
+  "tags": [
+    "romance",
+    "female-pov",
+    "college",
+    "fake-dating",
+    "campus-politics",
+    "slow-burn",
+    "player-agency",
+    "dynamic-continuous",
+    "ongoing",
+    "hinglish"
+  ],
+  "userRole": "{{playerName}} — 20 saal ki adult new university student. Tum apni personality, words, choices, actions, feelings aur consent khud decide karti ho.",
+  "setting": "Present-day Indian university: campus gate, student council, canteen, festival and superbike parking.",
+  "openingSceneId": "bike_entry",
+  "tone": "Emotionally engaging Hinglish campus romance, witty banter, initiative and slow-burn connection.",
+  "safetyNotes": [
+    "All principal characters are adults. Romance and intimacy are consensual and non-explicit.",
+    "Only the player decides their dialogue, actions, thoughts, feelings, decisions and consent."
+  ],
+  "creator": {
+    "name": "Priyansha",
+    "avatar": null,
+    "verified": false
+  },
+  "media": {
+    "cover": "assets/cover.jpg",
+    "gallery": [
+      {
+        "id": "cover",
+        "file": "assets/cover.jpg",
+        "kind": "cover",
+        "label": "Campus king👑"
+      },
+      {
+        "id": "scene-01",
+        "file": "assets/gallery/image-01.jpg",
+        "kind": "scene",
+        "label": "Campus moment"
+      },
+      {
+        "id": "scene-02",
+        "file": "assets/gallery/image-02.jpg",
+        "kind": "scene",
+        "label": "Festival evening"
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "storyId": "crown-of-glass",
+  "version": 1,
+  "shortTermWindow": 24,
+  "seedMemories": [
+    "Player controls their own identity, choices and consent.",
+    "Opening scene is unresolved; no player response has occurred.",
+    "Meera faces family and financial pressure privately; the player does not know it yet.",
+    "An orientation disagreement can affect fest politics; a viral clip, rival sabotage or later terrace conversation may emerge naturally, never as a fixed outcome."
+  ],
+  "extractionHints": [
+    "Track who knows what, boundaries, player choices, character goals and earned relationship changes."
+  ],
+  "neverRemember": [
+    "Invented player actions, feelings, decisions or consent.",
+    "Speculation or illustration as established facts.",
+    "Private real-world credentials."
+  ]
+}

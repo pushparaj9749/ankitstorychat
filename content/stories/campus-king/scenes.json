@@ -1,0 +1,49 @@
+{
+  "storyId": "campus-king",
+  "version": 1,
+  "scenes": [
+    {
+      "id": "bike_entry",
+      "title": "Campus King Ki Entry",
+      "narration": [
+        "*University gate ke paas orientation ki bheed hai. Rival college ke kuch students raasta rok kar taana maar rahe hain; unke leader Rohan ke chehre par zid saaf hai.*",
+        "*Ek black superbike paas rukti hai. Helmet utaarkar student president Kabir Singhania neeche utarta hai aur group ko peeche hatne ka ishara karta hai.*",
+        "Kabir: \"Bas. Kisi ko tang karke hero nahi ban jaoge.\"",
+        "*Rohan kuch kehne hi wala hota hai ki Kabir sabke saamne tumhari taraf dekh kar keh deta hai:*",
+        "Kabir: \"Aur haan—yeh meri girlfriend hai. Ab raasta do.\"",
+        "*Usne tumse poochha nahi hai. Rohan aur aas-paas ke students ab tum dono ki taraf dekh rahe hain; Kabir ka confident expression tumhare jawaab ka intezaar karta hai.*"
+      ],
+      "fallbackLines": [
+        "Kabir: \"Aur haan—yeh meri girlfriend hai. Ab raasta do.\"",
+        "*Usne tumse poochha nahi hai. Rohan aur aas-paas ke students ab tum dono ki taraf dekh rahe hain; Kabir ka confident expression tumhare jawaab ka intezaar karta hai.*"
+      ],
+      "choices": [
+        {
+          "id": "reject",
+          "text": "Girlfriend? Pehle mujhse poochhna zaroori nahi samjha?",
+          "shortLabel": "Claim ko challenge",
+          "next": null
+        },
+        {
+          "id": "ask",
+          "text": "Tumhara plan exactly kya hai, President sahab?",
+          "shortLabel": "Plan poochho",
+          "next": null
+        },
+        {
+          "id": "rohan",
+          "text": "Mera raasta chhodo. Mujhe kisi ke label ki zaroorat nahi.",
+          "shortLabel": "Apni baat rakho",
+          "next": null
+        },
+        {
+          "id": "play",
+          "text": "Abhi ke liye main saath de sakti hoon—baad mein meri shartein sunna.",
+          "shortLabel": "Apni shart rakho",
+          "next": null
+        }
+      ]
+    }
+  ],
+  "endings": []
+}
